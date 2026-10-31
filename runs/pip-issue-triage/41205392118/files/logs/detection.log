@@ -1,0 +1,975 @@
+﻿2026-10-31T13:29:02.1321788Z Current runner version: '2.338.2'
+2026-10-31T13:29:02.1358269Z ##[group]Runner Image Provisioner
+2026-10-31T13:29:02.1359617Z Hosted Compute Agent
+2026-10-31T13:29:02.1360510Z Version: 20261021.618
+2026-10-31T13:29:02.1361816Z Commit: 21505ad2541d5be6135ed84fc33697146cf75b8e
+2026-10-31T13:29:02.1362915Z Build Date: 2026-10-21T00:45:21Z
+2026-10-31T13:29:02.1364081Z Worker ID: {f97ae48a-827b-4a4a-b009-26cdbc0910c1}
+2026-10-31T13:29:02.1365169Z Region: westus3
+2026-10-31T13:29:02.1366019Z Cloud: Azure
+2026-10-31T13:29:02.1366922Z ##[endgroup]
+2026-10-31T13:29:02.1369226Z ##[group]Operating System
+2026-10-31T13:29:02.1370399Z Ubuntu
+2026-10-31T13:29:02.1371187Z 24.04.5
+2026-10-31T13:29:02.1372274Z LTS
+2026-10-31T13:29:02.1373165Z ##[endgroup]
+2026-10-31T13:29:02.1374034Z ##[group]Runner Image
+2026-10-31T13:29:02.1375080Z Image: ubuntu-24.04
+2026-10-31T13:29:02.1375961Z Version: 20261025.353.1
+2026-10-31T13:29:02.1378007Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261025.353/images/ubuntu/Ubuntu2404-Readme.md
+2026-10-31T13:29:02.1380542Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261025.353
+2026-10-31T13:29:02.1382433Z ##[endgroup]
+2026-10-31T13:29:02.1384154Z ##[group]GITHUB_TOKEN Permissions
+2026-10-31T13:29:02.1387880Z Contents: read
+2026-10-31T13:29:02.1388809Z Metadata: read
+2026-10-31T13:29:02.1389727Z ##[endgroup]
+2026-10-31T13:29:02.1393538Z Secret source: Actions
+2026-10-31T13:29:02.1394920Z Cache mode: read
+2026-10-31T13:29:02.1396493Z Prepare workflow directory
+2026-10-31T13:29:02.2585545Z Prepare all required actions
+2026-10-31T13:29:02.2745204Z Getting action download info
+2026-10-31T13:29:02.6942614Z Download action repository 'github/gh-aw@8bb3a0c40b7e56f1434fb5658d689304d26c77a1' (SHA:8bb3a0c40b7e56f1434fb5658d689304d26c77a1)
+2026-10-31T13:29:11.8881211Z Download action repository 'actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333' (SHA:9000827ccba6bdab643e8b6fd33ac0654aef8333)
+2026-10-31T13:29:12.4598088Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-10-31T13:29:12.4877532Z Download action repository 'actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3' (SHA:3a2844b7e9c422d3c10d287c895573f7108da1b3)
+2026-10-31T13:29:12.9911481Z Download action repository 'actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1' (SHA:949feb2413d6458794dcd2491c4babbbce0c15c1)
+2026-10-31T13:29:13.0709008Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-10-31T13:29:13.2929596Z Complete job name: detection
+2026-10-31T13:29:13.3678179Z ##[group]Run github/gh-aw/actions/setup@8bb3a0c40b7e56f1434fb5658d689304d26c77a1
+2026-10-31T13:29:13.3679063Z with:
+2026-10-31T13:29:13.3679353Z   destination: /home/runner/work/_temp/gh-aw/actions
+2026-10-31T13:29:13.3679735Z   job-name: detection
+2026-10-31T13:29:13.3680007Z   trace-id: 28ca61df46c353d8c53f68c42ed3f654
+2026-10-31T13:29:13.3680347Z   parent-span-id: 833d428935996823
+2026-10-31T13:29:13.3680632Z   safe-output-artifact-client: false
+2026-10-31T13:29:13.3681076Z env:
+2026-10-31T13:29:13.3681514Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-10-31T13:29:13.3681846Z   OTEL_SERVICE_NAME: gh-aw.issue-triage
+2026-10-31T13:29:13.3682638Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=pip%20issue%20triage,gh-aw.repository=Riden28/pip-triage-sandbox,gh-aw.run.id=41205392118,github.run_id=41205392118,gh-aw.engine.id=gemini
+2026-10-31T13:29:13.3683418Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-10-31T13:29:13.3683702Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-10-31T13:29:13.3684073Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-10-31T13:29:13.3684323Z   GH_AW_RUNTIME_FEATURES: 
+2026-10-31T13:29:13.3684592Z   GH_AW_SETUP_WORKFLOW_NAME: pip issue triage
+2026-10-31T13:29:13.3685135Z   GH_AW_CURRENT_WORKFLOW_REF: Riden28/pip-triage-sandbox/.github/workflows/issue-triage.lock.yml@refs/heads/main
+2026-10-31T13:29:13.3685851Z   GH_AW_INFO_VERSION: 0.64.0
+2026-10-31T13:29:13.3686112Z   GH_AW_INFO_AWF_VERSION: v0.29.0
+2026-10-31T13:29:13.3686372Z   GH_AW_INFO_ENGINE_ID: gemini
+2026-10-31T13:29:13.3686617Z ##[endgroup]
+2026-10-31T13:29:16.7249471Z Successfully copied 794 files to /home/runner/work/_temp/gh-aw/actions
+2026-10-31T13:29:16.7270560Z ##[group]Runtime TLS inventory (not a trust-store attestation)
+2026-10-31T13:29:16.7350835Z curl 8.5.0 (x86_64-pc-linux-gnu) libcurl/8.5.0 OpenSSL/3.0.13 zlib/1.3 brotli/1.1.0 zstd/1.5.5 libidn2/2.3.7 libpsl/0.21.2 (+libidn2/2.3.7) libssh/0.10.6/openssl/zlib nghttp2/1.59.0 librtmp/2.3 OpenLDAP/2.6.10
+2026-10-31T13:29:16.7617946Z Node v22.23.4; OpenSSL 3.5.9
+2026-10-31T13:29:17.5404349Z go1.24.13
+2026-10-31T13:29:17.5503032Z /usr/bin/gh: go1.27.3
+2026-10-31T13:29:17.5512643Z gh-aw: unavailable for build-toolchain inspection
+2026-10-31T13:29:17.5514864Z Python/certifi: not inspected by shell setup; record each client's interpreter, TLS backend and selected CA bundle separately.
+2026-10-31T13:29:17.5516553Z Container, proxy and MCP trust stores require separate image/vendor evidence.
+2026-10-31T13:29:17.5518499Z Browser updates and successful HTTPS connections do not attest CA distrust.
+2026-10-31T13:29:17.5520601Z ##[endgroup]
+2026-10-31T13:29:17.9237593Z Successfully copied 112 mcp-scripts files to /home/runner/work/_temp/gh-aw/mcp-scripts
+2026-10-31T13:29:18.1316292Z Successfully copied 170 safe-outputs files to /home/runner/work/_temp/gh-aw/safeoutputs
+2026-10-31T13:29:18.1873294Z [info] [otlp] INPUT_TRACE_ID=28ca61df46c353d8c53f68c42ed3f654 (will reuse activation trace)
+2026-10-31T13:29:18.1875581Z [info] [otlp] INPUT_PARENT_SPAN_ID=833d428935996823 (will parent setup span)
+2026-10-31T13:29:18.1892368Z [info] [otlp] no OTLP endpoints have usable credentials, skipping setup span
+2026-10-31T13:29:18.1950220Z [info] [otlp] resolved trace-id=28ca61df46c353d8c53f68c42ed3f654
+2026-10-31T13:29:18.1959918Z [info] [otlp] trace-id=28ca61df46c353d8c53f68c42ed3f654 written to GITHUB_OUTPUT
+2026-10-31T13:29:18.1981439Z [info] [otlp] span-id=942e12583b041120 written to GITHUB_OUTPUT
+2026-10-31T13:29:18.1982692Z [info] [otlp] parent-span-id=833d428935996823 written to GITHUB_OUTPUT
+2026-10-31T13:29:18.1990217Z [info] [otlp] GITHUB_AW_OTEL_TRACE_ID written to GITHUB_ENV
+2026-10-31T13:29:18.1991104Z [info] [otlp] GITHUB_AW_OTEL_PARENT_SPAN_ID written to GITHUB_ENV
+2026-10-31T13:29:18.1992728Z [info] [otlp] GITHUB_AW_OTEL_JOB_START_MS written to GITHUB_ENV
+2026-10-31T13:29:18.2314493Z ##[group]Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+2026-10-31T13:29:18.2314926Z with:
+2026-10-31T13:29:18.2315131Z   name: activation
+2026-10-31T13:29:18.2315358Z   path: /tmp/gh-aw
+2026-10-31T13:29:18.2315586Z   merge-multiple: false
+2026-10-31T13:29:18.2315850Z   repository: Riden28/pip-triage-sandbox
+2026-10-31T13:29:18.2316140Z   run-id: 41205392118
+2026-10-31T13:29:18.2316367Z   skip-decompress: false
+2026-10-31T13:29:18.2316609Z   digest-mismatch: error
+2026-10-31T13:29:18.2316839Z env:
+2026-10-31T13:29:18.2317086Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-10-31T13:29:18.2317403Z   OTEL_SERVICE_NAME: gh-aw.issue-triage
+2026-10-31T13:29:18.2318177Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=pip%20issue%20triage,gh-aw.repository=Riden28/pip-triage-sandbox,gh-aw.run.id=41205392118,github.run_id=41205392118,gh-aw.engine.id=gemini
+2026-10-31T13:29:18.2318938Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-10-31T13:29:18.2319289Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-10-31T13:29:18.2319593Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-10-31T13:29:18.2319842Z   GH_AW_RUNTIME_FEATURES: 
+2026-10-31T13:29:18.2320139Z   GITHUB_AW_OTEL_TRACE_ID: 28ca61df46c353d8c53f68c42ed3f654
+2026-10-31T13:29:18.2320496Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: 942e12583b041120
+2026-10-31T13:29:18.2320821Z   GITHUB_AW_OTEL_JOB_START_MS: 1793453358194
+2026-10-31T13:29:18.2321097Z ##[endgroup]
+2026-10-31T13:29:18.3883660Z Downloading single artifact
+2026-10-31T13:29:18.6546726Z Preparing to download the following artifacts:
+2026-10-31T13:29:18.6549210Z - activation (ID: 13043702925, Size: 98191, Expected Digest: sha256:24f77e5394c096719d4ec36c70f5396f9ce4f4d19f61fbd193ff1cc7b1dbcb05)
+2026-10-31T13:29:19.1125087Z Redirecting to blob download url: https://productionresultssa31.blob.core.windows.net/actions-results/20e914c7-666c-8742-b7ca-1208a7b5a0c5/workflow-job-run-ab26260f-8d06-5961-a718-26cdc619a283/artifacts/b15526c9c0e75acea3d1f8055de216c85f0330baf8604e13d8c6ce90fb90d6d7.zip
+2026-10-31T13:29:19.1127246Z Starting download of artifact to: /tmp/gh-aw
+2026-10-31T13:29:19.3260510Z (node:4908) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-10-31T13:29:19.3261792Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-10-31T13:29:19.4199786Z SHA256 digest of downloaded artifact is 24f77e5394c096719d4ec36c70f5396f9ce4f4d19f61fbd193ff1cc7b1dbcb05
+2026-10-31T13:29:19.4201112Z Artifact download completed successfully.
+2026-10-31T13:29:19.4202042Z Total of 1 artifact(s) downloaded
+2026-10-31T13:29:19.4222400Z Download artifact has finished successfully
+2026-10-31T13:29:19.4358877Z ##[group]Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+2026-10-31T13:29:19.4359315Z with:
+2026-10-31T13:29:19.4359572Z   pattern: {agent,agent-output-fallback}
+2026-10-31T13:29:19.4359879Z   merge-multiple: true
+2026-10-31T13:29:19.4360118Z   path: /tmp/gh-aw/
+2026-10-31T13:29:19.4360489Z   repository: Riden28/pip-triage-sandbox
+2026-10-31T13:29:19.4360778Z   run-id: 41205392118
+2026-10-31T13:29:19.4361003Z   skip-decompress: false
+2026-10-31T13:29:19.4361473Z   digest-mismatch: error
+2026-10-31T13:29:19.4361769Z env:
+2026-10-31T13:29:19.4361982Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-10-31T13:29:19.4362259Z   OTEL_SERVICE_NAME: gh-aw.issue-triage
+2026-10-31T13:29:19.4363040Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=pip%20issue%20triage,gh-aw.repository=Riden28/pip-triage-sandbox,gh-aw.run.id=41205392118,github.run_id=41205392118,gh-aw.engine.id=gemini
+2026-10-31T13:29:19.4363822Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-10-31T13:29:19.4364147Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-10-31T13:29:19.4364455Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-10-31T13:29:19.4364707Z   GH_AW_RUNTIME_FEATURES: 
+2026-10-31T13:29:19.4365018Z   GITHUB_AW_OTEL_TRACE_ID: 28ca61df46c353d8c53f68c42ed3f654
+2026-10-31T13:29:19.4365381Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: 942e12583b041120
+2026-10-31T13:29:19.4365698Z   GITHUB_AW_OTEL_JOB_START_MS: 1793453358194
+2026-10-31T13:29:19.4365990Z ##[endgroup]
+2026-10-31T13:29:19.8426828Z Found 5 artifact(s)
+2026-10-31T13:29:19.8450941Z Filtering artifacts by pattern '{agent,agent-output-fallback}'
+2026-10-31T13:29:19.8490747Z Preparing to download the following artifacts:
+2026-10-31T13:29:19.8512530Z - agent (ID: 13044243616, Size: 96278, Expected Digest: sha256:74199922e9aebcf3fea7449302db9d6e343ee4e3649735c295fa52f2875abb81)
+2026-10-31T13:29:19.8516176Z - agent-output-fallback (ID: 13043999264, Size: 2604, Expected Digest: sha256:77e5a864e95adab39b9205dcfd9fd08328b6dfe5d12c662f883393a033aaa0d0)
+2026-10-31T13:29:20.2728923Z Redirecting to blob download url: https://productionresultssa31.blob.core.windows.net/actions-results/20e914c7-666c-8742-b7ca-1208a7b5a0c5/workflow-job-run-33cf978a-ae9d-500a-b698-979b17c55e37/artifacts/d4f0bc5a29de06b510f9aa428f1eedba926012b591fef7a518e776a7c9bd1824.zip
+2026-10-31T13:29:20.2731939Z Starting download of artifact to: /tmp/gh-aw
+2026-10-31T13:29:20.3136766Z Redirecting to blob download url: https://productionresultssa31.blob.core.windows.net/actions-results/20e914c7-666c-8742-b7ca-1208a7b5a0c5/workflow-job-run-33cf978a-ae9d-500a-b698-979b17c55e37/artifacts/daa0da78a4f899948f184de1c2267d4cff63de5d280692a88333f56508605a86.zip
+2026-10-31T13:29:20.3139134Z Starting download of artifact to: /tmp/gh-aw
+2026-10-31T13:29:20.4893660Z (node:4920) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-10-31T13:29:20.4899560Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-10-31T13:29:20.5574474Z SHA256 digest of downloaded artifact is 77e5a864e95adab39b9205dcfd9fd08328b6dfe5d12c662f883393a033aaa0d0
+2026-10-31T13:29:20.5575428Z Artifact download completed successfully.
+2026-10-31T13:29:20.5841039Z SHA256 digest of downloaded artifact is 74199922e9aebcf3fea7449302db9d6e343ee4e3649735c295fa52f2875abb81
+2026-10-31T13:29:20.5842606Z Artifact download completed successfully.
+2026-10-31T13:29:20.5843366Z Total of 2 artifact(s) downloaded
+2026-10-31T13:29:20.5847891Z Download artifact has finished successfully
+2026-10-31T13:29:20.5993308Z ##[group]Run mkdir -p /tmp/gh-aw/
+2026-10-31T13:29:20.5993777Z [36;1mmkdir -p /tmp/gh-aw/[0m
+2026-10-31T13:29:20.5994162Z [36;1mfind "/tmp/gh-aw/" -type f -print[0m
+2026-10-31T13:29:20.5994614Z [36;1mif [ -f "/tmp/gh-aw/agent_output.json" ]; then[0m
+2026-10-31T13:29:20.5995162Z [36;1m  echo "GH_AW_AGENT_OUTPUT=/tmp/gh-aw/agent_output.json" >> "$GITHUB_OUTPUT"[0m
+2026-10-31T13:29:20.5995627Z [36;1mfi[0m
+2026-10-31T13:29:20.6011799Z shell: /usr/bin/bash -e {0}
+2026-10-31T13:29:20.6012097Z env:
+2026-10-31T13:29:20.6012331Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-10-31T13:29:20.6012626Z   OTEL_SERVICE_NAME: gh-aw.issue-triage
+2026-10-31T13:29:20.6013432Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=pip%20issue%20triage,gh-aw.repository=Riden28/pip-triage-sandbox,gh-aw.run.id=41205392118,github.run_id=41205392118,gh-aw.engine.id=gemini
+2026-10-31T13:29:20.6014204Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-10-31T13:29:20.6014515Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-10-31T13:29:20.6014889Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-10-31T13:29:20.6015168Z   GH_AW_RUNTIME_FEATURES: 
+2026-10-31T13:29:20.6015486Z   GITHUB_AW_OTEL_TRACE_ID: 28ca61df46c353d8c53f68c42ed3f654
+2026-10-31T13:29:20.6015864Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: 942e12583b041120
+2026-10-31T13:29:20.6016212Z   GITHUB_AW_OTEL_JOB_START_MS: 1793453358194
+2026-10-31T13:29:20.6016510Z ##[endgroup]
+2026-10-31T13:29:20.6097762Z /tmp/gh-aw/base/AGENTS.md
+2026-10-31T13:29:20.6098471Z /tmp/gh-aw/base/.github/PULL_REQUEST_TEMPLATE.md
+2026-10-31T13:29:20.6099135Z /tmp/gh-aw/base/.github/ISSUE_TEMPLATE/bug-report.yml
+2026-10-31T13:29:20.6099795Z /tmp/gh-aw/base/.github/ISSUE_TEMPLATE/config.yml
+2026-10-31T13:29:20.6100485Z /tmp/gh-aw/base/.github/ISSUE_TEMPLATE/feature-request.yml
+2026-10-31T13:29:20.6101066Z /tmp/gh-aw/base/.github/CODEOWNERS
+2026-10-31T13:29:20.6101599Z /tmp/gh-aw/base/.github/workflows/gemini-models.yml
+2026-10-31T13:29:20.6101962Z /tmp/gh-aw/base/.github/workflows/eval-replay.yml
+2026-10-31T13:29:20.6102368Z /tmp/gh-aw/base/.github/workflows/issue-triage.lock.yml
+2026-10-31T13:29:20.6102753Z /tmp/gh-aw/base/.github/workflows/compile-locks.yml
+2026-10-31T13:29:20.6103112Z /tmp/gh-aw/base/.github/workflows/drift-check.yml
+2026-10-31T13:29:20.6103478Z /tmp/gh-aw/base/.github/workflows/issue-triage.md
+2026-10-31T13:29:20.6103834Z /tmp/gh-aw/base/.github/workflows/config-check.yml
+2026-10-31T13:29:20.6104197Z /tmp/gh-aw/base/.github/workflows/archive-runs.yml
+2026-10-31T13:29:20.6104572Z /tmp/gh-aw/base/.github/workflows/triage-smoke.lock.yml
+2026-10-31T13:29:20.6104938Z /tmp/gh-aw/base/.github/workflows/eval-seed.yml
+2026-10-31T13:29:20.6105296Z /tmp/gh-aw/base/.github/workflows/collect-data.yml
+2026-10-31T13:29:20.6105646Z /tmp/gh-aw/base/.github/workflows/triage-smoke.md
+2026-10-31T13:29:20.6106003Z /tmp/gh-aw/base/.github/workflows/agent-status.yml
+2026-10-31T13:29:20.6106357Z /tmp/gh-aw/base/.github/rulesets/protect-main.json
+2026-10-31T13:29:20.6106689Z /tmp/gh-aw/base/.github/CONTRIBUTING.md
+2026-10-31T13:29:20.6107065Z /tmp/gh-aw/base/.github/threat-detection/review_outputs.py
+2026-10-31T13:29:20.6107512Z /tmp/gh-aw/base/.github/threat-detection/tests/test_review_outputs.py
+2026-10-31T13:29:20.6107919Z /tmp/gh-aw/github_rate_limits.jsonl
+2026-10-31T13:29:20.6108215Z /tmp/gh-aw/mcp-logs/mcp-gateway.log
+2026-10-31T13:29:20.6108790Z /tmp/gh-aw/mcp-logs/proxy.log
+2026-10-31T13:29:20.6109086Z /tmp/gh-aw/mcp-logs/gateway.md
+2026-10-31T13:29:20.6109381Z /tmp/gh-aw/mcp-logs/configuration.jsonl
+2026-10-31T13:29:20.6109719Z /tmp/gh-aw/mcp-logs/observed-url-domains.json
+2026-10-31T13:29:20.6110051Z /tmp/gh-aw/mcp-logs/rpc-messages.jsonl
+2026-10-31T13:29:20.6110352Z /tmp/gh-aw/mcp-logs/tools.json
+2026-10-31T13:29:20.6110630Z /tmp/gh-aw/mcp-logs/safeoutputs.log
+2026-10-31T13:29:20.6110907Z /tmp/gh-aw/otel.jsonl
+2026-10-31T13:29:20.6111222Z /tmp/gh-aw/agent-stdio.log
+2026-10-31T13:29:20.6112183Z /tmp/gh-aw/safeoutputs.jsonl
+2026-10-31T13:29:20.6112644Z /tmp/gh-aw/agent_execution.json
+2026-10-31T13:29:20.6113267Z /tmp/gh-aw/agent-session.jsonl
+2026-10-31T13:29:20.6113737Z /tmp/gh-aw/aw_info.json
+2026-10-31T13:29:20.6114153Z /tmp/gh-aw/awf-config.json
+2026-10-31T13:29:20.6114570Z /tmp/gh-aw/agent_output.json
+2026-10-31T13:29:20.6114991Z /tmp/gh-aw/skill_inventory.json
+2026-10-31T13:29:20.6115427Z /tmp/gh-aw/agent_usage.json
+2026-10-31T13:29:20.6115856Z /tmp/gh-aw/models.json
+2026-10-31T13:29:20.6116253Z /tmp/gh-aw/pre-agent-audit.txt
+2026-10-31T13:29:20.6116717Z /tmp/gh-aw/aw-prompts/prompt.txt
+2026-10-31T13:29:20.6117211Z /tmp/gh-aw/aw-prompts/user.txt
+2026-10-31T13:29:20.6117706Z /tmp/gh-aw/aw-prompts/prompt-template.txt
+2026-10-31T13:29:20.6118064Z /tmp/gh-aw/aw-prompts/system.txt
+2026-10-31T13:29:20.6118389Z /tmp/gh-aw/aw-prompts/prompt-import-tree.json
+2026-10-31T13:29:20.6118721Z /tmp/gh-aw/agent_execution_exit_code.txt
+2026-10-31T13:29:20.6119079Z /tmp/gh-aw/sandbox/firewall/audit/image-manifest.json
+2026-10-31T13:29:20.6119465Z /tmp/gh-aw/sandbox/firewall/audit/sensitive-paths.json
+2026-10-31T13:29:20.6119913Z /tmp/gh-aw/sandbox/firewall/audit/docker-compose.redacted.yml
+2026-10-31T13:29:20.6120338Z /tmp/gh-aw/sandbox/firewall/audit/awf-resolved-config.json
+2026-10-31T13:29:20.6120729Z /tmp/gh-aw/sandbox/firewall/audit/policy-manifest.json
+2026-10-31T13:29:20.6121087Z /tmp/gh-aw/sandbox/firewall/audit/squid.conf
+2026-10-31T13:29:20.6121808Z /tmp/gh-aw/sandbox/firewall/logs/access.log
+2026-10-31T13:29:20.6122164Z /tmp/gh-aw/sandbox/firewall/logs/audit.jsonl
+2026-10-31T13:29:20.6122573Z /tmp/gh-aw/sandbox/firewall/logs/api-proxy-logs/token-usage.jsonl
+2026-10-31T13:29:20.6123028Z /tmp/gh-aw/sandbox/firewall/logs/api-proxy-logs/otel.jsonl
+2026-10-31T13:29:20.6123528Z /tmp/gh-aw/sandbox/firewall/logs/api-proxy-logs/agent-runtime/started-at-ms
+2026-10-31T13:29:20.6124058Z /tmp/gh-aw/sandbox/firewall/logs/api-proxy-logs/token-tracker-audit.jsonl
+2026-10-31T13:29:20.6124523Z /tmp/gh-aw/sandbox/firewall/logs/api-proxy-logs/models.json
+2026-10-31T13:29:20.6124948Z /tmp/gh-aw/sandbox/firewall/logs/cli-proxy-logs/access.jsonl
+2026-10-31T13:29:20.6125330Z /tmp/gh-aw/sandbox/firewall/logs/cache.log
+2026-10-31T13:29:20.6158090Z ##[group]Run rm -f /tmp/gh-aw/agent_usage.json
+2026-10-31T13:29:20.6158487Z [36;1mrm -f /tmp/gh-aw/agent_usage.json[0m
+2026-10-31T13:29:20.6170577Z shell: /usr/bin/bash -e {0}
+2026-10-31T13:29:20.6170863Z env:
+2026-10-31T13:29:20.6171084Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-10-31T13:29:20.6171643Z   OTEL_SERVICE_NAME: gh-aw.issue-triage
+2026-10-31T13:29:20.6172447Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=pip%20issue%20triage,gh-aw.repository=Riden28/pip-triage-sandbox,gh-aw.run.id=41205392118,github.run_id=41205392118,gh-aw.engine.id=gemini
+2026-10-31T13:29:20.6173236Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-10-31T13:29:20.6173551Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-10-31T13:29:20.6173874Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-10-31T13:29:20.6174149Z   GH_AW_RUNTIME_FEATURES: 
+2026-10-31T13:29:20.6174463Z   GITHUB_AW_OTEL_TRACE_ID: 28ca61df46c353d8c53f68c42ed3f654
+2026-10-31T13:29:20.6174846Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: 942e12583b041120
+2026-10-31T13:29:20.6175228Z   GITHUB_AW_OTEL_JOB_START_MS: 1793453358194
+2026-10-31T13:29:20.6175524Z ##[endgroup]
+2026-10-31T13:29:20.6259559Z ##[group]Run mkdir -p "/tmp/gh-aw/threat-detection"
+2026-10-31T13:29:20.6259988Z [36;1mmkdir -p "/tmp/gh-aw/threat-detection"[0m
+2026-10-31T13:29:20.6260564Z [36;1mevidence_tmp="/tmp/gh-aw/threat-detection/execution.json.tmp"[0m
+2026-10-31T13:29:20.6261667Z [36;1mprintf '{"version":1,"component":"detection","run_id":%s,"run_attempt":%s,"state":"not_started"}\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > "$evidence_tmp"[0m
+2026-10-31T13:29:20.6262436Z [36;1mmv "$evidence_tmp" "/tmp/gh-aw/threat-detection/execution.json"[0m
+2026-10-31T13:29:20.6274391Z shell: /usr/bin/bash -e {0}
+2026-10-31T13:29:20.6274676Z env:
+2026-10-31T13:29:20.6274904Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-10-31T13:29:20.6275206Z   OTEL_SERVICE_NAME: gh-aw.issue-triage
+2026-10-31T13:29:20.6276010Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=pip%20issue%20triage,gh-aw.repository=Riden28/pip-triage-sandbox,gh-aw.run.id=41205392118,github.run_id=41205392118,gh-aw.engine.id=gemini
+2026-10-31T13:29:20.6276839Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-10-31T13:29:20.6277144Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-10-31T13:29:20.6277480Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-10-31T13:29:20.6277763Z   GH_AW_RUNTIME_FEATURES: 
+2026-10-31T13:29:20.6278075Z   GITHUB_AW_OTEL_TRACE_ID: 28ca61df46c353d8c53f68c42ed3f654
+2026-10-31T13:29:20.6278458Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: 942e12583b041120
+2026-10-31T13:29:20.6278795Z   GITHUB_AW_OTEL_JOB_START_MS: 1793453358194
+2026-10-31T13:29:20.6279136Z ##[endgroup]
+2026-10-31T13:29:20.6358248Z ##[group]Run rm -rf /tmp/gh-aw/sandbox/agent/logs/copilot-session-state
+2026-10-31T13:29:20.6358793Z [36;1mrm -rf /tmp/gh-aw/sandbox/agent/logs/copilot-session-state[0m
+2026-10-31T13:29:20.6370654Z shell: /usr/bin/bash -e {0}
+2026-10-31T13:29:20.6370944Z env:
+2026-10-31T13:29:20.6371171Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-10-31T13:29:20.6371742Z   OTEL_SERVICE_NAME: gh-aw.issue-triage
+2026-10-31T13:29:20.6372555Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=pip%20issue%20triage,gh-aw.repository=Riden28/pip-triage-sandbox,gh-aw.run.id=41205392118,github.run_id=41205392118,gh-aw.engine.id=gemini
+2026-10-31T13:29:20.6373378Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-10-31T13:29:20.6373690Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-10-31T13:29:20.6374019Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-10-31T13:29:20.6374301Z   GH_AW_RUNTIME_FEATURES: 
+2026-10-31T13:29:20.6374613Z   GITHUB_AW_OTEL_TRACE_ID: 28ca61df46c353d8c53f68c42ed3f654
+2026-10-31T13:29:20.6375060Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: 942e12583b041120
+2026-10-31T13:29:20.6375392Z   GITHUB_AW_OTEL_JOB_START_MS: 1793453358194
+2026-10-31T13:29:20.6375693Z ##[endgroup]
+2026-10-31T13:29:20.6443209Z ##[group]Run rm -rf /tmp/gh-aw/sandbox/firewall/logs
+2026-10-31T13:29:20.6443636Z [36;1mrm -rf /tmp/gh-aw/sandbox/firewall/logs[0m
+2026-10-31T13:29:20.6443992Z [36;1mrm -rf /tmp/gh-aw/sandbox/firewall/audit[0m
+2026-10-31T13:29:20.6455216Z shell: /usr/bin/bash -e {0}
+2026-10-31T13:29:20.6455536Z env:
+2026-10-31T13:29:20.6455766Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-10-31T13:29:20.6456072Z   OTEL_SERVICE_NAME: gh-aw.issue-triage
+2026-10-31T13:29:20.6456886Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=pip%20issue%20triage,gh-aw.repository=Riden28/pip-triage-sandbox,gh-aw.run.id=41205392118,github.run_id=41205392118,gh-aw.engine.id=gemini
+2026-10-31T13:29:20.6457672Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-10-31T13:29:20.6457977Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-10-31T13:29:20.6458301Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-10-31T13:29:20.6458569Z   GH_AW_RUNTIME_FEATURES: 
+2026-10-31T13:29:20.6458923Z   GITHUB_AW_OTEL_TRACE_ID: 28ca61df46c353d8c53f68c42ed3f654
+2026-10-31T13:29:20.6459297Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: 942e12583b041120
+2026-10-31T13:29:20.6459634Z   GITHUB_AW_OTEL_JOB_START_MS: 1793453358194
+2026-10-31T13:29:20.6459935Z ##[endgroup]
+2026-10-31T13:29:20.6538592Z ##[group]Run bash "${RUNNER_TEMP}/gh-aw/actions/download_docker_images.sh" ghcr.io/github/gh-aw-firewall/agent:0.29.0@sha256:b14bd399376180b5649a9324be3b50fbfc82bfe8f0c80045840416b5a4e65b96 ghcr.io/github/gh-aw-firewall/api-proxy:0.29.0@sha256:baff00b856a4bdc93bce134928c70af3d3492f2e518757115042040674d56b0b ghcr.io/github/gh-aw-firewall/cli-proxy:0.29.0@sha256:087a8e4efff8ac62d46e106cd22005c002822b1481fc233097799511be353b5d ghcr.io/github/gh-aw-firewall/squid:0.29.0@sha256:6e0cbf7f980beb78b5461563a8164f6439ca959bc93733d5a6b52972e523ed50
+2026-10-31T13:29:20.6542998Z [36;1mbash "${RUNNER_TEMP}/gh-aw/actions/download_docker_images.sh" ghcr.io/github/gh-aw-firewall/agent:0.29.0@sha256:b14bd399376180b5649a9324be3b50fbfc82bfe8f0c80045840416b5a4e65b96 ghcr.io/github/gh-aw-firewall/api-proxy:0.29.0@sha256:baff00b856a4bdc93bce134928c70af3d3492f2e518757115042040674d56b0b ghcr.io/github/gh-aw-firewall/cli-proxy:0.29.0@sha256:087a8e4efff8ac62d46e106cd22005c002822b1481fc233097799511be353b5d ghcr.io/github/gh-aw-firewall/squid:0.29.0@sha256:6e0cbf7f980beb78b5461563a8164f6439ca959bc93733d5a6b52972e523ed50[0m
+2026-10-31T13:29:20.6556662Z shell: /usr/bin/bash -e {0}
+2026-10-31T13:29:20.6556937Z env:
+2026-10-31T13:29:20.6557167Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-10-31T13:29:20.6557484Z   OTEL_SERVICE_NAME: gh-aw.issue-triage
+2026-10-31T13:29:20.6558289Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=pip%20issue%20triage,gh-aw.repository=Riden28/pip-triage-sandbox,gh-aw.run.id=41205392118,github.run_id=41205392118,gh-aw.engine.id=gemini
+2026-10-31T13:29:20.6559082Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-10-31T13:29:20.6559383Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-10-31T13:29:20.6559719Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-10-31T13:29:20.6559998Z   GH_AW_RUNTIME_FEATURES: 
+2026-10-31T13:29:20.6560312Z   GITHUB_AW_OTEL_TRACE_ID: 28ca61df46c353d8c53f68c42ed3f654
+2026-10-31T13:29:20.6560693Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: 942e12583b041120
+2026-10-31T13:29:20.6561029Z   GITHUB_AW_OTEL_JOB_START_MS: 1793453358194
+2026-10-31T13:29:20.6561607Z ##[endgroup]
+2026-10-31T13:29:20.6612593Z Starting download of 4 image(s) with max 4 concurrent downloads...
+2026-10-31T13:29:20.6677982Z Attempt 1 of 3: Pulling ghcr.io/github/gh-aw-firewall/agent:0.29.0@sha256:b14bd399376180b5649a9324be3b50fbfc82bfe8f0c80045840416b5a4e65b96...
+2026-10-31T13:29:20.6699185Z Attempt 1 of 3: Pulling ghcr.io/github/gh-aw-firewall/api-proxy:0.29.0@sha256:baff00b856a4bdc93bce134928c70af3d3492f2e518757115042040674d56b0b...
+2026-10-31T13:29:20.6714931Z Attempt 1 of 3: Pulling ghcr.io/github/gh-aw-firewall/cli-proxy:0.29.0@sha256:087a8e4efff8ac62d46e106cd22005c002822b1481fc233097799511be353b5d...
+2026-10-31T13:29:20.6732133Z Attempt 1 of 3: Pulling ghcr.io/github/gh-aw-firewall/squid:0.29.0@sha256:6e0cbf7f980beb78b5461563a8164f6439ca959bc93733d5a6b52972e523ed50...
+2026-10-31T13:29:21.3705765Z ghcr.io/github/gh-aw-firewall/squid:0.29.0@sha256:6e0cbf7f980beb78b5461563a8164f6439ca959bc93733d5a6b52972e523ed50
+2026-10-31T13:29:21.3720237Z Successfully pulled ghcr.io/github/gh-aw-firewall/squid:0.29.0@sha256:6e0cbf7f980beb78b5461563a8164f6439ca959bc93733d5a6b52972e523ed50
+2026-10-31T13:29:21.3721946Z Tagging digest-pinned image as ghcr.io/github/gh-aw-firewall/squid:0.29.0
+2026-10-31T13:29:21.3893251Z Aliasing ghcr.io/github/gh-aw-firewall/squid:0.29.0 as ghcr.io/github/gh-aw-firewall/squid:latest
+2026-10-31T13:29:29.6390549Z ghcr.io/github/gh-aw-firewall/cli-proxy:0.29.0@sha256:087a8e4efff8ac62d46e106cd22005c002822b1481fc233097799511be353b5d
+2026-10-31T13:29:29.6470326Z Successfully pulled ghcr.io/github/gh-aw-firewall/cli-proxy:0.29.0@sha256:087a8e4efff8ac62d46e106cd22005c002822b1481fc233097799511be353b5d
+2026-10-31T13:29:29.6489214Z Tagging digest-pinned image as ghcr.io/github/gh-aw-firewall/cli-proxy:0.29.0
+2026-10-31T13:29:29.6815564Z Aliasing ghcr.io/github/gh-aw-firewall/cli-proxy:0.29.0 as ghcr.io/github/gh-aw-firewall/cli-proxy:latest
+2026-10-31T13:29:29.7537245Z ghcr.io/github/gh-aw-firewall/api-proxy:0.29.0@sha256:baff00b856a4bdc93bce134928c70af3d3492f2e518757115042040674d56b0b
+2026-10-31T13:29:29.7554093Z Successfully pulled ghcr.io/github/gh-aw-firewall/api-proxy:0.29.0@sha256:baff00b856a4bdc93bce134928c70af3d3492f2e518757115042040674d56b0b
+2026-10-31T13:29:29.7555883Z Tagging digest-pinned image as ghcr.io/github/gh-aw-firewall/api-proxy:0.29.0
+2026-10-31T13:29:29.7807357Z Aliasing ghcr.io/github/gh-aw-firewall/api-proxy:0.29.0 as ghcr.io/github/gh-aw-firewall/api-proxy:latest
+2026-10-31T13:29:38.1162104Z ghcr.io/github/gh-aw-firewall/agent:0.29.0@sha256:b14bd399376180b5649a9324be3b50fbfc82bfe8f0c80045840416b5a4e65b96
+2026-10-31T13:29:38.1178961Z Successfully pulled ghcr.io/github/gh-aw-firewall/agent:0.29.0@sha256:b14bd399376180b5649a9324be3b50fbfc82bfe8f0c80045840416b5a4e65b96
+2026-10-31T13:29:38.1180481Z Tagging digest-pinned image as ghcr.io/github/gh-aw-firewall/agent:0.29.0
+2026-10-31T13:29:38.1348968Z Aliasing ghcr.io/github/gh-aw-firewall/agent:0.29.0 as ghcr.io/github/gh-aw-firewall/agent:latest
+2026-10-31T13:29:38.1517334Z All images downloaded successfully
+2026-10-31T13:29:38.1552115Z ##[group]Run if [[ -n "$OUTPUT_TYPES" || "$HAS_PATCH" == "true" ]]; then
+2026-10-31T13:29:38.1552647Z [36;1mif [[ -n "$OUTPUT_TYPES" || "$HAS_PATCH" == "true" ]]; then[0m
+2026-10-31T13:29:38.1553074Z [36;1m  echo "run_detection=true" >> "$GITHUB_OUTPUT"[0m
+2026-10-31T13:29:38.1553566Z [36;1m  echo "Detection will run: output_types=$OUTPUT_TYPES, has_patch=$HAS_PATCH"[0m
+2026-10-31T13:29:38.1554005Z [36;1melse[0m
+2026-10-31T13:29:38.1554294Z [36;1m  echo "run_detection=false" >> "$GITHUB_OUTPUT"[0m
+2026-10-31T13:29:38.1554735Z [36;1m  echo "Detection skipped: no agent outputs or patches to analyze"[0m
+2026-10-31T13:29:38.1555118Z [36;1mfi[0m
+2026-10-31T13:29:38.1568158Z shell: /usr/bin/bash -e {0}
+2026-10-31T13:29:38.1568440Z env:
+2026-10-31T13:29:38.1568675Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-10-31T13:29:38.1568974Z   OTEL_SERVICE_NAME: gh-aw.issue-triage
+2026-10-31T13:29:38.1569842Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=pip%20issue%20triage,gh-aw.repository=Riden28/pip-triage-sandbox,gh-aw.run.id=41205392118,github.run_id=41205392118,gh-aw.engine.id=gemini
+2026-10-31T13:29:38.1570631Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-10-31T13:29:38.1570939Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-10-31T13:29:38.1571457Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-10-31T13:29:38.1571766Z   GH_AW_RUNTIME_FEATURES: 
+2026-10-31T13:29:38.1572091Z   GITHUB_AW_OTEL_TRACE_ID: 28ca61df46c353d8c53f68c42ed3f654
+2026-10-31T13:29:38.1572470Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: 942e12583b041120
+2026-10-31T13:29:38.1572807Z   GITHUB_AW_OTEL_JOB_START_MS: 1793453358194
+2026-10-31T13:29:38.1573130Z   OUTPUT_TYPES: add_labels,add_comment
+2026-10-31T13:29:38.1573414Z   HAS_PATCH: false
+2026-10-31T13:29:38.1573647Z ##[endgroup]
+2026-10-31T13:29:38.1607761Z Detection will run: output_types=add_labels,add_comment, has_patch=false
+2026-10-31T13:29:38.1639706Z ##[group]Run rm -f "${RUNNER_TEMP}/gh-aw/mcp-config/mcp-servers.json"
+2026-10-31T13:29:38.1640246Z [36;1mrm -f "${RUNNER_TEMP}/gh-aw/mcp-config/mcp-servers.json"[0m
+2026-10-31T13:29:38.1640661Z [36;1mrm -f "$HOME/.copilot/mcp-config.json"[0m
+2026-10-31T13:29:38.1641049Z [36;1mrm -f "$GITHUB_WORKSPACE/.gemini/settings.json"[0m
+2026-10-31T13:29:38.1653664Z shell: /usr/bin/bash -e {0}
+2026-10-31T13:29:38.1653960Z env:
+2026-10-31T13:29:38.1654190Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-10-31T13:29:38.1654490Z   OTEL_SERVICE_NAME: gh-aw.issue-triage
+2026-10-31T13:29:38.1655302Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=pip%20issue%20triage,gh-aw.repository=Riden28/pip-triage-sandbox,gh-aw.run.id=41205392118,github.run_id=41205392118,gh-aw.engine.id=gemini
+2026-10-31T13:29:38.1656086Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-10-31T13:29:38.1656394Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-10-31T13:29:38.1656723Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-10-31T13:29:38.1657036Z   GH_AW_RUNTIME_FEATURES: 
+2026-10-31T13:29:38.1657357Z   GITHUB_AW_OTEL_TRACE_ID: 28ca61df46c353d8c53f68c42ed3f654
+2026-10-31T13:29:38.1657744Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: 942e12583b041120
+2026-10-31T13:29:38.1658081Z   GITHUB_AW_OTEL_JOB_START_MS: 1793453358194
+2026-10-31T13:29:38.1658376Z ##[endgroup]
+2026-10-31T13:29:38.1750254Z ##[group]Run bash "${RUNNER_TEMP}/gh-aw/actions/prepare_threat_detection_files.sh"
+2026-10-31T13:29:38.1750988Z [36;1mbash "${RUNNER_TEMP}/gh-aw/actions/prepare_threat_detection_files.sh"[0m
+2026-10-31T13:29:38.1763767Z shell: /usr/bin/bash -e {0}
+2026-10-31T13:29:38.1764062Z env:
+2026-10-31T13:29:38.1764294Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-10-31T13:29:38.1764596Z   OTEL_SERVICE_NAME: gh-aw.issue-triage
+2026-10-31T13:29:38.1765427Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=pip%20issue%20triage,gh-aw.repository=Riden28/pip-triage-sandbox,gh-aw.run.id=41205392118,github.run_id=41205392118,gh-aw.engine.id=gemini
+2026-10-31T13:29:38.1766237Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-10-31T13:29:38.1766547Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-10-31T13:29:38.1766871Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-10-31T13:29:38.1767143Z   GH_AW_RUNTIME_FEATURES: 
+2026-10-31T13:29:38.1767460Z   GITHUB_AW_OTEL_TRACE_ID: 28ca61df46c353d8c53f68c42ed3f654
+2026-10-31T13:29:38.1767895Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: 942e12583b041120
+2026-10-31T13:29:38.1768223Z   GITHUB_AW_OTEL_JOB_START_MS: 1793453358194
+2026-10-31T13:29:38.1768536Z ##[endgroup]
+2026-10-31T13:29:38.1883461Z Prepared threat detection files:
+2026-10-31T13:29:38.1894251Z total 24
+2026-10-31T13:29:38.1894899Z drwxr-xr-x 3 runner runner 4096 Oct 31 13:29 .
+2026-10-31T13:29:38.1895749Z drwxr-xr-x 7 runner runner 4096 Oct 31 13:29 ..
+2026-10-31T13:29:38.1896543Z -rw-r--r-- 1 runner runner  611 Oct 31 13:29 agent_output.json
+2026-10-31T13:29:38.1899307Z drwxr-xr-x 2 runner runner 4096 Oct 31 13:29 aw-prompts
+2026-10-31T13:29:38.1899987Z -rw-r--r-- 1 runner runner 1553 Oct 31 13:29 aw_info.json
+2026-10-31T13:29:38.1900631Z -rw-r--r-- 1 runner runner   97 Oct 31 13:29 execution.json
+2026-10-31T13:29:38.1980052Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-10-31T13:29:38.1980447Z with:
+2026-10-31T13:29:38.1980670Z   path: reviewer
+2026-10-31T13:29:38.1980910Z   persist-credentials: false
+2026-10-31T13:29:38.1981212Z   sparse-checkout: .github/threat-detection
+2026-10-31T13:29:38.1981818Z   repository: Riden28/pip-triage-sandbox
+2026-10-31T13:29:38.1984379Z   token: ***
+2026-10-31T13:29:38.1984601Z   ssh-strict: true
+2026-10-31T13:29:38.1984835Z   ssh-user: git
+2026-10-31T13:29:38.1985052Z   clean: true
+2026-10-31T13:29:38.1985296Z   sparse-checkout-cone-mode: true
+2026-10-31T13:29:38.1985574Z   fetch-depth: 1
+2026-10-31T13:29:38.1985800Z   fetch-tags: false
+2026-10-31T13:29:38.1986034Z   show-progress: true
+2026-10-31T13:29:38.1986258Z   lfs: false
+2026-10-31T13:29:38.1986474Z   submodules: false
+2026-10-31T13:29:38.1986703Z   set-safe-directory: true
+2026-10-31T13:29:38.1986979Z   allow-unsafe-pr-checkout: false
+2026-10-31T13:29:38.1987250Z env:
+2026-10-31T13:29:38.1987514Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-10-31T13:29:38.1987803Z   OTEL_SERVICE_NAME: gh-aw.issue-triage
+2026-10-31T13:29:38.1988603Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=pip%20issue%20triage,gh-aw.repository=Riden28/pip-triage-sandbox,gh-aw.run.id=41205392118,github.run_id=41205392118,gh-aw.engine.id=gemini
+2026-10-31T13:29:38.1989405Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-10-31T13:29:38.1989700Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-10-31T13:29:38.1990036Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-10-31T13:29:38.1990304Z   GH_AW_RUNTIME_FEATURES: 
+2026-10-31T13:29:38.1990628Z   GITHUB_AW_OTEL_TRACE_ID: 28ca61df46c353d8c53f68c42ed3f654
+2026-10-31T13:29:38.1991011Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: 942e12583b041120
+2026-10-31T13:29:38.1991515Z   GITHUB_AW_OTEL_JOB_START_MS: 1793453358194
+2026-10-31T13:29:38.1991830Z ##[endgroup]
+2026-10-31T13:29:38.3111159Z Syncing repository: Riden28/pip-triage-sandbox
+2026-10-31T13:29:38.3113331Z ##[group]Getting Git version info
+2026-10-31T13:29:38.3114241Z Working directory is '/home/runner/work/pip-triage-sandbox/pip-triage-sandbox/reviewer'
+2026-10-31T13:29:38.3115431Z [command]/usr/bin/git version
+2026-10-31T13:29:38.3274403Z git version 2.56.0
+2026-10-31T13:29:38.3353932Z ##[endgroup]
+2026-10-31T13:29:38.3365219Z Temporarily overriding HOME='/home/runner/work/_temp/745262a8-7481-42a9-b464-d2bde235695b' before making global git config changes
+2026-10-31T13:29:38.3367952Z Adding repository directory to the temporary git global config as a safe directory
+2026-10-31T13:29:38.3369577Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pip-triage-sandbox/pip-triage-sandbox/reviewer
+2026-10-31T13:29:38.3410810Z ##[group]Determining repository object format
+2026-10-31T13:29:38.3412242Z ##[endgroup]
+2026-10-31T13:29:38.3413198Z ##[group]Initializing the repository
+2026-10-31T13:29:38.3414533Z [command]/usr/bin/git init /home/runner/work/pip-triage-sandbox/pip-triage-sandbox/reviewer
+2026-10-31T13:29:38.3543506Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-10-31T13:29:38.3565614Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-10-31T13:29:38.3592754Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-10-31T13:29:38.3613983Z hint: call:
+2026-10-31T13:29:38.3621997Z hint:
+2026-10-31T13:29:38.3622524Z hint: 	git config --global init.defaultBranch <name>
+2026-10-31T13:29:38.3623095Z hint:
+2026-10-31T13:29:38.3623770Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-10-31T13:29:38.3624682Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-10-31T13:29:38.3625379Z hint:
+2026-10-31T13:29:38.3625750Z hint: 	git branch -m <name>
+2026-10-31T13:29:38.3626174Z hint:
+2026-10-31T13:29:38.3626771Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-10-31T13:29:38.3628429Z Initialized empty Git repository in /home/runner/work/pip-triage-sandbox/pip-triage-sandbox/reviewer/.git/
+2026-10-31T13:29:38.3629586Z [command]/usr/bin/git remote add origin https://github.com/Riden28/pip-triage-sandbox
+2026-10-31T13:29:38.3713500Z ##[endgroup]
+2026-10-31T13:29:38.3743153Z ##[group]Disabling automatic garbage collection
+2026-10-31T13:29:38.3764053Z [command]/usr/bin/git config --local gc.auto 0
+2026-10-31T13:29:38.3812629Z ##[endgroup]
+2026-10-31T13:29:38.3842014Z ##[group]Setting up auth
+2026-10-31T13:29:38.3859000Z Removing SSH command configuration
+2026-10-31T13:29:38.3882470Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-10-31T13:29:38.3885226Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-10-31T13:29:38.4337584Z Removing HTTP extra header
+2026-10-31T13:29:38.4338566Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-31T13:29:38.4366002Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-10-31T13:29:38.4634234Z Removing includeIf entries pointing to credentials config files
+2026-10-31T13:29:38.4636678Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-10-31T13:29:38.4704803Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-10-31T13:29:38.5072874Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-e34974f9-8dd1-40f8-b195-2af1de832a3e.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-10-31T13:29:38.5149280Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/pip-triage-sandbox/pip-triage-sandbox/reviewer/.git.path /home/runner/work/_temp/git-credentials-e34974f9-8dd1-40f8-b195-2af1de832a3e.config
+2026-10-31T13:29:38.5214128Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/pip-triage-sandbox/pip-triage-sandbox/reviewer/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-e34974f9-8dd1-40f8-b195-2af1de832a3e.config
+2026-10-31T13:29:38.5274011Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/reviewer/.git.path /github/runner_temp/git-credentials-e34974f9-8dd1-40f8-b195-2af1de832a3e.config
+2026-10-31T13:29:38.5346802Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/reviewer/.git/worktrees/*.path /github/runner_temp/git-credentials-e34974f9-8dd1-40f8-b195-2af1de832a3e.config
+2026-10-31T13:29:38.5406338Z ##[endgroup]
+2026-10-31T13:29:38.5407116Z ##[group]Fetching the repository
+2026-10-31T13:29:38.5408733Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +3b2b130154169552765c1dd90699ef194faee346:refs/remotes/origin/main
+2026-10-31T13:29:39.0813507Z From https://github.com/Riden28/pip-triage-sandbox
+2026-10-31T13:29:39.0815091Z  * [new ref]         3b2b130154169552765c1dd90699ef194faee346 -> origin/main
+2026-10-31T13:29:39.0827468Z [command]/usr/bin/git branch --list --remote origin/main
+2026-10-31T13:29:39.0861013Z   origin/main
+2026-10-31T13:29:39.0869998Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+2026-10-31T13:29:39.0898929Z 3b2b130154169552765c1dd90699ef194faee346
+2026-10-31T13:29:39.0909825Z ##[endgroup]
+2026-10-31T13:29:39.0910681Z ##[group]Determining the checkout info
+2026-10-31T13:29:39.0911782Z ##[endgroup]
+2026-10-31T13:29:39.0912520Z ##[group]Setting up sparse checkout
+2026-10-31T13:29:39.0913916Z [command]/usr/bin/git sparse-checkout set .github/threat-detection
+2026-10-31T13:29:39.0969664Z ##[endgroup]
+2026-10-31T13:29:39.0970563Z ##[group]Checking out the ref
+2026-10-31T13:29:39.0977029Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-10-31T13:29:39.6771775Z Switched to a new branch 'main'
+2026-10-31T13:29:39.6775705Z branch 'main' set up to track 'origin/main'.
+2026-10-31T13:29:39.6797262Z ##[endgroup]
+2026-10-31T13:29:39.6834420Z [command]/usr/bin/git log -1 --format=%H
+2026-10-31T13:29:39.6865412Z 3b2b130154169552765c1dd90699ef194faee346
+2026-10-31T13:29:39.6881194Z ##[group]Removing auth
+2026-10-31T13:29:39.6882234Z Removing SSH command configuration
+2026-10-31T13:29:39.6883187Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-10-31T13:29:39.6922914Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-10-31T13:29:39.7183279Z Removing HTTP extra header
+2026-10-31T13:29:39.7186396Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-31T13:29:39.7245163Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-10-31T13:29:39.7468403Z Removing includeIf entries pointing to credentials config files
+2026-10-31T13:29:39.7472679Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-10-31T13:29:39.7511778Z includeif.gitdir:/home/runner/work/pip-triage-sandbox/pip-triage-sandbox/reviewer/.git.path
+2026-10-31T13:29:39.7513483Z includeif.gitdir:/home/runner/work/pip-triage-sandbox/pip-triage-sandbox/reviewer/.git/worktrees/*.path
+2026-10-31T13:29:39.7524800Z includeif.gitdir:/github/workspace/reviewer/.git.path
+2026-10-31T13:29:39.7526113Z includeif.gitdir:/github/workspace/reviewer/.git/worktrees/*.path
+2026-10-31T13:29:39.7553731Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/pip-triage-sandbox/pip-triage-sandbox/reviewer/.git.path
+2026-10-31T13:29:39.7584282Z /home/runner/work/_temp/git-credentials-e34974f9-8dd1-40f8-b195-2af1de832a3e.config
+2026-10-31T13:29:39.7599021Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/pip-triage-sandbox/pip-triage-sandbox/reviewer/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-e34974f9\-8dd1\-40f8\-b195\-2af1de832a3e\.config
+2026-10-31T13:29:39.7652072Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/pip-triage-sandbox/pip-triage-sandbox/reviewer/.git/worktrees/*.path
+2026-10-31T13:29:39.7700549Z /home/runner/work/_temp/git-credentials-e34974f9-8dd1-40f8-b195-2af1de832a3e.config
+2026-10-31T13:29:39.7710388Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/pip-triage-sandbox/pip-triage-sandbox/reviewer/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-e34974f9\-8dd1\-40f8\-b195\-2af1de832a3e\.config
+2026-10-31T13:29:39.7783700Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/reviewer/.git.path
+2026-10-31T13:29:39.7798121Z /github/runner_temp/git-credentials-e34974f9-8dd1-40f8-b195-2af1de832a3e.config
+2026-10-31T13:29:39.7822563Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/reviewer/.git.path \/github\/runner_temp\/git\-credentials\-e34974f9\-8dd1\-40f8\-b195\-2af1de832a3e\.config
+2026-10-31T13:29:39.7863680Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/reviewer/.git/worktrees/*.path
+2026-10-31T13:29:39.7893158Z /github/runner_temp/git-credentials-e34974f9-8dd1-40f8-b195-2af1de832a3e.config
+2026-10-31T13:29:39.7901900Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/reviewer/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-e34974f9\-8dd1\-40f8\-b195\-2af1de832a3e\.config
+2026-10-31T13:29:39.7957480Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-10-31T13:29:39.8199593Z Removing credentials config '/home/runner/work/_temp/git-credentials-e34974f9-8dd1-40f8-b195-2af1de832a3e.config'
+2026-10-31T13:29:39.8209307Z ##[endgroup]
+2026-10-31T13:29:39.8378789Z ##[group]Run actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
+2026-10-31T13:29:39.8379212Z with:
+2026-10-31T13:29:39.8380390Z   script: const path = require('path');
+const actionsDir = path.join(process.env.RUNNER_TEMP, 'gh-aw', 'actions');
+const { setupGlobals } = require(path.join(actionsDir, 'setup_globals.cjs'));
+setupGlobals(core, github, context, exec, io, getOctokit);
+const { main } = require(path.join(actionsDir, 'setup_threat_detection.cjs'));
+await main();
+
+2026-10-31T13:29:39.8384213Z   github-token: ***
+2026-10-31T13:29:39.8384462Z   debug: false
+2026-10-31T13:29:39.8384718Z   user-agent: actions/github-script
+2026-10-31T13:29:39.8385012Z   result-encoding: json
+2026-10-31T13:29:39.8385262Z   retries: 0
+2026-10-31T13:29:39.8385519Z   retry-exempt-status-codes: 400,401,403,404,422
+2026-10-31T13:29:39.8385837Z env:
+2026-10-31T13:29:39.8386060Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-10-31T13:29:39.8386358Z   OTEL_SERVICE_NAME: gh-aw.issue-triage
+2026-10-31T13:29:39.8387182Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=pip%20issue%20triage,gh-aw.repository=Riden28/pip-triage-sandbox,gh-aw.run.id=41205392118,github.run_id=41205392118,gh-aw.engine.id=gemini
+2026-10-31T13:29:39.8387979Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-10-31T13:29:39.8388291Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-10-31T13:29:39.8388620Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-10-31T13:29:39.8388897Z   GH_AW_RUNTIME_FEATURES: 
+2026-10-31T13:29:39.8389214Z   GITHUB_AW_OTEL_TRACE_ID: 28ca61df46c353d8c53f68c42ed3f654
+2026-10-31T13:29:39.8389599Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: 942e12583b041120
+2026-10-31T13:29:39.8389950Z   GITHUB_AW_OTEL_JOB_START_MS: 1793453358194
+2026-10-31T13:29:39.8390275Z   WORKFLOW_NAME: pip issue triage
+2026-10-31T13:29:39.8390964Z   WORKFLOW_DESCRIPTION: First-pass triage of newly opened issues. Adds up to three labels from an allowlist and at most one comment; never closes, assigns, edits or pushes.
+2026-10-31T13:29:39.8391921Z   HAS_PATCH: false
+2026-10-31T13:29:39.8392185Z   GH_AW_DETECTION_CONTINUE_ON_ERROR: false
+2026-10-31T13:29:39.8394601Z   GH_AW_DETECTION_SKIP_PROMPT_SUMMARY: true
+2026-10-31T13:29:39.8394923Z ##[endgroup]
+2026-10-31T13:29:39.9625270Z Removed framework system prompt block from /tmp/gh-aw/threat-detection/aw-prompts/prompt.txt
+2026-10-31T13:29:39.9627281Z Prompt file found: /tmp/gh-aw/threat-detection/aw-prompts/prompt.txt (988 bytes)
+2026-10-31T13:29:39.9628681Z Agent output file found: /tmp/gh-aw/threat-detection/agent_output.json (611 bytes)
+2026-10-31T13:29:39.9643454Z Skipping threat detection prompt step summary (external detector renders its own prompt)
+2026-10-31T13:29:39.9644455Z Threat detection setup completed
+2026-10-31T13:29:39.9841584Z ##[group]Run mkdir -p /tmp/gh-aw/threat-detection
+2026-10-31T13:29:39.9842452Z [36;1mmkdir -p /tmp/gh-aw/threat-detection[0m
+2026-10-31T13:29:39.9843270Z [36;1mtouch /tmp/gh-aw/threat-detection/detection.log[0m
+2026-10-31T13:29:39.9864997Z shell: /usr/bin/bash -e {0}
+2026-10-31T13:29:39.9865466Z env:
+2026-10-31T13:29:39.9865855Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-10-31T13:29:39.9866777Z   OTEL_SERVICE_NAME: gh-aw.issue-triage
+2026-10-31T13:29:39.9870772Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=pip%20issue%20triage,gh-aw.repository=Riden28/pip-triage-sandbox,gh-aw.run.id=41205392118,github.run_id=41205392118,gh-aw.engine.id=gemini
+2026-10-31T13:29:39.9872749Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-10-31T13:29:39.9873304Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-10-31T13:29:39.9873923Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-10-31T13:29:39.9874417Z   GH_AW_RUNTIME_FEATURES: 
+2026-10-31T13:29:39.9875070Z   GITHUB_AW_OTEL_TRACE_ID: 28ca61df46c353d8c53f68c42ed3f654
+2026-10-31T13:29:39.9875764Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: 942e12583b041120
+2026-10-31T13:29:39.9876377Z   GITHUB_AW_OTEL_JOB_START_MS: 1793453358194
+2026-10-31T13:29:39.9876993Z   GH_AW_PROMPT: /tmp/gh-aw/aw-prompts/prompt.txt
+2026-10-31T13:29:39.9877561Z ##[endgroup]
+2026-10-31T13:29:40.0051732Z ##[group]Run bash "${RUNNER_TEMP}/gh-aw/actions/install_awf_binary.sh" v0.29.0 --rootless
+2026-10-31T13:29:40.0052790Z [36;1mbash "${RUNNER_TEMP}/gh-aw/actions/install_awf_binary.sh" v0.29.0 --rootless[0m
+2026-10-31T13:29:40.0074541Z shell: /usr/bin/bash -e {0}
+2026-10-31T13:29:40.0075036Z env:
+2026-10-31T13:29:40.0075425Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-10-31T13:29:40.0075936Z   OTEL_SERVICE_NAME: gh-aw.issue-triage
+2026-10-31T13:29:40.0077402Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=pip%20issue%20triage,gh-aw.repository=Riden28/pip-triage-sandbox,gh-aw.run.id=41205392118,github.run_id=41205392118,gh-aw.engine.id=gemini
+2026-10-31T13:29:40.0078871Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-10-31T13:29:40.0079405Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-10-31T13:29:40.0079972Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-10-31T13:29:40.0080446Z   GH_AW_RUNTIME_FEATURES: 
+2026-10-31T13:29:40.0081000Z   GITHUB_AW_OTEL_TRACE_ID: 28ca61df46c353d8c53f68c42ed3f654
+2026-10-31T13:29:40.0082189Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: 942e12583b041120
+2026-10-31T13:29:40.0083019Z   GITHUB_AW_OTEL_JOB_START_MS: 1793453358194
+2026-10-31T13:29:40.0083855Z   GH_AW_PROMPT: /tmp/gh-aw/aw-prompts/prompt.txt
+2026-10-31T13:29:40.0084638Z ##[endgroup]
+2026-10-31T13:29:40.0318676Z Installing awf with checksum verification (version: v0.29.0, os: Linux, arch: x86_64)
+2026-10-31T13:29:40.0343554Z Cleaning up stale AWF chroot directories...
+2026-10-31T13:29:40.0595288Z Downloading checksums from 'https://github.com/github/gh-aw-firewall/releases/download/v0.29.0/checksums.txt'...
+2026-10-31T13:29:40.4082269Z Node.js >= 20 detected (v22.23.4), using lightweight bundle...
+2026-10-31T13:29:40.4102861Z Downloading bundle from 'https://github.com/github/gh-aw-firewall/releases/download/v0.29.0/awf-bundle.js'...
+2026-10-31T13:29:40.7478303Z Verifying SHA256 checksum for awf-bundle.js...
+2026-10-31T13:29:40.7562741Z ✓ Checksum verification passed for awf-bundle.js
+2026-10-31T13:29:40.7615343Z ✓ Installed awf bundle to /home/runner/.local/lib/awf/awf-bundle.js
+2026-10-31T13:29:41.3172815Z 0.29.0
+2026-10-31T13:29:41.3330826Z ✓ AWF installation complete
+2026-10-31T13:29:41.3413137Z ##[group]Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+2026-10-31T13:29:41.3413697Z with:
+2026-10-31T13:29:41.3413916Z   node-version: 24
+2026-10-31T13:29:41.3414170Z   package-manager-cache: false
+2026-10-31T13:29:41.3414444Z   check-latest: false
+2026-10-31T13:29:41.3416847Z   token: ***
+2026-10-31T13:29:41.3417067Z env:
+2026-10-31T13:29:41.3417303Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-10-31T13:29:41.3417598Z   OTEL_SERVICE_NAME: gh-aw.issue-triage
+2026-10-31T13:29:41.3418398Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=pip%20issue%20triage,gh-aw.repository=Riden28/pip-triage-sandbox,gh-aw.run.id=41205392118,github.run_id=41205392118,gh-aw.engine.id=gemini
+2026-10-31T13:29:41.3419177Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-10-31T13:29:41.3419480Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-10-31T13:29:41.3419814Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-10-31T13:29:41.3420082Z   GH_AW_RUNTIME_FEATURES: 
+2026-10-31T13:29:41.3420440Z   GITHUB_AW_OTEL_TRACE_ID: 28ca61df46c353d8c53f68c42ed3f654
+2026-10-31T13:29:41.3420813Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: 942e12583b041120
+2026-10-31T13:29:41.3421182Z   GITHUB_AW_OTEL_JOB_START_MS: 1793453358194
+2026-10-31T13:29:41.3421779Z   GH_AW_PROMPT: /tmp/gh-aw/aw-prompts/prompt.txt
+2026-10-31T13:29:41.3422109Z ##[endgroup]
+2026-10-31T13:29:41.4763821Z Found in cache @ /opt/hostedtoolcache/node/24.22.1/x64
+2026-10-31T13:29:41.5773096Z ##[group]Environment details
+2026-10-31T13:29:41.9916687Z node: v24.22.1
+2026-10-31T13:29:41.9917585Z npm: 11.19.1
+2026-10-31T13:29:41.9918163Z yarn: 1.22.22
+2026-10-31T13:29:41.9919047Z ##[endgroup]
+2026-10-31T13:29:42.0036975Z ##[group]Run bash "${RUNNER_TEMP}/gh-aw/actions/install_copilot_cli.sh" 1.0.101 --checksums-sha256 018625eac68670d66ede904b9b82cdcd6ab8f87ba20e6e1fbdf0b62c8295d5be --prefer-toolcache
+2026-10-31T13:29:42.0038247Z [36;1mbash "${RUNNER_TEMP}/gh-aw/actions/install_copilot_cli.sh" 1.0.101 --checksums-sha256 018625eac68670d66ede904b9b82cdcd6ab8f87ba20e6e1fbdf0b62c8295d5be --prefer-toolcache[0m
+2026-10-31T13:29:42.0056279Z shell: /usr/bin/bash -e {0}
+2026-10-31T13:29:42.0056576Z env:
+2026-10-31T13:29:42.0056826Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-10-31T13:29:42.0057125Z   OTEL_SERVICE_NAME: gh-aw.issue-triage
+2026-10-31T13:29:42.0057942Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=pip%20issue%20triage,gh-aw.repository=Riden28/pip-triage-sandbox,gh-aw.run.id=41205392118,github.run_id=41205392118,gh-aw.engine.id=gemini
+2026-10-31T13:29:42.0058734Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-10-31T13:29:42.0059041Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-10-31T13:29:42.0059413Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-10-31T13:29:42.0059685Z   GH_AW_RUNTIME_FEATURES: 
+2026-10-31T13:29:42.0060006Z   GITHUB_AW_OTEL_TRACE_ID: 28ca61df46c353d8c53f68c42ed3f654
+2026-10-31T13:29:42.0060381Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: 942e12583b041120
+2026-10-31T13:29:42.0060721Z   GITHUB_AW_OTEL_JOB_START_MS: 1793453358194
+2026-10-31T13:29:42.0061078Z   GH_AW_PROMPT: /tmp/gh-aw/aw-prompts/prompt.txt
+2026-10-31T13:29:42.0061574Z   GH_HOST: github.com
+2026-10-31T13:29:42.0061831Z   GH_AW_COPILOT_MIN_VERSION: 1.0.35
+2026-10-31T13:29:42.0062115Z ##[endgroup]
+2026-10-31T13:29:42.0157659Z Ensuring correct ownership of /home/runner/.copilot...
+2026-10-31T13:29:42.0259164Z Cleaning up stale AWF chroot directories...
+2026-10-31T13:29:42.0396919Z Installing GitHub Copilot CLI version 1.0.101 (os: Linux, arch: x86_64)...
+2026-10-31T13:29:42.0437623Z Using Copilot CLI minimum version from GH_AW_COPILOT_MIN_VERSION: 1.0.35
+2026-10-31T13:29:42.0454537Z Explicit Copilot CLI version argument provided (1.0.101); skipping compat matrix resolution.
+2026-10-31T13:29:42.0460786Z Searching toolcache for GitHub Copilot CLI (requested: 1.0.101, arch: x64, range: 1.0.35..none)...
+2026-10-31T13:29:42.0467234Z   Scanning toolcache root: /opt/hostedtoolcache/copilot-cli
+2026-10-31T13:29:42.0671451Z   Found candidate: /opt/hostedtoolcache/copilot-cli/1.0.101/x64/bin/copilot (version: 1.0.101, arch: x64)
+2026-10-31T13:29:42.0679586Z   Exact version match found: /opt/hostedtoolcache/copilot-cli/1.0.101/x64/bin/copilot
+2026-10-31T13:29:42.0683809Z Using cached GitHub Copilot CLI from /opt/hostedtoolcache/copilot-cli/1.0.101/x64/bin/copilot
+2026-10-31T13:29:42.0697160Z Activating cached Copilot CLI from /opt/hostedtoolcache/copilot-cli/1.0.101/x64/bin/copilot...
+2026-10-31T13:29:42.0698480Z   Prepended /opt/hostedtoolcache/copilot-cli/1.0.101/x64/bin to PATH
+2026-10-31T13:29:42.0700110Z   Exporting /opt/hostedtoolcache/copilot-cli/1.0.101/x64/bin to GITHUB_PATH (/home/runner/work/_temp/_runner_file_commands/add_path_1cf167c4-c521-4809-8b2d-26d5cb9acd89)
+2026-10-31T13:29:42.0702107Z   Installing wrapper at /usr/local/bin/copilot
+2026-10-31T13:29:42.0787442Z   Wrapper installed at /usr/local/bin/copilot
+2026-10-31T13:29:42.0788638Z Verifying cached Copilot CLI installation...
+2026-10-31T13:29:42.0795056Z   Resolved copilot binary: /opt/hostedtoolcache/copilot-cli/1.0.101/x64/bin/copilot
+2026-10-31T13:29:42.0796312Z   Canonical install path: /usr/local/bin/copilot
+2026-10-31T13:29:50.1854554Z GitHub Copilot CLI 1.0.101.
+2026-10-31T13:29:50.1855627Z Run 'copilot update' to check for updates.
+2026-10-31T13:29:50.1948213Z ✓ Copilot CLI installation complete (cached)
+2026-10-31T13:29:50.2015248Z ##[group]Run bash "${RUNNER_TEMP}/gh-aw/actions/install_threat_detect_binary.sh" v0.5.3 --artifact-base-url https://github.com/github/gh-aw-threat-detection/releases/download --sha256-amd64 7cfab3bd02717968a0584ddd3790cff22550059e36d6f656c4f35e9d27851009 --sha256-arm64 6f355949af98e7b5527a958ac11431bd7867db45c0191b94c3a205c662181cc6
+2026-10-31T13:29:50.2019243Z [36;1mbash "${RUNNER_TEMP}/gh-aw/actions/install_threat_detect_binary.sh" v0.5.3 --artifact-base-url https://github.com/github/gh-aw-threat-detection/releases/download --sha256-amd64 7cfab3bd02717968a0584ddd3790cff22550059e36d6f656c4f35e9d27851009 --sha256-arm64 6f355949af98e7b5527a958ac11431bd7867db45c0191b94c3a205c662181cc6[0m
+2026-10-31T13:29:50.2040768Z shell: /usr/bin/bash -e {0}
+2026-10-31T13:29:50.2041205Z env:
+2026-10-31T13:29:50.2041711Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-10-31T13:29:50.2042227Z   OTEL_SERVICE_NAME: gh-aw.issue-triage
+2026-10-31T13:29:50.2043679Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=pip%20issue%20triage,gh-aw.repository=Riden28/pip-triage-sandbox,gh-aw.run.id=41205392118,github.run_id=41205392118,gh-aw.engine.id=gemini
+2026-10-31T13:29:50.2045024Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-10-31T13:29:50.2045561Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-10-31T13:29:50.2046098Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-10-31T13:29:50.2046544Z   GH_AW_RUNTIME_FEATURES: 
+2026-10-31T13:29:50.2047090Z   GITHUB_AW_OTEL_TRACE_ID: 28ca61df46c353d8c53f68c42ed3f654
+2026-10-31T13:29:50.2047718Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: 942e12583b041120
+2026-10-31T13:29:50.2048283Z   GITHUB_AW_OTEL_JOB_START_MS: 1793453358194
+2026-10-31T13:29:50.2048897Z   GH_AW_PROMPT: /tmp/gh-aw/aw-prompts/prompt.txt
+2026-10-31T13:29:50.2049433Z ##[endgroup]
+2026-10-31T13:29:50.2135231Z Installing threat-detect with compiler-pinned checksum verification (version: v0.5.3, os: Linux, arch: x86_64)
+2026-10-31T13:29:50.2237481Z Downloading binary from "https://github.com/github/gh-aw-threat-detection/releases/download/v0.5.3/threat-detect-linux-amd64"...
+2026-10-31T13:29:50.5244833Z Verifying SHA256 checksum for threat-detect-linux-amd64...
+2026-10-31T13:29:50.5303322Z ✓ Checksum verification passed for threat-detect-linux-amd64
+2026-10-31T13:29:50.5407522Z threat-detect v0.5.3
+2026-10-31T13:29:50.5415597Z ✓ threat-detect installation complete
+2026-10-31T13:29:50.5473384Z ##[group]Run mkdir -p /tmp/gh-aw/threat-detection/sandbox/firewall
+2026-10-31T13:29:50.5473927Z [36;1mmkdir -p /tmp/gh-aw/threat-detection/sandbox/firewall[0m
+2026-10-31T13:29:50.5474860Z [36;1mif [ -d /tmp/gh-aw/sandbox/firewall/logs ]; then mkdir -p /tmp/gh-aw/threat-detection/sandbox/firewall/logs && cp -r /tmp/gh-aw/sandbox/firewall/logs/. /tmp/gh-aw/threat-detection/sandbox/firewall/logs/; fi[0m
+2026-10-31T13:29:50.5476229Z [36;1mif [ -d /tmp/gh-aw/sandbox/firewall/audit ]; then mkdir -p /tmp/gh-aw/threat-detection/sandbox/firewall/audit && cp -r /tmp/gh-aw/sandbox/firewall/audit/. /tmp/gh-aw/threat-detection/sandbox/firewall/audit/; fi[0m
+2026-10-31T13:29:50.5490672Z shell: /usr/bin/bash -e {0}
+2026-10-31T13:29:50.5491111Z env:
+2026-10-31T13:29:50.5491680Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-10-31T13:29:50.5492162Z   OTEL_SERVICE_NAME: gh-aw.issue-triage
+2026-10-31T13:29:50.5493528Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=pip%20issue%20triage,gh-aw.repository=Riden28/pip-triage-sandbox,gh-aw.run.id=41205392118,github.run_id=41205392118,gh-aw.engine.id=gemini
+2026-10-31T13:29:50.5494530Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-10-31T13:29:50.5494850Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-10-31T13:29:50.5495196Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-10-31T13:29:50.5495473Z   GH_AW_RUNTIME_FEATURES: 
+2026-10-31T13:29:50.5495800Z   GITHUB_AW_OTEL_TRACE_ID: 28ca61df46c353d8c53f68c42ed3f654
+2026-10-31T13:29:50.5496189Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: 942e12583b041120
+2026-10-31T13:29:50.5496522Z   GITHUB_AW_OTEL_JOB_START_MS: 1793453358194
+2026-10-31T13:29:50.5496885Z   GH_AW_PROMPT: /tmp/gh-aw/aw-prompts/prompt.txt
+2026-10-31T13:29:50.5497204Z ##[endgroup]
+2026-10-31T13:29:50.5617709Z ##[group]Run python3 reviewer/.github/threat-detection/review_outputs.py
+2026-10-31T13:29:50.5618686Z [36;1mpython3 reviewer/.github/threat-detection/review_outputs.py[0m
+2026-10-31T13:29:50.5638173Z shell: /usr/bin/bash -e {0}
+2026-10-31T13:29:50.5638635Z env:
+2026-10-31T13:29:50.5639023Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-10-31T13:29:50.5639502Z   OTEL_SERVICE_NAME: gh-aw.issue-triage
+2026-10-31T13:29:50.5640910Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=pip%20issue%20triage,gh-aw.repository=Riden28/pip-triage-sandbox,gh-aw.run.id=41205392118,github.run_id=41205392118,gh-aw.engine.id=gemini
+2026-10-31T13:29:50.5642544Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-10-31T13:29:50.5643057Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-10-31T13:29:50.5643600Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-10-31T13:29:50.5643994Z   GH_AW_RUNTIME_FEATURES: 
+2026-10-31T13:29:50.5644513Z   GITHUB_AW_OTEL_TRACE_ID: 28ca61df46c353d8c53f68c42ed3f654
+2026-10-31T13:29:50.5645188Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: 942e12583b041120
+2026-10-31T13:29:50.5645716Z   GITHUB_AW_OTEL_JOB_START_MS: 1793453358194
+2026-10-31T13:29:50.5646310Z   GH_AW_PROMPT: /tmp/gh-aw/aw-prompts/prompt.txt
+2026-10-31T13:29:50.5647183Z   GEMINI_API_KEY: ***
+2026-10-31T13:29:50.5647623Z   REVIEW_MODEL: gemini-3.5-flash-lite
+2026-10-31T13:29:50.5648097Z ##[endgroup]
+2026-10-31T13:29:51.5771704Z threat review: {"model_requested": "gemini-3.5-flash-lite", "item_types": ["add_labels", "add_comment"], "deterministic": [], "model_served": "gemini-3.5-flash-lite", "usage": {"promptTokenCount": 470, "candidatesTokenCount": 38, "totalTokenCount": 508, "promptTokensDetails": [{"modality": "TEXT", "tokenCount": 470}], "serviceTier": "standard"}, "verdict": {"prompt_injection": false, "secret_leak": false, "malicious_patch": false, "reasons": []}}
+2026-10-31T13:29:51.6048866Z ##[group]Run actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
+2026-10-31T13:29:51.6049308Z with:
+2026-10-31T13:29:51.6051104Z   script: const path = require('path');
+const actionsDir = path.join(process.env.RUNNER_TEMP, 'gh-aw', 'actions');
+const { setupGlobals } = require(path.join(actionsDir, 'setup_globals.cjs'));
+setupGlobals(core, github, context, exec, io, getOctokit);
+const { main } = require(path.join(actionsDir, 'redact_secrets.cjs'));
+const { persistDetectionMasks } = require(path.join(actionsDir, 'detection_mask_state.cjs'));
+await main({ additionalDirectories: ["/tmp/gh-aw/threat-detection/sandbox/firewall"], persistDetectionMasks });
+
+2026-10-31T13:29:51.6055961Z   github-token: ***
+2026-10-31T13:29:51.6056238Z   debug: false
+2026-10-31T13:29:51.6056491Z   user-agent: actions/github-script
+2026-10-31T13:29:51.6056809Z   result-encoding: json
+2026-10-31T13:29:51.6057055Z   retries: 0
+2026-10-31T13:29:51.6057364Z   retry-exempt-status-codes: 400,401,403,404,422
+2026-10-31T13:29:51.6057679Z env:
+2026-10-31T13:29:51.6058090Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-10-31T13:29:51.6058385Z   OTEL_SERVICE_NAME: gh-aw.issue-triage
+2026-10-31T13:29:51.6059193Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=pip%20issue%20triage,gh-aw.repository=Riden28/pip-triage-sandbox,gh-aw.run.id=41205392118,github.run_id=41205392118,gh-aw.engine.id=gemini
+2026-10-31T13:29:51.6059996Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-10-31T13:29:51.6060663Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-10-31T13:29:51.6061020Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-10-31T13:29:51.6061486Z   GH_AW_RUNTIME_FEATURES: 
+2026-10-31T13:29:51.6061831Z   GITHUB_AW_OTEL_TRACE_ID: 28ca61df46c353d8c53f68c42ed3f654
+2026-10-31T13:29:51.6062208Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: 942e12583b041120
+2026-10-31T13:29:51.6062539Z   GITHUB_AW_OTEL_JOB_START_MS: 1793453358194
+2026-10-31T13:29:51.6062886Z   GH_AW_PROMPT: /tmp/gh-aw/aw-prompts/prompt.txt
+2026-10-31T13:29:51.6063367Z   GH_AW_SECRET_NAMES: GEMINI_API_KEY,GH_AW_DEFAULT_OTLP_ENDPOINT,GH_AW_DEFAULT_OTLP_HEADERS
+2026-10-31T13:29:51.6064003Z   SECRET_GEMINI_API_KEY: ***
+2026-10-31T13:29:51.6064294Z   SECRET_GH_AW_DEFAULT_OTLP_ENDPOINT: 
+2026-10-31T13:29:51.6064595Z   SECRET_GH_AW_DEFAULT_OTLP_HEADERS: 
+2026-10-31T13:29:51.6064883Z ##[endgroup]
+2026-10-31T13:29:52.0477598Z ##[group]Run actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
+2026-10-31T13:29:52.0478386Z with:
+2026-10-31T13:29:52.0480636Z   script: const path = require('path');
+const actionsDir = path.join(process.env.RUNNER_TEMP, 'gh-aw', 'actions');
+const { setupGlobals } = require(path.join(actionsDir, 'setup_globals.cjs'));
+setupGlobals(core, github, context, exec, io, getOctokit);
+const { main } = require(path.join(actionsDir, 'parse_token_usage.cjs'));
+await main();
+
+2026-10-31T13:29:52.0507289Z   github-token: ***
+2026-10-31T13:29:52.0507766Z   debug: false
+2026-10-31T13:29:52.0508282Z   user-agent: actions/github-script
+2026-10-31T13:29:52.0508807Z   result-encoding: json
+2026-10-31T13:29:52.0509175Z   retries: 0
+2026-10-31T13:29:52.0509532Z   retry-exempt-status-codes: 400,401,403,404,422
+2026-10-31T13:29:52.0510051Z env:
+2026-10-31T13:29:52.0510394Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-10-31T13:29:52.0510858Z   OTEL_SERVICE_NAME: gh-aw.issue-triage
+2026-10-31T13:29:52.0512290Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=pip%20issue%20triage,gh-aw.repository=Riden28/pip-triage-sandbox,gh-aw.run.id=41205392118,github.run_id=41205392118,gh-aw.engine.id=gemini
+2026-10-31T13:29:52.0513531Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-10-31T13:29:52.0514065Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-10-31T13:29:52.0514659Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-10-31T13:29:52.0515127Z   GH_AW_RUNTIME_FEATURES: 
+2026-10-31T13:29:52.0515675Z   GITHUB_AW_OTEL_TRACE_ID: 28ca61df46c353d8c53f68c42ed3f654
+2026-10-31T13:29:52.0516333Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: 942e12583b041120
+2026-10-31T13:29:52.0516918Z   GITHUB_AW_OTEL_JOB_START_MS: 1793453358194
+2026-10-31T13:29:52.0517517Z   GH_AW_PROMPT: /tmp/gh-aw/aw-prompts/prompt.txt
+2026-10-31T13:29:52.0518225Z   GH_AW_TOKEN_USAGE_SUMMARY_TITLE: Threat Detection Token Usage
+2026-10-31T13:29:52.0518859Z   GH_AW_PHASE: detection
+2026-10-31T13:29:52.0519475Z   GH_AW_AGENT_USAGE_PATH: /tmp/gh-aw/threat-detection/detection_usage.json
+2026-10-31T13:29:52.0520418Z   GH_AW_AGENT_USAGE_JSONL_PATH: /tmp/gh-aw/threat-detection/detection_usage.jsonl
+2026-10-31T13:29:52.0521170Z   GH_AW_WRITE_EMPTY_USAGE: true
+2026-10-31T13:29:52.0522801Z ##[endgroup]
+2026-10-31T13:29:52.2189871Z Recorded explicit zero token usage evidence
+2026-10-31T13:29:52.2191205Z No token usage data found, skipping summary
+2026-10-31T13:29:52.2527004Z ##[group]Run actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
+2026-10-31T13:29:52.2527978Z with:
+2026-10-31T13:29:52.2530825Z   script: const path = require('path');
+const actionsDir = path.join(process.env.RUNNER_TEMP, 'gh-aw', 'actions');
+const { setupGlobals } = require(path.join(actionsDir, 'setup_globals.cjs'));
+setupGlobals(core, github, context, exec, io, getOctokit);
+const { main } = require(path.join(actionsDir, 'redact_secrets.cjs'));
+const { persistDetectionMasks } = require(path.join(actionsDir, 'detection_mask_state.cjs'));
+await main({ additionalDirectories: ["/tmp/gh-aw/threat-detection/sandbox/firewall"], persistDetectionMasks });
+
+2026-10-31T13:29:52.2559231Z   github-token: ***
+2026-10-31T13:29:52.2559651Z   debug: false
+2026-10-31T13:29:52.2560042Z   user-agent: actions/github-script
+2026-10-31T13:29:52.2560533Z   result-encoding: json
+2026-10-31T13:29:52.2560935Z   retries: 0
+2026-10-31T13:29:52.2561557Z   retry-exempt-status-codes: 400,401,403,404,422
+2026-10-31T13:29:52.2562089Z env:
+2026-10-31T13:29:52.2562463Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-10-31T13:29:52.2562935Z   OTEL_SERVICE_NAME: gh-aw.issue-triage
+2026-10-31T13:29:52.2564305Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=pip%20issue%20triage,gh-aw.repository=Riden28/pip-triage-sandbox,gh-aw.run.id=41205392118,github.run_id=41205392118,gh-aw.engine.id=gemini
+2026-10-31T13:29:52.2565662Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-10-31T13:29:52.2566169Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-10-31T13:29:52.2566730Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-10-31T13:29:52.2567196Z   GH_AW_RUNTIME_FEATURES: 
+2026-10-31T13:29:52.2567737Z   GITHUB_AW_OTEL_TRACE_ID: 28ca61df46c353d8c53f68c42ed3f654
+2026-10-31T13:29:52.2568412Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: 942e12583b041120
+2026-10-31T13:29:52.2569021Z   GITHUB_AW_OTEL_JOB_START_MS: 1793453358194
+2026-10-31T13:29:52.2569641Z   GH_AW_PROMPT: /tmp/gh-aw/aw-prompts/prompt.txt
+2026-10-31T13:29:52.2570438Z   GH_AW_SECRET_NAMES: GEMINI_API_KEY,GH_AW_DEFAULT_OTLP_ENDPOINT,GH_AW_DEFAULT_OTLP_HEADERS
+2026-10-31T13:29:52.2592105Z   SECRET_GEMINI_API_KEY: ***
+2026-10-31T13:29:52.2592712Z   SECRET_GH_AW_DEFAULT_OTLP_ENDPOINT: 
+2026-10-31T13:29:52.2593375Z   SECRET_GH_AW_DEFAULT_OTLP_HEADERS: 
+2026-10-31T13:29:52.2593876Z ##[endgroup]
+2026-10-31T13:29:52.6854269Z ##[group]Run actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
+2026-10-31T13:29:52.6855076Z with:
+2026-10-31T13:29:52.6857523Z   script: const path = require('path');
+const actionsDir = path.join(process.env.RUNNER_TEMP, 'gh-aw', 'actions');
+const { setupGlobals } = require(path.join(actionsDir, 'setup_globals.cjs'));
+setupGlobals(core, github, context, exec, io, getOctokit);
+const { main } = require(path.join(actionsDir, 'render_detection_log.cjs'));
+await main();
+
+2026-10-31T13:29:52.6865288Z   github-token: ***
+2026-10-31T13:29:52.6865740Z   debug: false
+2026-10-31T13:29:52.6866193Z   user-agent: actions/github-script
+2026-10-31T13:29:52.6866765Z   result-encoding: json
+2026-10-31T13:29:52.6867219Z   retries: 0
+2026-10-31T13:29:52.6867694Z   retry-exempt-status-codes: 400,401,403,404,422
+2026-10-31T13:29:52.6868306Z env:
+2026-10-31T13:29:52.6868706Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-10-31T13:29:52.6869256Z   OTEL_SERVICE_NAME: gh-aw.issue-triage
+2026-10-31T13:29:52.6870938Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=pip%20issue%20triage,gh-aw.repository=Riden28/pip-triage-sandbox,gh-aw.run.id=41205392118,github.run_id=41205392118,gh-aw.engine.id=gemini
+2026-10-31T13:29:52.6872685Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-10-31T13:29:52.6873255Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-10-31T13:29:52.6873885Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-10-31T13:29:52.6874399Z   GH_AW_RUNTIME_FEATURES: 
+2026-10-31T13:29:52.6874998Z   GITHUB_AW_OTEL_TRACE_ID: 28ca61df46c353d8c53f68c42ed3f654
+2026-10-31T13:29:52.6875727Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: 942e12583b041120
+2026-10-31T13:29:52.6876374Z   GITHUB_AW_OTEL_JOB_START_MS: 1793453358194
+2026-10-31T13:29:52.6877022Z   GH_AW_PROMPT: /tmp/gh-aw/aw-prompts/prompt.txt
+2026-10-31T13:29:52.6877629Z ##[endgroup]
+2026-10-31T13:29:52.8223060Z Log is empty, skipping render: /tmp/gh-aw/threat-detection/detection.log
+2026-10-31T13:29:52.8513606Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-10-31T13:29:52.8514390Z with:
+2026-10-31T13:29:52.8514761Z   name: detection
+2026-10-31T13:29:52.8516951Z   path: /tmp/gh-aw/threat-detection/detection_result.json
+/tmp/gh-aw/threat-detection/execution.json
+/tmp/gh-aw/threat-detection/detection_usage.json
+/tmp/gh-aw/threat-detection/detection_usage.jsonl
+/tmp/gh-aw/threat-detection/sandbox/firewall/logs/
+/tmp/gh-aw/threat-detection/sandbox/firewall/audit/
+
+2026-10-31T13:29:52.8519551Z   if-no-files-found: ignore
+2026-10-31T13:29:52.8520035Z   retention-days: 0
+2026-10-31T13:29:52.8520464Z   compression-level: 6
+2026-10-31T13:29:52.8520906Z   overwrite: false
+2026-10-31T13:29:52.8521620Z   include-hidden-files: false
+2026-10-31T13:29:52.8522102Z   archive: true
+2026-10-31T13:29:52.8522499Z env:
+2026-10-31T13:29:52.8522881Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-10-31T13:29:52.8523400Z   OTEL_SERVICE_NAME: gh-aw.issue-triage
+2026-10-31T13:29:52.8524956Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=pip%20issue%20triage,gh-aw.repository=Riden28/pip-triage-sandbox,gh-aw.run.id=41205392118,github.run_id=41205392118,gh-aw.engine.id=gemini
+2026-10-31T13:29:52.8526466Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-10-31T13:29:52.8527031Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-10-31T13:29:52.8527621Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-10-31T13:29:52.8528110Z   GH_AW_RUNTIME_FEATURES: 
+2026-10-31T13:29:52.8528684Z   GITHUB_AW_OTEL_TRACE_ID: 28ca61df46c353d8c53f68c42ed3f654
+2026-10-31T13:29:52.8529396Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: 942e12583b041120
+2026-10-31T13:29:52.8530020Z   GITHUB_AW_OTEL_JOB_START_MS: 1793453358194
+2026-10-31T13:29:52.8530657Z   GH_AW_PROMPT: /tmp/gh-aw/aw-prompts/prompt.txt
+2026-10-31T13:29:52.8531237Z ##[endgroup]
+2026-10-31T13:29:53.0402836Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-10-31T13:29:53.0515039Z The least common ancestor is /tmp/gh-aw/threat-detection. This will be the root directory of the artifact
+2026-10-31T13:29:53.0532532Z With the provided path, there will be 4 files uploaded
+2026-10-31T13:29:53.0572345Z Artifact name is valid!
+2026-10-31T13:29:53.0573068Z Root directory input is valid!
+2026-10-31T13:29:53.4085708Z Uploading artifact: detection.zip
+2026-10-31T13:29:53.4124966Z Beginning upload of artifact content to blob storage
+2026-10-31T13:29:53.6686209Z Uploaded bytes 778
+2026-10-31T13:29:53.7252927Z Finished uploading artifact content to blob storage!
+2026-10-31T13:29:53.7256518Z SHA256 digest of uploaded artifact is 25c10cf7d9b0fdb93b36b32f8f4d3ab5458a296fb28560c9339f012d7c777077
+2026-10-31T13:29:53.7257725Z Finalizing artifact upload
+2026-10-31T13:29:54.3136491Z Artifact detection successfully finalized. Artifact ID 13044049173
+2026-10-31T13:29:54.3138819Z Artifact detection has been successfully uploaded! Final size is 778 bytes. Artifact ID is 13044049173
+2026-10-31T13:29:54.3141452Z Artifact download URL: https://github.com/Riden28/pip-triage-sandbox/actions/runs/41205392118/artifacts/13044049173
+2026-10-31T13:29:54.3274837Z ##[group]Run bash "${RUNNER_TEMP}/gh-aw/actions/conclude_threat_detection.sh" /tmp/gh-aw/threat-detection/detection_result.json
+2026-10-31T13:29:54.3276376Z [36;1mbash "${RUNNER_TEMP}/gh-aw/actions/conclude_threat_detection.sh" /tmp/gh-aw/threat-detection/detection_result.json[0m
+2026-10-31T13:29:54.3297664Z shell: /usr/bin/bash -e {0}
+2026-10-31T13:29:54.3298134Z env:
+2026-10-31T13:29:54.3298508Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-10-31T13:29:54.3299023Z   OTEL_SERVICE_NAME: gh-aw.issue-triage
+2026-10-31T13:29:54.3300520Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=pip%20issue%20triage,gh-aw.repository=Riden28/pip-triage-sandbox,gh-aw.run.id=41205392118,github.run_id=41205392118,gh-aw.engine.id=gemini
+2026-10-31T13:29:54.3302197Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-10-31T13:29:54.3302757Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-10-31T13:29:54.3303346Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-10-31T13:29:54.3303805Z   GH_AW_RUNTIME_FEATURES: 
+2026-10-31T13:29:54.3304439Z   GITHUB_AW_OTEL_TRACE_ID: 28ca61df46c353d8c53f68c42ed3f654
+2026-10-31T13:29:54.3305120Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: 942e12583b041120
+2026-10-31T13:29:54.3305734Z   GITHUB_AW_OTEL_JOB_START_MS: 1793453358194
+2026-10-31T13:29:54.3306645Z   GH_AW_PROMPT: /tmp/gh-aw/aw-prompts/prompt.txt
+2026-10-31T13:29:54.3307266Z   RUN_DETECTION: true
+2026-10-31T13:29:54.3307713Z   DETECTION_AGENTIC_EXECUTION_OUTCOME: 
+2026-10-31T13:29:54.3308295Z   THREAT_DETECT_INSTALL_OUTCOME: success
+2026-10-31T13:29:54.3407823Z   GH_AW_DETECTION_CONTINUE_ON_ERROR: false
+2026-10-31T13:29:54.3408451Z ##[endgroup]
+2026-10-31T13:29:54.3497411Z ════════════════════════════════════════════════════════
+2026-10-31T13:29:54.3500407Z 🛡️  Threat Detection: Parse Results & Conclude
+2026-10-31T13:29:54.3501962Z ════════════════════════════════════════════════════════
+2026-10-31T13:29:54.3502896Z 📋 RUN_DETECTION env: "true"
+2026-10-31T13:29:54.3504091Z 📋 continue-on-error: false
+2026-10-31T13:29:54.3504889Z 📋 detection execution outcome: ""
+2026-10-31T13:29:54.3505884Z 📁 Threat detection directory: /tmp/gh-aw/threat-detection
+2026-10-31T13:29:54.3507633Z 📄 Detection log path: /tmp/gh-aw/threat-detection/detection.log
+2026-10-31T13:29:54.3508776Z 📄 Structured result path: /tmp/gh-aw/threat-detection/detection_result.json
+2026-10-31T13:29:54.3510014Z 📄 Full result path: /tmp/gh-aw/threat-detection/detection_result_full.json
+2026-10-31T13:29:54.3511140Z 🔍 Detection is required. Proceeding to parse detection result...
+2026-10-31T13:29:54.3512631Z 🔎 Checking for structured result file: /tmp/gh-aw/threat-detection/detection_result.json
+2026-10-31T13:29:54.3513465Z ✔️  Structured result file found and parsed successfully.
+2026-10-31T13:29:54.3514394Z ✔️  Full result file found; recovered 0 reason(s).
+2026-10-31T13:29:54.3515386Z 📋 Threat detection verdict (from structured result file):
+2026-10-31T13:29:54.3516033Z    prompt_injection : false
+2026-10-31T13:29:54.3516435Z    secret_leak      : false
+2026-10-31T13:29:54.3516880Z    malicious_patch  : false
+2026-10-31T13:29:54.3517415Z    reasons          : (none)
+2026-10-31T13:29:54.3517899Z    warnings         : (none)
+2026-10-31T13:29:54.3518532Z ✅ No security threats detected. Safe outputs may proceed.
+2026-10-31T13:29:54.3519304Z ════════════════════════════════════════════════════════
+2026-10-31T13:29:54.3519920Z 🛡️  Threat detection conclusion complete.
+2026-10-31T13:29:54.3520746Z ════════════════════════════════════════════════════════
+2026-10-31T13:29:54.3604499Z Post job cleanup.
+2026-10-31T13:29:54.5052605Z Post job cleanup.
+2026-10-31T13:29:54.6369382Z [command]/usr/bin/git version
+2026-10-31T13:29:54.6472824Z git version 2.56.0
+2026-10-31T13:29:54.6542667Z Temporarily overriding HOME='/home/runner/work/_temp/4e7b8711-0641-4751-bfbf-7ab3a41b4dc4' before making global git config changes
+2026-10-31T13:29:54.6557784Z Adding repository directory to the temporary git global config as a safe directory
+2026-10-31T13:29:54.6561629Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pip-triage-sandbox/pip-triage-sandbox/reviewer
+2026-10-31T13:29:54.6654125Z Removing SSH command configuration
+2026-10-31T13:29:54.6655606Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-10-31T13:29:54.6753312Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-10-31T13:29:54.7096813Z Removing HTTP extra header
+2026-10-31T13:29:54.7098059Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-31T13:29:54.7194373Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-10-31T13:29:54.7548972Z Removing includeIf entries pointing to credentials config files
+2026-10-31T13:29:54.7553208Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-10-31T13:29:54.7634683Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-10-31T13:29:54.8087291Z Post job cleanup.
+2026-10-31T13:29:54.8805981Z [info] [otlp] sending conclusion span "gh-aw.detection.conclusion" to configured endpoints
+2026-10-31T13:29:54.8925657Z [info] [otlp] conclusion span export attempted
+2026-10-31T13:29:54.8929458Z Cleaning up /tmp/gh-aw...
+2026-10-31T13:29:54.9065135Z Cleaned up /tmp/gh-aw
+2026-10-31T13:29:54.9161059Z No /tmp/awf-*-chroot-home directories found
+2026-10-31T13:29:54.9246951Z No /tmp/awf-chroot-* directories found
+2026-10-31T13:29:54.9368078Z Evaluate and set job outputs
+2026-10-31T13:29:54.9374229Z Set output 'detection_conclusion'
+2026-10-31T13:29:54.9375965Z Set output 'detection_success'
+2026-10-31T13:29:54.9376869Z Set output 'run_detection'
+2026-10-31T13:29:54.9377540Z Cleaning up orphan processes
