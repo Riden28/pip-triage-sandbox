@@ -1,0 +1,474 @@
+{
+  "about": "Deterministic hints from issue text to candidate labels and response templates. Every label named here must be in labels.json agent_allowed (checked in tests). A hit is evidence for the model, not a decision.",
+  "rules": [
+    {
+      "id": "externally-managed-environment",
+      "kind": "environment",
+      "pattern": "externally[- ]managed[- ]environment|EXTERNALLY-MANAGED",
+      "labels": [],
+      "response": "externally-managed"
+    },
+    {
+      "id": "redistributor-pip",
+      "kind": "environment",
+      "pattern": "/usr/lib/python3/dist-packages/pip|/usr/lib/python3\\.\\d+/site-packages/pip|/usr/lib64/python3\\.\\d+/site-packages/pip",
+      "labels": [
+        "project: <downstream>"
+      ],
+      "response": "redistributor"
+    },
+    {
+      "id": "build-backend-failure",
+      "kind": "third-party",
+      "pattern": "subprocess-exited-with-error|metadata-generation-failed|Failed to build\\b|Getting requirements to build (?:wheel|editable) did not run successfully|Preparing metadata \\(pyproject\\.toml\\) did not run successfully|Building wheel for \\S+ \\(pyproject\\.toml\\) did not run successfully|legacy-install-failure|error: command '[^']+' failed|Microsoft Visual C\\+\\+ \\d+\\.\\d+ or greater is required",
+      "labels": [],
+      "response": "build-backend"
+    },
+    {
+      "id": "pip-internals-imported",
+      "kind": "third-party",
+      "pattern": "cannot import name '\\w+' from 'pip\\._internal|from pip\\._internal(?:\\.\\w+)* import|import pip\\._internal",
+      "labels": [
+        "C: public api"
+      ],
+      "response": "internal-api"
+    },
+    {
+      "id": "setuptools-distutils-shim",
+      "kind": "third-party",
+      "pattern": "_distutils_hack",
+      "labels": [
+        "project: setuptools"
+      ],
+      "response": null
+    },
+    {
+      "id": "dependency-resolution",
+      "kind": "component",
+      "pattern": "ResolutionImpossible|conflicting dependencies|pip is looking at multiple versions|backtrack(?:ing)?|resolution-too-deep|dependency resolver does not currently take into account",
+      "labels": [
+        "C: dependency resolution"
+      ],
+      "response": null
+    },
+    {
+      "id": "conflict-check",
+      "kind": "component",
+      "pattern": "Error while checking for conflicts",
+      "labels": [
+        "C: check"
+      ],
+      "response": null
+    },
+    {
+      "id": "network-or-tls",
+      "kind": "environment",
+      "pattern": "SSLError|CERTIFICATE_VERIFY_FAILED|SSLCertVerificationError|Max retries exceeded|ConnectTimeout|ReadTimeoutError|NewConnectionError|Temporary failure in name resolution|getaddrinfo failed|Connection reset by peer|RemoteDisconnected|IncompleteRead|ProtocolError",
+      "labels": [
+        "C: network connectivity"
+      ],
+      "response": "network"
+    },
+    {
+      "id": "proxy",
+      "kind": "component",
+      "pattern": "ProxyError|Tunnel connection failed|--proxy\\b|https?_proxy",
+      "labels": [
+        "C: proxy"
+      ],
+      "response": "network"
+    },
+    {
+      "id": "keyring",
+      "kind": "component",
+      "pattern": "\\bkeyring\\b",
+      "labels": [
+        "C: keyring"
+      ],
+      "response": null
+    },
+    {
+      "id": "vcs-url",
+      "kind": "component",
+      "pattern": "\\b(?:git|hg|svn|bzr)\\+(?:https?|ssh|file)://|\\bgit\\+\\S|\\bGIT_[A-Z_]+\\b",
+      "labels": [
+        "C: vcs"
+      ],
+      "response": null
+    },
+    {
+      "id": "editable",
+      "kind": "component",
+      "pattern": "(?:^|\\s)(?:-e|--editable)\\s+\\S|editable install|__editable__|\\.egg-link",
+      "labels": [
+        "C: editable"
+      ],
+      "response": null
+    },
+    {
+      "id": "configuration",
+      "kind": "component",
+      "pattern": "pip\\.conf\\b|pip\\.ini\\b|\\bPIP_[A-Z_]+\\b|pip config (?:set|get|list|edit|unset)|XDG_CONFIG_HOME",
+      "labels": [
+        "C: configuration"
+      ],
+      "response": null
+    },
+    {
+      "id": "constraints",
+      "kind": "component",
+      "pattern": "(?:^|\\s)(?:-c|--constraint|--build-constraint)\\s+\\S+|constraints?\\.txt|PIP_CONSTRAINT",
+      "labels": [
+        "C: constraint"
+      ],
+      "response": null
+    },
+    {
+      "id": "target-dir",
+      "kind": "component",
+      "pattern": "--target\\b",
+      "labels": [
+        "C: target"
+      ],
+      "response": null
+    },
+    {
+      "id": "build-isolation",
+      "kind": "component",
+      "pattern": "--no-build-isolation|build isolation|isolated build environment",
+      "labels": [
+        "C: build isolation"
+      ],
+      "response": null
+    },
+    {
+      "id": "install-report",
+      "kind": "component",
+      "pattern": "--report\\b",
+      "labels": [
+        "C: install report"
+      ],
+      "response": null
+    },
+    {
+      "id": "dependency-groups",
+      "kind": "component",
+      "pattern": "--group\\b|dependency-groups|dependency groups",
+      "labels": [
+        "C: dependency groups"
+      ],
+      "response": null
+    },
+    {
+      "id": "lockfile",
+      "kind": "component",
+      "pattern": "pylock(?:\\.\\w+)?\\.toml|\\bpip lock\\b",
+      "labels": [
+        "C: lockfile"
+      ],
+      "response": null
+    },
+    {
+      "id": "upload-cooldown",
+      "kind": "component",
+      "pattern": "--uploaded-prior-to|PIP_UPLOADED_PRIOR_TO|upload-time metadata",
+      "labels": [
+        "C: finder"
+      ],
+      "response": null
+    },
+    {
+      "id": "extras",
+      "kind": "component",
+      "pattern": "\\bextra\\s*[!=]=|Provides-Extra|\\boptional dependenc(?:y|ies)\\b|\\bextras\\b",
+      "labels": [
+        "C: extras"
+      ],
+      "response": null
+    },
+    {
+      "id": "user-scheme",
+      "kind": "component",
+      "pattern": "--user\\b|Defaulting to user installation",
+      "labels": [
+        "C: user scheme"
+      ],
+      "response": null
+    },
+    {
+      "id": "encoding",
+      "kind": "component",
+      "pattern": "UnicodeDecodeError|UnicodeEncodeError|codec can't (?:en|de)code",
+      "labels": [
+        "C: encoding"
+      ],
+      "response": null
+    },
+    {
+      "id": "find-links",
+      "kind": "component",
+      "pattern": "--find-links\\b",
+      "labels": [
+        "C: find-links"
+      ],
+      "response": null
+    },
+    {
+      "id": "direct-url",
+      "kind": "component",
+      "pattern": "\\b[A-Za-z0-9_.-]+ @ (?:https?|file|git\\+\\w+)://",
+      "labels": [
+        "C: direct url"
+      ],
+      "response": null
+    },
+    {
+      "id": "pip-crash",
+      "kind": "signal",
+      "pattern": "^ERROR: Exception:",
+      "labels": [
+        "kind: crash"
+      ],
+      "response": null
+    },
+    {
+      "id": "conda",
+      "kind": "environment",
+      "pattern": "\\b(?:ana|mini)?conda3?\\b",
+      "labels": [],
+      "response": null
+    },
+    {
+      "id": "pip-self-upgrade",
+      "kind": "signal",
+      "pattern": "A new release of pip (?:is available|available)|install --upgrade pip|-U pip\\b",
+      "labels": [],
+      "response": null
+    },
+    {
+      "id": "hash-checking",
+      "kind": "signal",
+      "pattern": "--require-hashes|THESE PACKAGES DO NOT MATCH THE HASHES|--hash=sha256:",
+      "labels": [],
+      "response": null
+    },
+    {
+      "id": "deprecation-warning",
+      "kind": "signal",
+      "pattern": "^\\s*DEPRECATION:",
+      "labels": [],
+      "response": null
+    }
+  ],
+  "traceback_modules": [
+    {
+      "prefix": "resolution/",
+      "labels": [
+        "C: dependency resolution"
+      ]
+    },
+    {
+      "prefix": "vcs/",
+      "labels": [
+        "C: vcs"
+      ]
+    },
+    {
+      "prefix": "network/auth",
+      "labels": [
+        "C: keyring"
+      ]
+    },
+    {
+      "prefix": "network/cache",
+      "labels": [
+        "C: cache"
+      ]
+    },
+    {
+      "prefix": "network/download",
+      "labels": [
+        "C: download"
+      ]
+    },
+    {
+      "prefix": "network/",
+      "labels": [
+        "C: network connectivity"
+      ]
+    },
+    {
+      "prefix": "cache",
+      "labels": [
+        "C: cache"
+      ]
+    },
+    {
+      "prefix": "operations/check",
+      "labels": [
+        "C: check"
+      ]
+    },
+    {
+      "prefix": "operations/build/",
+      "labels": [
+        "C: build logic"
+      ]
+    },
+    {
+      "prefix": "wheel_builder",
+      "labels": [
+        "C: build logic"
+      ]
+    },
+    {
+      "prefix": "build_env",
+      "labels": [
+        "C: build isolation"
+      ]
+    },
+    {
+      "prefix": "req/req_file",
+      "labels": [
+        "C: requirement file"
+      ]
+    },
+    {
+      "prefix": "req/req_uninstall",
+      "labels": [
+        "C: uninstall"
+      ]
+    },
+    {
+      "prefix": "index/",
+      "labels": [
+        "C: finder"
+      ]
+    },
+    {
+      "prefix": "configuration",
+      "labels": [
+        "C: configuration"
+      ]
+    },
+    {
+      "prefix": "utils/logging",
+      "labels": [
+        "C: logging"
+      ]
+    },
+    {
+      "prefix": "cli/",
+      "labels": [
+        "C: cli"
+      ]
+    },
+    {
+      "prefix": "commands/freeze",
+      "labels": [
+        "C: freeze"
+      ]
+    },
+    {
+      "prefix": "commands/list",
+      "labels": [
+        "C: list/show"
+      ]
+    },
+    {
+      "prefix": "commands/show",
+      "labels": [
+        "C: list/show"
+      ]
+    },
+    {
+      "prefix": "commands/download",
+      "labels": [
+        "C: download"
+      ]
+    },
+    {
+      "prefix": "commands/cache",
+      "labels": [
+        "C: cache"
+      ]
+    },
+    {
+      "prefix": "commands/completion",
+      "labels": [
+        "C: autocomplete"
+      ]
+    },
+    {
+      "prefix": "commands/check",
+      "labels": [
+        "C: check"
+      ]
+    },
+    {
+      "prefix": "commands/inspect",
+      "labels": [
+        "C: inspect"
+      ]
+    },
+    {
+      "prefix": "commands/index",
+      "labels": [
+        "C: index"
+      ]
+    },
+    {
+      "prefix": "commands/lock",
+      "labels": [
+        "C: lockfile"
+      ]
+    },
+    {
+      "prefix": "commands/configuration",
+      "labels": [
+        "C: configuration"
+      ]
+    }
+  ],
+  "commands": {
+    "freeze": [
+      "C: freeze"
+    ],
+    "list": [
+      "C: list/show"
+    ],
+    "show": [
+      "C: list/show"
+    ],
+    "uninstall": [
+      "C: uninstall"
+    ],
+    "download": [
+      "C: download"
+    ],
+    "cache": [
+      "C: cache"
+    ],
+    "completion": [
+      "C: autocomplete"
+    ],
+    "check": [
+      "C: check"
+    ],
+    "inspect": [
+      "C: inspect"
+    ],
+    "index": [
+      "C: index"
+    ],
+    "lock": [
+      "C: lockfile"
+    ],
+    "config": [
+      "C: configuration"
+    ],
+    "wheel": [
+      "C: wheel"
+    ]
+  }
+}

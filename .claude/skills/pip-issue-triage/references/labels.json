@@ -1,0 +1,242 @@
+{
+  "about": "Labels the triage agent may add. Names and descriptions come from pypa/pip's label list (evals/data/labels.json, collected 2026-10-29). The workflow's safe-outputs add-labels allowlist must equal agent_allowed (checked by evals/harness/check_config.py). Everything else is human-only. gh-aw caps the allowlist at 50 labels, so rarely relevant ones (legacy setup.py paths, pip search, pip debug, PyPy, performance) are left to humans.",
+  "max_labels_per_call": 3,
+  "max_per_prefix": {
+    "C:": 2,
+    "OS:": 1,
+    "type:": 1,
+    "project:": 1
+  },
+  "never_add": [
+    "S: needs triage",
+    "resolution: *",
+    "state: *",
+    "type: bug",
+    "type: enhancement",
+    "type: question",
+    "type: security",
+    "type: deprecation",
+    "type: maintenance",
+    "type: refactor",
+    "kind: backwards incompatible",
+    "kind: workaround",
+    "good first issue",
+    "help wanted",
+    "!release blocker",
+    "PEP implementation",
+    "UX*",
+    "auto-*",
+    "bot:*",
+    "skip *",
+    "needs rebase or merge",
+    "dependencies",
+    "github_actions",
+    "python",
+    "Python 2 only",
+    "C: automation",
+    "C: tests",
+    "project: jython"
+  ],
+  "agent_allowed": [
+    {
+      "name": "C: autocomplete",
+      "use_when": "Shell completion (pip completion)."
+    },
+    {
+      "name": "C: build isolation",
+      "use_when": "Isolated build environments, build dependencies, --no-build-isolation."
+    },
+    {
+      "name": "C: build logic",
+      "use_when": "pip's own metadata or wheel generation logic (not a third-party build backend failing)."
+    },
+    {
+      "name": "C: cache",
+      "use_when": "HTTP or wheel cache, pip cache command, files in the cache."
+    },
+    {
+      "name": "C: check",
+      "use_when": "Dependency-consistency checks: pip check, 'Error while checking for conflicts'."
+    },
+    {
+      "name": "C: cli",
+      "use_when": "Command-line parsing, options and option groups."
+    },
+    {
+      "name": "C: configuration",
+      "use_when": "pip.conf/pip.ini, PIP_* environment variables, pip config."
+    },
+    {
+      "name": "C: constraint",
+      "use_when": "Constraints files (-c)."
+    },
+    {
+      "name": "C: dependency groups",
+      "use_when": "Dependency groups (--group, [dependency-groups])."
+    },
+    {
+      "name": "C: dependency resolution",
+      "use_when": "Which versions the resolver picks, conflicts, ResolutionImpossible, backtracking."
+    },
+    {
+      "name": "C: direct url",
+      "use_when": "Direct URL references (name @ url), PEP 610 direct_url.json."
+    },
+    {
+      "name": "C: download",
+      "use_when": "Fetching distributions, pip download."
+    },
+    {
+      "name": "C: editable",
+      "use_when": "Editable installs (-e)."
+    },
+    {
+      "name": "C: encoding",
+      "use_when": "Text encoding problems, UnicodeDecodeError/UnicodeEncodeError."
+    },
+    {
+      "name": "C: error messages",
+      "use_when": "The report is mainly about the wording or helpfulness of an error message."
+    },
+    {
+      "name": "C: extras",
+      "use_when": "Optional dependencies, extras and extra markers."
+    },
+    {
+      "name": "C: find-links",
+      "use_when": "--find-links."
+    },
+    {
+      "name": "C: finder",
+      "use_when": "Finding candidates on indexes: index URLs, upload-time filtering, --uploaded-prior-to."
+    },
+    {
+      "name": "C: freeze",
+      "use_when": "pip freeze."
+    },
+    {
+      "name": "C: index",
+      "use_when": "The pip index command."
+    },
+    {
+      "name": "C: inspect",
+      "use_when": "The pip inspect command."
+    },
+    {
+      "name": "C: install report",
+      "use_when": "pip install --report."
+    },
+    {
+      "name": "C: keyring",
+      "use_when": "Keyring integration and credential lookup through keyring."
+    },
+    {
+      "name": "C: list/show",
+      "use_when": "pip list or pip show."
+    },
+    {
+      "name": "C: lockfile",
+      "use_when": "pip lock and pylock.toml."
+    },
+    {
+      "name": "C: logging",
+      "use_when": "Log output and verbosity handling."
+    },
+    {
+      "name": "C: network connectivity",
+      "use_when": "pip's own handling of connections, redirects or retries (not a user's network being down)."
+    },
+    {
+      "name": "C: output",
+      "use_when": "What pip prints to the terminal, other than error-message wording."
+    },
+    {
+      "name": "C: proxy",
+      "use_when": "Proxy configuration and proxies."
+    },
+    {
+      "name": "C: public api",
+      "use_when": "Other tools importing pip or relying on pip internals."
+    },
+    {
+      "name": "C: requirement file",
+      "use_when": "Parsing or options of requirements files (-r)."
+    },
+    {
+      "name": "C: scripts",
+      "use_when": "Console scripts and entry points that pip installs."
+    },
+    {
+      "name": "C: target",
+      "use_when": "pip install --target."
+    },
+    {
+      "name": "C: uninstall",
+      "use_when": "Uninstalling packages."
+    },
+    {
+      "name": "C: upgrade",
+      "use_when": "Upgrade logic (--upgrade, upgrade strategies)."
+    },
+    {
+      "name": "C: user scheme",
+      "use_when": "--user installs and user site-packages."
+    },
+    {
+      "name": "C: vcs",
+      "use_when": "git+/hg+/svn+/bzr+ requirements and pip's VCS commands."
+    },
+    {
+      "name": "C: wheel",
+      "use_when": "The wheel format or pip wheel."
+    },
+    {
+      "name": "OS: linux",
+      "use_when": "Only when the problem is specific to Linux."
+    },
+    {
+      "name": "OS: macos",
+      "use_when": "Only when the problem is specific to macOS."
+    },
+    {
+      "name": "OS: windows",
+      "use_when": "Only when the problem is specific to Windows."
+    },
+    {
+      "name": "type: feature request",
+      "use_when": "Issue without a type label that asks for new behaviour."
+    },
+    {
+      "name": "type: docs",
+      "use_when": "Issue without a type label about pip's documentation."
+    },
+    {
+      "name": "type: support",
+      "use_when": "Issue without a type label that is a usage or environment question rather than a pip bug."
+    },
+    {
+      "name": "S: awaiting response",
+      "use_when": "Only together with a comment that asks the reporter for information."
+    },
+    {
+      "name": "kind: crash",
+      "use_when": "pip itself crashes with a traceback from pip/_internal."
+    },
+    {
+      "name": "project: <downstream>",
+      "use_when": "Cause or effect is in a redistributor's pip or Python (Debian, Ubuntu, Fedora, conda, ...)."
+    },
+    {
+      "name": "project: setuptools",
+      "use_when": "Cause is in setuptools (including its distutils shim)."
+    },
+    {
+      "name": "project: virtualenv",
+      "use_when": "Cause is in virtualenv."
+    },
+    {
+      "name": "project: vendored dependency",
+      "use_when": "Cause is in a library pip vendors (src/pip/_vendor)."
+    }
+  ]
+}
