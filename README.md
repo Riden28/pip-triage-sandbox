@@ -4,7 +4,7 @@ A sandbox for an AI agent that does first-pass triage of new issues for
 [pypa/pip](https://github.com/pypa/pip), built with
 [GitHub Agentic Workflows](https://github.com/github/gh-aw) (gh-aw v1.0.0, Gemini CLI engine),
 together with its evaluation on historical pip issues. It was made for a university
-assignment and runs only in this private repository.
+assignment and runs only in this sandbox repository; nothing is written to pypa/pip.
 
 When an issue is opened, the agent may:
 

@@ -10,7 +10,8 @@ on:
   # itself has read-only access; writes go through the safe outputs below.
   roles: all
   skip-bots: [dependabot, renovate]
-  # Maintainers triage their own issues.
+  # Maintainers triage their own issues. OWNER is left out because the evaluation
+  # replays issues with the owner's token, so they run as outside reports.
   skip-author-associations:
     issues: [MEMBER, COLLABORATOR]
   # Phone-friendly kill switch: open any issue labelled triage-agent-paused.
@@ -29,9 +30,9 @@ permissions:
 
 # Gemini CLI (pinned to the version gh-aw v1.0.0 installs) with the GEMINI_API_KEY
 # secret. The model id is exact: Gemini does not resolve gh-aw model aliases, and
-# Google answers some ids with other models (evals/notes/platform.md), so the
-# model that actually answered is recorded per run (modelVersion in
-# token-usage.jsonl). The repository variable TRIAGE_AGENT_MODEL (admins only)
+# a provider can answer an id with another model, so the model that actually
+# answered is recorded per run (modelVersion in token-usage.jsonl). The
+# repository variable TRIAGE_AGENT_MODEL (admins only)
 # may select another approved model, for example to roll back; the guard step
 # below rejects anything else.
 engine:
@@ -40,16 +41,16 @@ engine:
 model: ${{ vars.TRIAGE_AGENT_MODEL || 'gemini-3.5-flash-lite' }}
 strict: true
 
-# Budgets
-# Gemini sometimes answers 503 (high demand) and the CLI backs off and retries.
+# Budgets, set from the pilot (evals/golden/runs/pilot): 6 model calls and 1.5 AI
+# credits for a run (1 credit = US$0.01). These leave room for a longer run and
+# still stop one that loops.
 timeout-minutes: 15
-# Historical cases need 5-10 model calls; 15 turns stop a run that loops.
 max-turns: 15
-# Gemini reports cache reads only intermittently, and the API proxy's default of
-# 5 misses in a row stopped a healthy run.
+# Prompt-cache hits are not guaranteed, and the API proxy's default limit of 5
+# misses in a row could stop a healthy run.
 max-turn-cache-misses: 15
-max-ai-credits: 150
-max-daily-ai-credits: 2000
+max-ai-credits: 30
+max-daily-ai-credits: 500
 user-rate-limit:
   max-runs-per-window: 3
   window: 60
@@ -65,8 +66,8 @@ tools:
     toolsets: [issues]
   edit: false
   # gh-aw adds its default read-only commands (echo, tail, wc, ...) to this list.
-  # Its own entries for the gh and safeoutputs CLIs ("gh:*", "safeoutputs:*") never
-  # match under Gemini, so the two read-only gh subcommands the skill uses and the
+  # Its own entries for the gh and safeoutputs CLIs ("gh:*", "safeoutputs:*") are
+  # not relied on: the two read-only gh subcommands the skill uses and the
   # safe-output CLI (which exposes only the outputs configured below) are listed.
   bash:
     - "safeoutputs"

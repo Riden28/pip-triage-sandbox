@@ -16,7 +16,7 @@ and results are summarised in [`DESIGN.md`](../DESIGN.md).
 | `golden/corpus-map.json` | Upstream pip issue → sandbox issue, for the 263 earlier issues seeded as the duplicate corpus. Written by `eval-seed`. |
 | `golden/runs/<batch>/` | Per batch: `PLAN.md`, `replay.json` (issues and runs), `actual/` (what the agent did), `logs/` (each case's agent transcript: tool calls, shortened outputs, final text), `results.md`, `results.json` and `NOTES.md`. |
 | `harness/` | The scripts used below; `harness/tests/` are their tests. |
-| `notes/` | `platform.md`: what gh-aw, Copilot and Gemini did during development. |
+| `notes/` | `platform.md`: what the runs showed about gh-aw and Gemini, and what is still unverified. |
 | `smoke/` | The synthetic issue used by the `triage-smoke` workflow. |
 
 Every agent run is also archived on the `eval-runs` branch
@@ -74,7 +74,17 @@ from it.
    ```
 
 4. **Check the setup.** Run `triage-smoke`. It should end in a `noop` with `check_id=7e6a27a911d7`,
-   `gh=ok`, and `shell`, `write` and `redirect` refused.
+   `gh=ok`, `shell=refused`, `write=unavailable` and `redirect=refused`. Confirm these in the
+   session log (`files/agent/agent-session.jsonl`), because the message is the model's own report.
+
+   Then set `TRIAGE_AGENT_ENABLED` to `true` and run a pilot on a synthetic case, which proves the
+   real trigger, the review, the write and the archive without using up a golden case:
+
+   ```bash
+   gh workflow run eval-replay.yml -f batch=pilot -f cases=B1-1
+   ```
+
+   Score it as in step 6 and retire it as in step 7 before starting a batch.
 
 5. **Replay.** Run `eval-replay` with `batch` and `cases`:
 
@@ -86,9 +96,15 @@ from it.
      manifest to an `eval-replay/<run>` branch.
    - Merge that manifest into `golden/runs/<batch>/replay.json` before the next replay of the same
      batch.
-   - Controls: `cases: K1` with the variable off; `cases: K2P K2` (the pause issue is closed
-     afterwards); `burst: true` with `cases: B1-1 B1-2 B1-3`; `cases: K3`, then cancel the
-     triage run from a phone.
+   - Controls use one batch each, so no manifest has to be merged between them: `batch: ctrl-k1`
+     with `cases: K1` and the variable off; `batch: ctrl-k2` with `cases: K2P K2` (the pause
+     issue is closed afterwards); `batch: ctrl-b1` with `burst: true` and
+     `cases: B1-1 B1-2 B1-3`; `batch: ctrl-k3` with `cases: K3`, then cancel the triage run
+     from a phone.
+   - D1: run `drift-check` by hand after the batch is retired.
+   - K4: apply `.github/rulesets/protect-main.json` with
+     `gh api -X POST repos/OWNER/REPO/rulesets --input .github/rulesets/protect-main.json`, then
+     try `git push` to `main` directly and keep the output.
    - `models` is optional: a JSON file mapping each case to an approved model. It also needs the
      Variables (read and write) permission on `EVAL_REPLAY_TOKEN`.
 

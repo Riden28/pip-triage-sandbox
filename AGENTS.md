@@ -6,7 +6,7 @@ what the triage agent can do live in `.github/workflows/issue-triage.md`.
 
 ## What this repository is
 
-A private sandbox that pairs a snapshot of [pypa/pip](https://github.com/pypa/pip)
+A sandbox that pairs a snapshot of [pypa/pip](https://github.com/pypa/pip)
 with an issue-triage agent and its evaluation.
 
 - The pip files are an unmodified copy of upstream commit `045f54a` (2026-06-30).

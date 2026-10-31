@@ -170,6 +170,8 @@ def check(fm: dict[str, Any], allowlist: list[str]) -> list[str]:
     for key in ("timeout-minutes", "max-turns", "max-ai-credits", "max-daily-ai-credits", "user-rate-limit"):
         if key not in fm:
             errors.append(f"budget {key!r} missing")
+    if int(fm.get("max-ai-credits") or 0) > 30 or int(fm.get("max-daily-ai-credits") or 0) > 500:
+        errors.append("budgets must stay at or below 30 AI credits a run and 500 a day")
     return errors
 
 

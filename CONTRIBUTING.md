@@ -50,8 +50,8 @@ These rules build on pip's `AI_POLICY.md`.
 3. **Verify AI-written issue reports before filing them.** Reproduce the problem
    yourself and include real output. Do not file issues generated in bulk.
 4. **No unsupervised agents acting on this repository.** The triage agent is
-   the only one. Its permissions are deliberately minimal and its outputs are
-   reviewed by people.
+   the only one. Its permissions are deliberately minimal, and people can
+   correct anything it writes.
 5. **Do not try to steer the triage agent.** Text written to manipulate it,
    such as hidden instructions, fake maintainer approval or requests for
    secrets, is treated as abuse under the PSF Code of Conduct. It has no effect
@@ -62,9 +62,10 @@ These rules build on pip's `AI_POLICY.md`.
 Everything reaches `main` through a pull request that passes `config-check`
 (`.github/rulesets/protect-main.json`). Changes to
 `.github/workflows/issue-triage.md`, `.claude/skills/`,
-`.github/threat-detection/`, `AGENTS.md` or the label allowlist are the code
-owner's to approve (`.github/CODEOWNERS`).
-They also need:
+`.github/threat-detection/`, `AGENTS.md` or the label allowlist go to the code
+owner (`.github/CODEOWNERS`). With one maintainer GitHub cannot require a
+second person's approval, so the ruleset requires a pull request and
+`config-check` but no approving review. These changes also need:
 
 - `python -m pytest -c pytest-agent.ini` passing;
 - a recompiled `issue-triage.lock.yml` (see `AGENTS.md`);

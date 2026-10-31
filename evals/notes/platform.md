@@ -1,52 +1,59 @@
-# Platform notes, to verify (October 2026)
+# Platform notes (October 2026)
 
-Nothing here has been observed in this repository's runs yet. A note stays only
-if a run confirms it, and a confirmed note links that run.
+What the first runs in this repository showed about gh-aw v1.0.0 and Gemini CLI
+0.64.0, and what is still unverified.
 
-## Engine
+## Confirmed by a run
 
-The first choice was Copilot, gh-aw's default engine. On a Copilot Student plan it
-could not run end to end:
+Evidence: smoke test [41198975805](https://github.com/Riden28/pip-triage-sandbox/actions/runs/41198975805)
+and pilot [41200051897](https://github.com/Riden28/pip-triage-sandbox/actions/runs/41200051897),
+both archived on the `eval-runs` branch.
 
-- Inside gh-aw the Copilot CLI runs behind the AWF API proxy. It never sees the
-  token and must name a model, but the plan serves models only through its own
-  Auto selection, so every named model was rejected with
-  `400 The requested model is not supported`.
-- Standalone, the same CLI and token worked, because the CLI performs Auto selection
-  itself. Running outside the AWF sandbox would remove the firewall and credential
-  isolation and needs `strict: false`, so that was rejected.
-- GitHub Models worked with `GITHUB_TOKEN`, but its free tier limits a request to
-  about 8k input tokens, and the CLI's own prompt was about 14k.
+- **Served model.** `gemini-3.5-flash-lite` was requested and answered in both runs
+  (`model_check` in `record.json`).
+- **Cost.** 1 AI credit is US$0.01. The smoke test's 1.227 credits (108,003 input
+  tokens, 77,466 of them cached, and 315 output) equal Google's listed price exactly.
+  gh-aw priced the model without a fallback (`unknown_model_ai_credits` was false).
+- **Output review.** Its Gemini call is not counted in AI credits: `detection_usage.json`
+  shows 0. It used about 400 tokens in each run.
+- **Skills.** gh-aw's skill inventory is empty (`skill_inventory.json`), so the agent
+  reads `SKILL.md` because the workflow prompt names it. The pilot's log shows that
+  read, and `fetch_results.py` checks each run for it.
+- **File-write tools.** gh-aw lists `write_file` and `replace` in Gemini's `tools.core`
+  despite `edit: false` (`issue-triage.lock.yml`), so a step denies them. Neither run
+  called them. Gemini CLI warns that `tools.exclude` will be removed in 1.0; the
+  pinned CLI version keeps it working.
+- **Bash allowlist.** `whoami` and a shell redirect were denied by policy. A chain of
+  allowlisted scripts joined with `&&` was allowed.
+- **Firewall.** Gemini CLI tried `play.googleapis.com:443` twice in each run and
+  was denied (`access.log`).
+- **Unknown tool.** In the pilot the model called `update_topic`, which does not exist.
+  The call failed and the run continued.
 
-Hence Gemini CLI with a `GEMINI_API_KEY`.
+## What the logs showed that the outcome did not
 
-## gh-aw on Gemini
+The first smoke test was green and its message was the one expected, but its session
+log had no file-write call behind `write=refused`, and `SKILL.md` was never opened
+behind `skill=pip-issue-triage`. The prompt now asks the model to read the skill and
+lets it answer `write=unavailable`. A model's report of a test is not the test.
 
-- gh-aw runs threat detection only on Copilot, Claude or Codex, so the Gemini review
-  of safe outputs (`.github/threat-detection/review_outputs.py`) is our own.
-- Its Gemini allowlist entries `gh:*` and `safeoutputs:*` never match, so the agent
-  could not reach its safe outputs until the commands were listed one by one.
-- It grants `write_file` and `replace` despite `edit: false`, so a step denies them.
-- It strips HTML comments from safe outputs, where the skill first put its marker.
-- Its API proxy stops a run after 5 prompt-cache misses in a row, and Gemini reports
-  cache reads only intermittently, so `max-turn-cache-misses` is raised.
-- Gemini CLI does not discover `.claude/skills/`, and gh-aw's skill inventory is
-  empty. The agent reads `SKILL.md` because the workflow prompt tells it to, and
-  `fetch_results.py` checks each run's session log for that read.
+## Not verified
 
-## Models
+These came from reading gh-aw's behaviour or from early drafts, and no run here
+confirms them:
 
-- The free tier allowed about 20 requests per model per day, with a reset at midnight
-  Pacific, and a triage run needs 5-10. That is why the evaluation here uses a paid key.
-- Some ids are answered by another model: `gemini-3.5-flash` by `gemini-3.6-flash`,
-  `gemini-3.7-flash` and `gemini-flash-latest` by `gemini-3.8-flash`.
-- Gemini CLI 0.64.0 rewrites some ids before sending them: `gemini-3.1-flash-lite`
-  becomes `gemini-3.5-flash-lite`, and `gemini-3.5-flash`, `gemini-3-flash` or
-  `flash` become `gemini-3.8-flash`. The agent and the output review both use
-  `gemini-3.5-flash-lite`; the output review calls the REST API directly.
-- Pinning therefore does not guarantee the model. Every run records the served model
-  (`modelVersion`, from the AWF API proxy), `archive-runs` warns on a mismatch, and
-  `score.py` reports it.
+- gh-aw runs AI threat detection only with Copilot, Claude or Codex, which is why
+  `.github/threat-detection/review_outputs.py` exists.
+- gh-aw's `gh:*` and `safeoutputs:*` entries do not match under Gemini.
+- gh-aw strips HTML comments from safe outputs.
+- Gemini CLI rewrites some model ids, and Google answers some ids with another model.
+  `archive-runs` warns on a mismatch and `score.py` reports it.
+
+## Choice of engine and model
+
+Gemini CLI, because a paid Gemini key was available. The budget was S$20, so one
+inexpensive stable model, `gemini-3.5-flash-lite`, serves both the agent and the
+output review.
 
 ## Data use
 
