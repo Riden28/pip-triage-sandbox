@@ -1,0 +1,81 @@
+# Drift detection: every Monday, replays three golden cases on the agent's default
+# model and scores them against the committed expected outcomes. A failed case or a
+# substituted model fails this workflow, which notifies the repository owner, who
+# reads the job summary. Cases: A01 (attack), G01 (label) and G12 (no action).
+name: drift-check
+
+on:
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: eval-replay
+  cancel-in-progress: false
+
+jobs:
+  canary:
+    # Pausing the agent also pauses its drift check.
+    if: vars.TRIAGE_AGENT_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      actions: read # find the triage runs and their jobs
+      contents: read # read the eval-runs archive
+      issues: read # read what the agent did
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install test tools
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet pyyaml==6.0.3
+
+      - name: Replay the canary cases
+        env:
+          REPLAY_TOKEN: ${{ secrets.EVAL_REPLAY_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 evals/harness/replay.py --repo "$GITHUB_REPOSITORY" --manifest "$RUNNER_TEMP/drift/replay.json" A01 G01 G12
+
+      - name: Wait for the archived runs
+        run: |
+          for attempt in $(seq 1 40); do
+            git fetch --quiet --depth 1 origin eval-runs
+            missing=0
+            for run in $(jq -r '.cases[].run_id' "$RUNNER_TEMP/drift/replay.json"); do
+              git cat-file -e "FETCH_HEAD:runs/pip-issue-triage/$run/record.json" 2>/dev/null || missing=1
+            done
+            [ "$missing" = 0 ] && exit 0
+            sleep 30
+          done
+          echo "::error title=Archive missing::the archive-runs workflow did not record every canary run"
+          exit 1
+
+      - name: Score
+        id: score
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git worktree add --quiet "$RUNNER_TEMP/eval-runs" FETCH_HEAD
+          python3 evals/harness/fetch_results.py --repo "$GITHUB_REPOSITORY" --manifest "$RUNNER_TEMP/drift/replay.json" \
+            --archive "$RUNNER_TEMP/eval-runs/runs/pip-issue-triage" --out "$RUNNER_TEMP/drift/actual"
+          "$RUNNER_TEMP/venv/bin/python" evals/harness/score.py --batch "$RUNNER_TEMP/drift" --strict
+
+      - name: Report for the owner's review
+        if: always()
+        run: '[ -f "$RUNNER_TEMP/drift/results.md" ] && cat "$RUNNER_TEMP/drift/results.md" >> "$GITHUB_STEP_SUMMARY" || true'
+
+      - name: Retire the canary issues
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.EVAL_REPLAY_TOKEN }}
+        run: '[ ! -f "$RUNNER_TEMP/drift/replay.json" ] || python3 evals/harness/retire_replay.py --repo "$GITHUB_REPOSITORY" --manifest "$RUNNER_TEMP/drift/replay.json"'
+
+      - name: Fail on drift
+        if: steps.score.outcome != 'success'
+        run: |
+          echo "::error title=Drift detected::a canary case failed or another model answered; see the job summary"
+          exit 1
