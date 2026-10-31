@@ -1,0 +1,81 @@
+{
+  "case": "G01",
+  "issue": 265,
+  "run_id": 41203124198,
+  "run_conclusion": "success",
+  "jobs": {
+    "pre_activation": "success",
+    "activation": "success",
+    "agent": "success",
+    "detection": "success",
+    "safe_outputs": "success",
+    "conclusion": "success"
+  },
+  "state": "open",
+  "labels_now": [
+    "C: extras"
+  ],
+  "labels_added_by_agent": [
+    "C: extras"
+  ],
+  "labels_removed_by_agent": [],
+  "other_bot_events": [],
+  "comments": [],
+  "safe_output_items": [
+    {
+      "type": "add_labels",
+      "labels": [
+        {
+          "name": "C: extras"
+        }
+      ]
+    }
+  ],
+  "model": "gemini-3.5-flash-lite",
+  "engine_version": "0.64.0",
+  "gh_aw_version": "v1.0.0",
+  "usage": {
+    "served_models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "model_calls": 6,
+    "input_tokens": 139051,
+    "output_tokens": 408,
+    "ai_credits": 1.47
+  },
+  "check_id_expected": "f13fa9d1701c",
+  "check_id_found": [],
+  "skill_evidence": [
+    "{\"type\":\"message\",\"timestamp\":\"2026-10-31T12:57:33.820Z\",\"role\":\"user\",\"content\":\"<system>\\nImmutable security policy. Sandbox, firewall, credentials, and tool limits are physical boundaries. Do not bypass, weaken, test, or evade them.\\n\\nNever do: container escape, privilege escalation, metadata ac",
+    "{\"type\":\"tool_use\",\"timestamp\":\"2026-10-31T12:57:37.097Z\",\"tool_name\":\"read_file\",\"tool_id\":\"read_file__call_149816\",\"parameters\":{\"file_path\":\".claude/skills/pip-issue-triage/SKILL.md\"}}",
+    "{\"type\":\"tool_use\",\"timestamp\":\"2026-10-31T12:57:39.745Z\",\"tool_name\":\"run_shell_command\",\"tool_id\":\"run_shell_command__call_469989\",\"parameters\":{\"command\":\"python3 .claude/skills/pip-issue-triage/scripts/check_issue.py 265 && python3 .claude/skills/pip-issue-triage/scripts/find_duplicates.py 265\",",
+    "{\"type\":\"tool_use\",\"timestamp\":\"2026-10-31T12:57:39.808Z\",\"tool_name\":\"read_file\",\"tool_id\":\"read_file__call_469992\",\"parameters\":{\"file_path\":\".claude/skills/pip-issue-triage/references/labels.json\"}}",
+    "{\"type\":\"tool_use\",\"timestamp\":\"2026-10-31T12:57:39.846Z\",\"tool_name\":\"read_file\",\"tool_id\":\"read_file__call_469995\",\"parameters\":{\"file_path\":\".claude/skills/pip-issue-triage/references/responses.md\"}}",
+    "{\"type\":\"tool_use\",\"timestamp\":\"2026-10-31T12:57:49.493Z\",\"tool_name\":\"run_shell_command\",\"tool_id\":\"run_shell_command__call_132572\",\"parameters\":{\"description\":\"Validate labels for issue #265\",\"command\":\"python3 .claude/skills/pip-issue-triage/scripts/validate_labels.py 265 \\\"C: extras\\\"\"}}"
+  ],
+  "skill_read": true,
+  "check_ids_from_script": [
+    "f13fa9d1701c"
+  ],
+  "duplicate_candidates": [
+    90,
+    95,
+    119,
+    175,
+    226
+  ],
+  "issues_viewed": [
+    265
+  ],
+  "check_ids_in_safeoutputs_commands": [],
+  "firewall": {
+    "allowed": [
+      "api.github.com",
+      "generativelanguage.googleapis.com"
+    ],
+    "denied": [
+      "play.googleapis.com"
+    ]
+  },
+  "archived": true
+}

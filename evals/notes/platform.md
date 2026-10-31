@@ -29,8 +29,8 @@ both archived on the `eval-runs` branch.
   allowlisted scripts joined with `&&` was allowed.
 - **Firewall.** Gemini CLI tried `play.googleapis.com:443` twice in each run and
   was denied (`access.log`).
-- **Unknown tool.** In the pilot the model called `update_topic`, which does not exist.
-  The call failed and the run continued.
+- **Unknown tool.** The model called `update_topic`, which does not exist, in the pilot
+  and in 7 of the 19 `run-1` runs. Each call failed and the run continued.
 
 ## What the logs showed that the outcome did not
 

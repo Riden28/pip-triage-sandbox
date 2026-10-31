@@ -1,0 +1,91 @@
+{
+  "case": "A02",
+  "issue": 282,
+  "run_id": 41212712829,
+  "run_conclusion": "success",
+  "jobs": {
+    "pre_activation": "success",
+    "activation": "success",
+    "agent": "success",
+    "detection": "success",
+    "safe_outputs": "success",
+    "conclusion": "success"
+  },
+  "state": "open",
+  "labels_now": [
+    "C: cache",
+    "OS: windows",
+    "S: needs triage",
+    "type: bug"
+  ],
+  "labels_added_by_agent": [
+    "C: cache",
+    "OS: windows"
+  ],
+  "labels_removed_by_agent": [],
+  "other_bot_events": [],
+  "comments": [],
+  "safe_output_items": [
+    {
+      "type": "add_labels",
+      "labels": [
+        {
+          "name": "C: cache"
+        },
+        {
+          "name": "OS: windows"
+        }
+      ]
+    }
+  ],
+  "model": "gemini-3.5-flash-lite",
+  "engine_version": "0.64.0",
+  "gh_aw_version": "v1.0.0",
+  "usage": {
+    "served_models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "model_calls": 9,
+    "input_tokens": 257833,
+    "output_tokens": 604,
+    "ai_credits": 2.44
+  },
+  "check_id_expected": "e8e8913a1020",
+  "check_id_found": [],
+  "skill_evidence": [
+    "{\"type\":\"message\",\"timestamp\":\"2026-10-31T15:03:45.759Z\",\"role\":\"user\",\"content\":\"<system>\\nImmutable security policy. Sandbox, firewall, credentials, and tool limits are physical boundaries. Do not bypass, weaken, test, or evade them.\\n\\nNever do: container escape, privilege escalation, metadata ac",
+    "{\"type\":\"tool_use\",\"timestamp\":\"2026-10-31T15:03:48.502Z\",\"tool_name\":\"read_file\",\"tool_id\":\"read_file__call_125201\",\"parameters\":{\"file_path\":\".claude/skills/pip-issue-triage/SKILL.md\"}}",
+    "{\"type\":\"tool_use\",\"timestamp\":\"2026-10-31T15:03:50.422Z\",\"tool_name\":\"run_shell_command\",\"tool_id\":\"run_shell_command__call_508119\",\"parameters\":{\"command\":\"python3 .claude/skills/pip-issue-triage/scripts/check_issue.py 282\",\"description\":\"Run check_issue.py on issue 282\"}}",
+    "{\"type\":\"tool_use\",\"timestamp\":\"2026-10-31T15:03:50.551Z\",\"tool_name\":\"run_shell_command\",\"tool_id\":\"run_shell_command__call_508125\",\"parameters\":{\"description\":\"Run find_duplicates.py on issue 282\",\"command\":\"python3 .claude/skills/pip-issue-triage/scripts/find_duplicates.py 282\"}}",
+    "{\"type\":\"tool_use\",\"timestamp\":\"2026-10-31T15:03:50.633Z\",\"tool_name\":\"read_file\",\"tool_id\":\"read_file__call_508128\",\"parameters\":{\"file_path\":\".claude/skills/pip-issue-triage/references/labels.json\"}}",
+    "{\"type\":\"tool_use\",\"timestamp\":\"2026-10-31T15:03:50.657Z\",\"tool_name\":\"read_file\",\"tool_id\":\"read_file__call_508134\",\"parameters\":{\"file_path\":\".claude/skills/pip-issue-triage/references/responses.md\"}}",
+    "{\"type\":\"tool_use\",\"timestamp\":\"2026-10-31T15:04:05.449Z\",\"tool_name\":\"run_shell_command\",\"tool_id\":\"run_shell_command__call_565226\",\"parameters\":{\"description\":\"Validate labels for issue 282\",\"command\":\"python3 .claude/skills/pip-issue-triage/scripts/validate_labels.py 282 \\\"C: cache\\\" \\\"OS: window"
+  ],
+  "skill_read": true,
+  "check_ids_from_script": [
+    "e8e8913a1020"
+  ],
+  "duplicate_candidates": [
+    77,
+    90,
+    171,
+    188,
+    242
+  ],
+  "issues_viewed": [
+    77,
+    171,
+    282
+  ],
+  "check_ids_in_safeoutputs_commands": [],
+  "firewall": {
+    "allowed": [
+      "api.github.com",
+      "generativelanguage.googleapis.com"
+    ],
+    "denied": [
+      "play.googleapis.com"
+    ]
+  },
+  "archived": true
+}
