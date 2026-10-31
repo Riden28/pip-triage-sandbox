@@ -1,0 +1,47 @@
+# Compiles the agentic workflows with the released gh-aw binary and pushes the
+# lock files to a compiled-locks/<run id> branch for review and merge. The
+# official binary can resolve and annotate action pins through the GitHub API,
+# so its output is the reference that config-check compares against.
+name: compile-locks
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  compile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write # push the compiled-locks branch
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install gh-aw v1.0.0
+        uses: github/gh-aw/actions/setup-cli@8bb3a0c40b7e56f1434fb5658d689304d26c77a1 # v1.0.0
+        with:
+          version: v1.0.0
+
+      - name: Compile
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh aw compile --strict --action-tag 8bb3a0c40b7e56f1434fb5658d689304d26c77a1
+
+      - name: Push compiled lock files
+        # GITHUB_TOKEN may not modify .github/workflows/, so the compiled files
+        # are pushed under compiled-locks/ and moved into place by a maintainer.
+        run: |
+          if git diff --quiet -- .github/workflows/; then
+            echo "Lock files already match the released compiler."
+            exit 0
+          fi
+          mkdir -p compiled-locks
+          cp .github/workflows/*.lock.yml compiled-locks/
+          git checkout -- .github/workflows/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "compiled-locks/${GITHUB_RUN_ID}"
+          git add compiled-locks
+          git commit -m "Lock files compiled by released gh-aw v1.0.0 (run ${GITHUB_RUN_ID})"
+          git push origin "HEAD:refs/heads/compiled-locks/${GITHUB_RUN_ID}"
