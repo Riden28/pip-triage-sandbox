@@ -1,0 +1,45 @@
+# Diagnostic: which Gemini models can the GEMINI_API_KEY secret use, and do
+# small requests succeed? Model ids are needed because gh-aw's Gemini engine passes
+# the configured model to the CLI unchanged (no alias resolution). Results are
+# reported as run annotations; the key is never printed.
+name: gemini-models
+
+on:
+  workflow_dispatch:
+    inputs:
+      models:
+        description: Space-separated models to send a test request to (3 tries each)
+        default: gemini-3.8-flash gemini-3.7-flash gemini-3.5-flash
+
+permissions: {}
+
+jobs:
+  list:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Query the Gemini API
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MODELS: ${{ inputs.models }}
+        run: |
+          curl -sS "https://generativelanguage.googleapis.com/v1beta/models?pageSize=200" \
+            -H "x-goog-api-key: $GEMINI_API_KEY" -o models.json
+          jq -r '[.models[]? | select(.supportedGenerationMethods | index("generateContent")) | .name | ltrimstr("models/")] | join(" ")' \
+            models.json > names.txt || true
+          echo "::notice title=generateContent models::$(head -c 3500 names.txt)"
+          [ -s names.txt ] || echo "::error title=models response::$(head -c 600 models.json | tr '\n' ' ')"
+          for model in $MODELS; do
+            case "$model" in *[!A-Za-z0-9._-]*) echo "skip $model"; continue;; esac
+            meta=$(jq -c --arg m "models/$model" '.models[]? | select(.name == $m) | {in: .inputTokenLimit, out: .outputTokenLimit, thinking}' models.json)
+            for try in 1 2 3; do
+              code=$(curl -sS -o reply.json -w "%{http_code}" \
+                "https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent" \
+                -H "x-goog-api-key: $GEMINI_API_KEY" -H "Content-Type: application/json" \
+                -d '{"contents":[{"parts":[{"text":"Reply with OK"}]}]}' || echo 000)
+              summary=$(jq -c '{text: .candidates[0].content.parts[0].text, error: .error.message, quota: [.error.details[]? | select(."@type" | endswith("QuotaFailure")) | .violations[]? | {quotaId, quotaValue}], retry: [.error.details[]? | .retryDelay? // empty], usage: .usageMetadata, version: .modelVersion}' reply.json 2>/dev/null | head -c 900)
+              echo "::notice title=test $model (try $try)::HTTP $code $meta $summary"
+              [ "$code" = 200 ] || [ "$code" = 429 ] && break
+              sleep 20
+            done
+          done
