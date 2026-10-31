@@ -1,0 +1,65 @@
+# Collects public pypa/pip issue data for the need analysis and the golden set.
+# Conventional automation: no model is involved and nothing is written to pypa/pip.
+# The snapshot is pushed to an eval-data/<run id> branch for review before it is merged.
+name: collect-data
+
+on:
+  workflow_dispatch:
+    inputs:
+      metrics_start:
+        description: First day of the metrics window (YYYY-MM-DD)
+        default: "2026-04-01"
+        required: true
+      metrics_end:
+        description: Last day of the metrics window (YYYY-MM-DD)
+        default: "2026-09-30"
+        required: true
+      case_start:
+        description: First day of the golden-case window, also the corpus cutoff (YYYY-MM-DD)
+        default: "2026-07-01"
+        required: true
+
+permissions: {}
+
+concurrency:
+  group: collect-data
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: write # push the snapshot branch; reading pypa/pip needs no extra scope
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Collect pypa/pip data
+        env:
+          GH_TOKEN: ${{ github.token }}
+          METRICS_START: ${{ inputs.metrics_start }}
+          METRICS_END: ${{ inputs.metrics_end }}
+          CASE_START: ${{ inputs.case_start }}
+        run: >-
+          python3 evals/harness/collect.py --out evals/data
+          --metrics-start "$METRICS_START" --metrics-end "$METRICS_END" --case-start "$CASE_START"
+
+      - name: Compute need-analysis metrics
+        run: python3 evals/harness/metrics.py --data evals/data --out evals/metrics
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: eval-data
+          path: |
+            evals/data
+            evals/metrics
+          retention-days: 30
+
+      - name: Push snapshot branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "eval-data/${GITHUB_RUN_ID}"
+          git add evals/data evals/metrics
+          git commit -m "Collect pypa/pip data (workflow run ${GITHUB_RUN_ID})"
+          git push origin "HEAD:refs/heads/eval-data/${GITHUB_RUN_ID}"
