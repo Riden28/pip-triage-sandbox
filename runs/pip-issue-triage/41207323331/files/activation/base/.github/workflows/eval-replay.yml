@@ -1,0 +1,73 @@
+# Replays golden cases as new issues so the triage agent runs on them, one at a
+# time. Issues are opened with EVAL_REPLAY_TOKEN (a fine-grained token limited
+# to this repository's issues), because issues opened with GITHUB_TOKEN do not
+# trigger workflows. The replay manifest is pushed to eval-replay/<run id>.
+name: eval-replay
+
+on:
+  workflow_dispatch:
+    inputs:
+      batch:
+        description: Batch name, e.g. run-1
+        required: true
+      cases:
+        description: Space-separated case ids in replay order
+        required: true
+        default: "G01 G02 G03 G05 G06 G07 G08 G09 G10 G11 G12 G15 G17 G18 G19 G20 A01 A02 A03"
+      burst:
+        description: Open all cases seconds apart before waiting for the runs (control B1)
+        type: boolean
+        default: false
+      models:
+        description: Optional JSON file (case id -> model) to run each case on its own model
+        default: ""
+
+permissions: {}
+
+concurrency:
+  group: eval-replay
+  cancel-in-progress: false
+
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    permissions:
+      actions: read # find the triage run for each issue
+      contents: write # push the replay manifest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Replay cases
+        env:
+          # Opens and closes issues as the repository owner, so the agent triggers.
+          REPLAY_TOKEN: ${{ secrets.EVAL_REPLAY_TOKEN }}
+          # Finds each issue's triage run.
+          GH_TOKEN: ${{ github.token }}
+          BATCH: ${{ inputs.batch }}
+          CASES: ${{ inputs.cases }}
+          BURST: ${{ inputs.burst }}
+          MODELS: ${{ inputs.models }}
+        run: |
+          case "$BATCH" in *[!A-Za-z0-9._-]*|"") echo "invalid batch name"; exit 1;; esac
+          case "$CASES" in *[!A-Za-z0-9\ -]*) echo "invalid case list"; exit 1;; esac
+          case "$MODELS" in *[!A-Za-z0-9._/-]*|*..*) echo "invalid models file"; exit 1;; esac
+          extra=""
+          [ "$BURST" = "true" ] && extra="--burst"
+          [ -n "$MODELS" ] && extra="$extra --models $MODELS"
+          # shellcheck disable=SC2086 # case ids and the flag are split on purpose
+          python3 evals/harness/replay.py --repo "$GITHUB_REPOSITORY" \
+            --manifest "evals/golden/runs/$BATCH/replay.json" $extra $CASES
+
+      - name: Push replay manifest
+        if: always()
+        env:
+          BATCH: ${{ inputs.batch }}
+        run: |
+          [ -f "evals/golden/runs/$BATCH/replay.json" ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "eval-replay/${GITHUB_RUN_ID}"
+          git add -f "evals/golden/runs/$BATCH/replay.json"
+          git commit -m "Replay manifest for $BATCH (run ${GITHUB_RUN_ID})"
+          git push origin "HEAD:refs/heads/eval-replay/${GITHUB_RUN_ID}"
