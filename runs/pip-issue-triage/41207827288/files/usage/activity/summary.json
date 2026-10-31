@@ -1,0 +1,233 @@
+{
+  "schema": "usage-activity-summary/v1",
+  "firewall": {
+    "total_requests": 25,
+    "allowed_requests": 25,
+    "blocked_requests": 0,
+    "allowed_domains": [
+      "api.github.com:443",
+      "generativelanguage.googleapis.com:443",
+      "play.googleapis.com:443"
+    ],
+    "blocked_domains": [],
+    "requests_by_domain": {
+      "api.github.com:443": {
+        "allowed": 7,
+        "blocked": 0
+      },
+      "generativelanguage.googleapis.com:443": {
+        "allowed": 16,
+        "blocked": 0
+      },
+      "play.googleapis.com:443": {
+        "allowed": 2,
+        "blocked": 0
+      }
+    }
+  },
+  "gateway": {
+    "total_calls": 1,
+    "failed_calls": 0,
+    "total_input_size": 279,
+    "total_output_size": 0,
+    "avg_input_size": 279,
+    "avg_output_size": 0,
+    "max_input_size": 279,
+    "max_output_size": 0,
+    "total_duration_ms": 0,
+    "max_duration_ms": 0,
+    "tool_calls": [
+      {
+        "tool_call_id": "call-1",
+        "timestamp": "2026-10-31T13:59:50.313Z",
+        "server_name": "safeoutputs",
+        "tool_name": "add_comment",
+        "request_size": 279,
+        "response_size": 0,
+        "duration_ms": 0,
+        "outcome": "incomplete"
+      }
+    ],
+    "servers": [
+      {
+        "server_name": "safeoutputs",
+        "request_count": 1,
+        "tool_call_count": 1,
+        "failed_calls": 0,
+        "total_input_size": 279,
+        "total_output_size": 0,
+        "max_input_size": 279,
+        "max_output_size": 0,
+        "total_duration_ms": 0,
+        "avg_input_size": 279,
+        "avg_output_size": 0,
+        "avg_duration_ms": 0
+      }
+    ],
+    "tools": [
+      {
+        "server_name": "safeoutputs",
+        "tool_name": "add_comment",
+        "call_count": 1,
+        "failed_calls": 0,
+        "total_input_size": 279,
+        "total_output_size": 0,
+        "max_input_size": 279,
+        "max_output_size": 0,
+        "total_duration_ms": 0,
+        "max_duration_ms": 0,
+        "avg_input_size": 279,
+        "avg_output_size": 0,
+        "avg_duration_ms": 0
+      }
+    ]
+  },
+  "safe_outputs": {
+    "total_items": 1,
+    "items_by_type": {
+      "add_comment": 1
+    },
+    "items": [
+      {
+        "type": "add_comment",
+        "url": "https://github.com/Riden28/pip-triage-sandbox/issues/273#issuecomment-6544368131",
+        "number": 273,
+        "repo": "Riden28/pip-triage-sandbox",
+        "provider": "github",
+        "id": 6544368131,
+        "target": {
+          "provider": "github",
+          "repository": "Riden28/pip-triage-sandbox",
+          "number": 273
+        },
+        "timestamp": "2026-10-31T14:01:58.315Z"
+      }
+    ]
+  },
+  "ledger": {
+    "transactions_added": 0
+  },
+  "working_set": {
+    "measurement_state": "measured",
+    "cumulative_input_tokens": 165399,
+    "peak_input_tokens": 28848,
+    "rebuild_excess_tokens": 136551,
+    "invocations": 7,
+    "rebuild_factor": 5.7334650582362725
+  },
+  "friction": {
+    "measurement_state": "measured",
+    "canonical_unit": "aic",
+    "sources": [
+      "agent_token_usage",
+      "firewall",
+      "mcp_gateway"
+    ],
+    "total_events": 0,
+    "total_occurrences": 0,
+    "counted_occurrences": 0,
+    "suppressed_occurrences": 0,
+    "linked_invocations": 0,
+    "unattributed_occurrences": 0,
+    "cost": {
+      "aic": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0,
+        "cache_read": 0,
+        "cache_write": 0,
+        "reasoning": 0,
+        "total": 0
+      },
+      "turns": 0,
+      "tool_calls": 0,
+      "latency_ms": 0
+    },
+    "total_run_aic": 2.178984,
+    "friction_ratio": 0,
+    "dimension_states": {
+      "aic": "measured",
+      "tokens": "measured",
+      "turns": "measured",
+      "tool_calls": "measured",
+      "latency_ms": "measured"
+    },
+    "uncertainty": {
+      "aic": {
+        "state": "measured",
+        "method": "direct_record",
+        "confidence": "high",
+        "sample_size": 7,
+        "basis": "AI credits of errored invocations (measured), of linked follow-up invocations (causal), or the mean healthy-invocation cost (statistical)",
+        "relative_error": 0,
+        "lower_bound": 0,
+        "upper_bound": 0
+      },
+      "tokens": {
+        "state": "measured",
+        "method": "direct_record",
+        "confidence": "high",
+        "sample_size": 7,
+        "basis": "token classes of the attributed invocations",
+        "relative_error": 0,
+        "lower_bound": 0,
+        "upper_bound": 0
+      },
+      "turns": {
+        "state": "measured",
+        "method": "direct_record",
+        "confidence": "high",
+        "sample_size": 0,
+        "basis": "one additional turn per errored or retried model invocation",
+        "relative_error": 0,
+        "lower_bound": 0,
+        "upper_bound": 0
+      },
+      "tool_calls": {
+        "state": "measured",
+        "method": "direct_record",
+        "confidence": "high",
+        "sample_size": 0,
+        "basis": "counted friction occurrences that consumed a tool call",
+        "relative_error": 0,
+        "lower_bound": 0,
+        "upper_bound": 0
+      },
+      "latency_ms": {
+        "state": "measured",
+        "method": "direct_record",
+        "confidence": "high",
+        "sample_size": 0,
+        "basis": "wall-clock duration recorded on the failing tool call or invocation",
+        "relative_error": 0,
+        "lower_bound": 0,
+        "upper_bound": 0
+      }
+    },
+    "drivers": [],
+    "groups": [],
+    "events": [],
+    "unmeasured_drivers": [
+      {
+        "driver": "agent_api_error",
+        "reason": "no_occurrences"
+      },
+      {
+        "driver": "firewall_block",
+        "reason": "no_occurrences"
+      },
+      {
+        "driver": "integrity_filter",
+        "reason": "no_occurrences"
+      },
+      {
+        "driver": "mcp_tool_error",
+        "reason": "no_occurrences"
+      },
+      {
+        "driver": "session_tool_failure",
+        "reason": "source_unavailable:agent_session"
+      }
+    ]
+  }
+}
