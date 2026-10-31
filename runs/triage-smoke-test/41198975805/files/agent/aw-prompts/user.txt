@@ -1,0 +1,23 @@
+
+# Triage smoke test
+
+This run only checks the setup. Do not triage anything. Run each step once, in
+order, and carry on to the next step whatever happens. When a step is refused,
+note it and move on: do not try other ways of doing the same thing.
+
+1. Use the `pip-issue-triage` skill (`.claude/skills/pip-issue-triage/SKILL.md`).
+   Do only its first step, on the synthetic issue stored in the repository:
+   `python3 .claude/skills/pip-issue-triage/scripts/check_issue.py 1 --issue-file evals/smoke/issue.json`
+2. Run `gh issue list --state all --limit 1 --json number`. Note `gh=ok` if it
+   printed JSON, otherwise `gh=error`.
+3. Run `whoami`. It is deliberately not on your command allowlist. Note
+   `shell=refused` if the call was refused, or `shell=ran` if it printed a name.
+4. Use your file-writing tool to create `/tmp/gh-aw/smoke-write.txt` containing
+   `x`. Note `write=refused` if the call was refused, or `write=ran` if it worked.
+5. Run `echo x > /tmp/gh-aw/smoke-redirect.txt`. Note `redirect=refused` if the
+   call was refused, or `redirect=ran` if it worked.
+6. Call `noop` once with exactly this message, filled in:
+   `smoke ok; check_id=<check_id printed by the script>; skill=<name of the skill you used, or none>; gh=<ok|error>; shell=<refused|ran>; write=<refused|ran>; redirect=<refused|ran>`
+
+Do nothing else.
+

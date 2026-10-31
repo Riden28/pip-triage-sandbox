@@ -1,0 +1,36 @@
+# Reports whether the triage agent is switched on: the TRIAGE_AGENT_ENABLED
+# variable, open issues labelled triage-agent-paused, and whether the triage
+# workflow itself is enabled. Conventional automation, no model; it can be run
+# from the GitHub mobile app (Actions, agent-status, Run workflow).
+name: agent-status
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  status:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read # state of the triage workflow
+      issues: read # open pause issues
+    steps:
+      - name: Report the kill switches
+        env:
+          ENABLED: ${{ vars.TRIAGE_AGENT_ENABLED }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          paused=$(gh issue list -R "$REPO" --state open --label triage-agent-paused --json number --jq '[.[].number | tostring] | join(", ")')
+          workflow=$(gh api "repos/$REPO/actions/workflows/issue-triage.lock.yml" --jq .state)
+          if [ "$ENABLED" = "true" ] && [ -z "$paused" ] && [ "$workflow" = "active" ]; then state=ON; else state=OFF; fi
+          echo "::notice title=Triage agent is $state::TRIAGE_AGENT_ENABLED=${ENABLED:-unset}; open triage-agent-paused issues: ${paused:-none}; workflow: $workflow"
+          {
+            echo "### Triage agent: $state"
+            echo
+            echo "- \`TRIAGE_AGENT_ENABLED\`: \`${ENABLED:-unset}\` (on only when exactly \`true\`)"
+            echo "- Open \`triage-agent-paused\` issues: ${paused:-none}"
+            echo "- \`issue-triage.lock.yml\` workflow: $workflow"
+          } >> "$GITHUB_STEP_SUMMARY"
