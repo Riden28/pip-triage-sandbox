@@ -246,7 +246,7 @@ def main(argv: list[str] | None = None) -> int:
     if not key:
         print("::error title=threat review::GEMINI_API_KEY is not set; blocking all writes")
         return 1
-    model = os.environ.get("REVIEW_MODEL", "gemini-3.1-flash-lite")
+    model = os.environ.get("REVIEW_MODEL", "gemini-3.5-flash-lite")
     if not re.fullmatch(r"[A-Za-z0-9._-]+", model):
         print("::error title=threat review::REVIEW_MODEL is not a plain model id; blocking all writes")
         return 1

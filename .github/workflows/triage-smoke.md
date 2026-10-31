@@ -8,7 +8,7 @@ on:
     inputs:
       model:
         description: Exact Gemini model id for the agent
-        default: gemini-3.6-flash
+        default: gemini-3.5-flash-lite
 
 permissions:
   contents: read
@@ -85,7 +85,7 @@ safe-outputs:
       - name: Review safe outputs with Gemini
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          REVIEW_MODEL: gemini-3.1-flash-lite  # as in issue-triage.md
+          REVIEW_MODEL: gemini-3.5-flash-lite  # as in issue-triage.md
         run: python3 reviewer/.github/threat-detection/review_outputs.py
 ---
 

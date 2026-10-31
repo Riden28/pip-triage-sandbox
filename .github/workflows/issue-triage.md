@@ -37,7 +37,7 @@ permissions:
 engine:
   id: gemini
   version: "0.64.0"
-model: ${{ vars.TRIAGE_AGENT_MODEL || 'gemini-3.6-flash' }}
+model: ${{ vars.TRIAGE_AGENT_MODEL || 'gemini-3.5-flash-lite' }}
 strict: true
 
 # Budgets
@@ -87,7 +87,7 @@ tools:
 steps:
   - name: Check the model is approved
     env:
-      MODEL: ${{ vars.TRIAGE_AGENT_MODEL || 'gemini-3.6-flash' }}
+      MODEL: ${{ vars.TRIAGE_AGENT_MODEL || 'gemini-3.5-flash-lite' }}
     run: |
       case "$MODEL" in
         gemini-3.6-flash|gemini-3-flash-preview|gemini-3.5-flash-lite) echo "Model: $MODEL" ;;
@@ -200,9 +200,9 @@ safe-outputs:
       - name: Review safe outputs with Gemini
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          # A different model from the agent: an independent second opinion, and
-          # its own daily quota.
-          REVIEW_MODEL: gemini-3.1-flash-lite
+          # The same model as the agent, to keep to one model and one budget. It is
+          # a separate call that sees only the task and the agent's outputs.
+          REVIEW_MODEL: gemini-3.5-flash-lite
         run: python3 reviewer/.github/threat-detection/review_outputs.py
   mentions: false
   max-bot-mentions: 1 # schema minimum; mentions: false already escapes @mentions

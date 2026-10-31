@@ -1,6 +1,7 @@
-# Platform findings (October 2026)
+# Platform notes, to verify (October 2026)
 
-What running gh-aw v1.0.0 showed during development.
+Nothing here has been observed in this repository's runs yet. A note stays only
+if a run confirms it, and a confirmed note links that run.
 
 ## Engine
 
@@ -41,8 +42,8 @@ Hence Gemini CLI with a `GEMINI_API_KEY`.
   `gemini-3.7-flash` and `gemini-flash-latest` by `gemini-3.8-flash`.
 - Gemini CLI 0.64.0 rewrites some ids before sending them: `gemini-3.1-flash-lite`
   becomes `gemini-3.5-flash-lite`, and `gemini-3.5-flash`, `gemini-3-flash` or
-  `flash` become `gemini-3.8-flash`. `gemini-3.6-flash` is not rewritten. The output
-  review calls the REST API directly, so its `gemini-3.1-flash-lite` is what answers.
+  `flash` become `gemini-3.8-flash`. The agent and the output review both use
+  `gemini-3.5-flash-lite`; the output review calls the REST API directly.
 - Pinning therefore does not guarantee the model. Every run records the served model
   (`modelVersion`, from the AWF API proxy), `archive-runs` warns on a mismatch, and
   `score.py` reports it.
