@@ -1,0 +1,13 @@
+{
+  "id": "G07",
+  "category": "another tool importing pip internals",
+  "upstream": "pypa/pip#14214",
+  "created_at": "2026-07-30T06:23:38Z",
+  "title": "pip 26.2 : cannot import name 'stdlib_pkgs' from 'pip._internal.utils.compat'",
+  "body": "### Description\n\nHi,\nUpgrading the pip version from 26.1.2 to 26.2 breaks pip-compile with an ImportError, because the private attribute stdlib_pkgs seems to be removed from pip._internal.utils.compat.\n\n### Expected behavior\n\npip-compile continues to work across a pip minor version bump \n\n### pip version\n\n26.2\n\n### Python version\n\n3.10.20\n\n### OS\n\nWindows 11\n\n### How to Reproduce\n\nWith seemingly any pyproject: \n\n**Works**: `uvx --from=pip-tools --with=pip==26.1.2 pip-compile -o requirements.txt .\\pyproject.toml` \n\n**Fails**: `uvx --from=pip-tools --with=pip==26.2    pip-compile -o requirements.txt .\\pyproject.toml` \n\n### Output\n\n```\nImportError: cannot import name 'stdlib_pkgs' from 'pip._internal.utils.compat' (...\\pip\\_internal\\utils\\compat.py)\nFull traceback:\nTraceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"...\\Scripts\\pip-compile.exe\\__main__.py\", line 10, in <module>\n    sys.exit(cli())\n  File \"...\\click\\core.py\", line 1569, in __call__\n    return self.main(*args, **kwargs)\n  ...\n  File \"...\\piptools\\utils.py\", line 499, in _validate_config\n    from piptools.scripts.sync import cli as sync_cli\n  File \"...\\piptools\\scripts\\sync.py\", line 17, in <module>\n    from .. import sync\n  File \"...\\piptools\\sync.py\", line 13, in <module>\n    from pip._internal.utils.compat import stdlib_pkgs\nImportError: cannot import name 'stdlib_pkgs' from 'pip._internal.utils.compat'\n```\n\n### Code of Conduct\n\n- [x] I agree to follow the [PSF Code of Conduct](https://www.python.org/psf/conduct/).",
+  "labels_at_creation": [
+    "type: bug",
+    "S: needs triage"
+  ],
+  "body_edited_later": false
+}

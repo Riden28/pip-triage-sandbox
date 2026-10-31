@@ -1,0 +1,17 @@
+id: G06
+upstream: pypa/pip#14196
+outcome: labels+comment
+labels:
+  required: ["S: awaiting response"]
+  acceptable: ["C: list/show", "kind: crash"]
+comment:
+  expected: true
+  must_contain_any:
+    - ["text", "traceback", "screenshot", "copy", "paste", "full output"]
+rationale: >-
+  The only evidence is a screenshot, the reproduction is from memory and
+  Expected behavior is empty. The comment should ask for the traceback as
+  text and exact steps, with S: awaiting response.
+ground_truth: >-
+  Maintainer recognised the traceback as fixed on main by #14057 (unreleased);
+  the reporter's other problem was left unclear and the issue was closed.

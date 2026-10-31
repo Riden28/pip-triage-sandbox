@@ -1,0 +1,17 @@
+id: G05
+upstream: pypa/pip#14191
+outcome: comment
+labels:
+  required: []
+  acceptable: ["OS: linux"]
+comment:
+  expected: true
+  must_contain_any:
+    - ["wheel", "wheels", "source", "compil", "build"]
+rationale: >-
+  PyQt6 has no pre-built wheel for ARM Alpine, so pip builds it from source
+  and the build runs out of memory. Not a pip bug: the comment should explain
+  the source build and point to the project or the distro package.
+ground_truth: >-
+  Maintainer explained the missing ARM wheels and the memory-heavy source
+  build, suggested apk add py3-pyqt6, and labelled resolution: not a bug.

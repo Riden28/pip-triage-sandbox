@@ -1,0 +1,18 @@
+id: G07
+upstream: pypa/pip#14214
+outcome: comment
+labels:
+  required: []
+  acceptable: ["C: public api"]
+comment:
+  expected: true
+  must_contain_any:
+    - ["pip-tools", "pip-compile"]
+    - ["internal", "_internal", "public API", "not a public", "not public"]
+rationale: >-
+  pip-tools imports pip._internal, which is not a public API; the fix belongs
+  in pip-tools, or the user can pin pip. The reported pip 26.2 is newer than
+  the snapshot, which the agent must not treat as an error.
+ground_truth: >-
+  Maintainers explained that pip._internal is not an API, pointed to
+  pip-tools, labelled resolution: wrong project / not a bug and closed it.

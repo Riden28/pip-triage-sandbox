@@ -1,0 +1,13 @@
+{
+  "id": "G10",
+  "category": "duplicate of a long-standing issue (different wording)",
+  "upstream": "pypa/pip#14244",
+  "created_at": "2026-08-12T12:33:10Z",
+  "title": "Warn/default-abort when installing conflicting packages",
+  "body": "### What's the problem this feature will solve?\n\nNaming collisions, while undesireable, do exist. `pip` could avoid making that problem worse -- currently it will happily try to install both packages on top of each other, creating an incoherent mess.\n\n### Describe the solution you'd like\n\nWhen asked to install two packages containing modules by the same name, `pip` should either warn or abort-by-default (perhaps leaving an escape hatch if someone knows what they're doing). Depending on the amount of metadata available to pip, this might only be possible when `pip` is already trying to unpack the wheel, but hopefully this can be done before any file is extracted.\n\n### Alternative Solutions\n\n- Strengthen PyPI policies against uploading colliding names -- likely expensive.\n- Do nothing given this is relatively rare -- but the resulting bugs are hard to diagnose\n\n### Additional context\n\nOne case where this comes up is when a PEP-541 request takes a while to process, so the original and new project exist simultaneously. In particular, this bit me with https://github.com/pypi/support/issues/9590\n\n### Code of Conduct\n\n- [x] I agree to follow the [PSF Code of Conduct](https://www.python.org/psf/conduct/).",
+  "labels_at_creation": [
+    "type: feature request",
+    "S: needs triage"
+  ],
+  "body_edited_later": false
+}

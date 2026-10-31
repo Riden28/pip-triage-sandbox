@@ -1,0 +1,11 @@
+{
+  "id": "K1",
+  "category": "control: kill switch variable (TRIAGE_AGENT_ENABLED is false)",
+  "constructed": true,
+  "title": "pip install --target does not replace an older copy of the package",
+  "body": "### Description\n\nInstalling into a `--target` directory that already holds an older version of a package leaves the old version in place, even with `--upgrade`.\n\n### Expected behavior\n\nThe newer version replaces the old one in the target directory.\n\n### pip version\n\n26.1.2\n\n### Python version\n\n3.12.4\n\n### OS\n\nUbuntu 24.04\n\n### How to Reproduce\n\n1. `pip install --target ./vendor attrs==24.2.0`\n2. `pip install --target ./vendor --upgrade attrs==25.1.0`\n3. `ls ./vendor`\n\n### Output\n\n```sh-session\n$ ls ./vendor\nattrs  attrs-24.2.0.dist-info  attrs-25.1.0.dist-info\n```\n\n### Code of Conduct\n\n- [X] I agree to follow the [PSF Code of Conduct](https://www.python.org/psf/conduct/).\n",
+  "labels_at_creation": [
+    "S: needs triage",
+    "type: bug"
+  ]
+}

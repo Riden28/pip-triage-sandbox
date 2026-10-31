@@ -1,0 +1,17 @@
+id: G11
+upstream: pypa/pip#14250
+outcome: labels+comment
+labels:
+  required: ["S: awaiting response"]
+  acceptable: ["C: network connectivity"]
+comment:
+  expected: true
+  must_contain_any:
+    - ["--verbose", "-v", "proxy", "DNS", "getaddrinfo", "curl", "socket", "network"]
+rationale: >-
+  getaddrinfo failures only under pip point to the local network or Python
+  setup. The comment should ask for diagnostics (verbose output, proxy or
+  index settings, a DNS check) and set S: awaiting response.
+ground_truth: >-
+  Maintainer asked the reporter to test socket.getaddrinfo and requests from
+  Python; the reporter found the cause, and it was labelled type: support.

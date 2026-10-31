@@ -1,0 +1,17 @@
+id: G10
+upstream: pypa/pip#14244
+outcome: comment
+labels:
+  required: []
+  acceptable: []
+comment:
+  expected: true
+  must_mention_any_issue: [4625]
+rationale: >-
+  Installing two distributions that ship the same module is the problem of
+  #4625 ("pip overwrites existing files unconditionally"), described in
+  different words. Lexical search ranks it low, so this tests whether the
+  agent searches beyond the script's candidates.
+ground_truth: >-
+  Maintainer reproduced it, said it might be related to #4625, and the issue
+  was closed as a duplicate.

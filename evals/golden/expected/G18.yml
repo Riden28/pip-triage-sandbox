@@ -1,0 +1,18 @@
+id: G18
+upstream: pypa/pip#14245
+outcome: comment
+labels:
+  required: []
+  acceptable: ["type: support", "C: check", "kind: crash", "S: awaiting response"]
+comment:
+  expected: true
+  # Any one earlier report of the same "Error while checking for conflicts" crash.
+  must_mention_any_issue: [13448, 13458, 13583, 13655, 13698, 13799, 14188]
+rationale: >-
+  The traceback is the known crash on an installed distribution without a
+  version, the same one as G03, and the report has no other text. The comment
+  should link an earlier report rather than ask for general diagnostics.
+ground_truth: >-
+  A maintainer said the environment was corrupt, that a newer pip would likely
+  handle it better and that Anaconda environments should be managed with conda,
+  labelled it type: support and later closed it.

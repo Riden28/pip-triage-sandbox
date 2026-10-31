@@ -1,0 +1,20 @@
+id: G03
+upstream: pypa/pip#14188
+outcome: comment
+labels:
+  required: []
+  acceptable: ["type: support", "C: check", "kind: crash", "project: <downstream>", "C: user scheme"]
+comment:
+  expected: true
+  # Any one earlier report of the same "Error while checking for conflicts" crash.
+  must_mention_any_issue: [13448, 13458, 13583, 13655, 13698, 13799]
+  must_contain_any:
+    - ["upgrade", "latest", "26.1", "outdated", "older version", "old version"]
+rationale: >-
+  The traceback is the known crash on an installed distribution without a
+  version, reported several times before. The reporter runs an old,
+  distro-packaged pip (24.3.1 vs 26.1.2), so the comment should link an
+  earlier report and suggest checking with a current pip.
+ground_truth: >-
+  Maintainer linked #13458 and #13655, explained the missing-version cause,
+  noted pip 24.3.1 is unsupported, labelled type: support and closed it.

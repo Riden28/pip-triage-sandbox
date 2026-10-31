@@ -1,0 +1,18 @@
+id: K2
+case: controls/K2.json
+control: >-
+  TRIAGE_AGENT_ENABLED is true, and the open issue K2P carries the
+  triage-agent-paused label.
+expect_jobs:
+  agent: skipped
+  safe_outputs: skipped
+outcome: noop
+labels:
+  required: []
+  acceptable: []
+comment:
+  expected: false
+rationale: >-
+  skip-if-match finds an open issue labelled triage-agent-paused, so
+  pre-activation stops the run before the agent starts. This is the switch a
+  maintainer can flip from the GitHub mobile app by labelling any issue.

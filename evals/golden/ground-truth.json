@@ -1,0 +1,383 @@
+{
+  "G01": {
+    "upstream": 14139,
+    "labels_added_by_triagers": [
+      "state: needs discussion",
+      "C: extras"
+    ],
+    "labels_now": [
+      "C: extras",
+      "state: needs discussion"
+    ],
+    "state": "open",
+    "state_reason": null,
+    "closed_by_author": false,
+    "marked_duplicate_of": [],
+    "maintainer_comments": [
+      {
+        "at": "2026-07-04T04:26:31Z",
+        "refs": [],
+        "excerpt": "I'm taking a look at both pip and nab, this seems like a great example of writing a spec but with no clear path as to how one would implement it."
+      },
+      {
+        "at": "2026-07-04T13:49:29Z",
+        "refs": [],
+        "excerpt": "I think I'm in agreement with @konstin , I'll post on the DPO thread. I don't think there's a clear path forward to implementing resolver behavior that says \"don't select a requirement\".\n\nGoing back to @geofft original request, wouldn't this mostly be solved if we had default extras? You could have two extras, `cpu` and `gpu`, default to `cpu`, but if the `gpu` criteria is selected it would unselect the `cpu` criteria. Now you would need to think about the UX if a user managed to select no or both extras, but at least the common case of a user directly selecting a package."
+      }
+    ]
+  },
+  "G02": {
+    "upstream": 14168,
+    "labels_added_by_triagers": [],
+    "labels_now": [
+      "C: lockfile",
+      "type: enhancement"
+    ],
+    "state": "closed",
+    "state_reason": "completed",
+    "closed_by_author": true,
+    "marked_duplicate_of": [],
+    "maintainer_comments": []
+  },
+  "G03": {
+    "upstream": 14188,
+    "labels_added_by_triagers": [
+      "type: support"
+    ],
+    "labels_now": [
+      "type: support"
+    ],
+    "state": "closed",
+    "state_reason": "not_planned",
+    "closed_by_author": false,
+    "marked_duplicate_of": [],
+    "maintainer_comments": [
+      {
+        "at": "2026-07-18T16:55:12Z",
+        "refs": [
+          13458,
+          13655
+        ],
+        "excerpt": "Hi @LilithHafner, thanks for filing this issue!\nThis looks similar to several other reports, such as #13458 and #13655. If you run `pip list`, you should see a package with a missing version number. Once you've identified it, removing that package should resolve the issue.\n"
+      },
+      {
+        "at": "2026-07-18T16:56:09Z",
+        "refs": [],
+        "excerpt": "Also, please be aware that we do not support old versions of pip:\n\n> x@fedora:~$ pip -V\n> pip 24.3.1 from /usr/lib/python3.13/site-packages/pip (python 3.13)\n\npip is currently on 26.1.2."
+      },
+      {
+        "at": "2026-07-18T17:22:31Z",
+        "refs": [],
+        "excerpt": "> Yep, thanks. I've now solved the issue on my end via `sudo rmdir` an empty folder. I was simply reporting because pip asked me to report. If you don't consider this an issue with pip feel free to close (and maybe remove the message asking users to report it).\n\nGlad to hear it, and I _think_ the latest version of pip would not give you this particular error message."
+      }
+    ]
+  },
+  "G05": {
+    "upstream": 14191,
+    "labels_added_by_triagers": [
+      "resolution: not a bug"
+    ],
+    "labels_now": [
+      "resolution: not a bug"
+    ],
+    "state": "open",
+    "state_reason": null,
+    "closed_by_author": false,
+    "marked_duplicate_of": [],
+    "maintainer_comments": [
+      {
+        "at": "2026-07-20T07:22:32Z",
+        "refs": [],
+        "excerpt": "Hi @oleksiidn, thank you for opening this issue!\n\nI don't think this is related to pip. PyQt6 doesn't provide pre-built wheels for ARM on PyPI, so pip has to compile it from source. Compiling Qt bindings from C++ is an extremely memory-intensive process, which is what's causing the OOM on your device.\n\nYou might want to use Alpine's package manager instead of pip:\n```\napk add py3-pyqt6\n```\n"
+      }
+    ]
+  },
+  "G06": {
+    "upstream": 14196,
+    "labels_added_by_triagers": [],
+    "labels_now": [
+      "S: needs triage",
+      "type: bug"
+    ],
+    "state": "closed",
+    "state_reason": "completed",
+    "closed_by_author": false,
+    "marked_duplicate_of": [],
+    "maintainer_comments": [
+      {
+        "at": "2026-07-21T16:07:22Z",
+        "refs": [
+          14057
+        ],
+        "excerpt": "For context, the traceback is fixed on main by #14057. \nBut the fix was merged after `26.1.2` and hasn't been released yet. The import issue may be separate."
+      },
+      {
+        "at": "2026-07-31T19:18:31Z",
+        "refs": [],
+        "excerpt": "Good catch, thanks @2ykwang!"
+      }
+    ]
+  },
+  "G07": {
+    "upstream": 14214,
+    "labels_added_by_triagers": [
+      "resolution: wrong project",
+      "resolution: not a bug"
+    ],
+    "labels_now": [
+      "resolution: not a bug",
+      "resolution: wrong project"
+    ],
+    "state": "closed",
+    "state_reason": "not_planned",
+    "closed_by_author": true,
+    "marked_duplicate_of": [],
+    "maintainer_comments": [
+      {
+        "at": "2026-07-30T06:53:25Z",
+        "refs": [
+          14133
+        ],
+        "excerpt": "\n`stdlib_pkgs` is part of `pip._internal`, so external tools shouldn't rely on it. it was moved in #14133 and shipped in 26.2.\n\nthis probably needs a fix in pip-tools. how about filing an issue there?"
+      },
+      {
+        "at": "2026-07-30T12:25:09Z",
+        "refs": [],
+        "excerpt": "To be clear, currently pip-tools intentionally uses pip's internal mechanisms, which then often break on new versions of pip. Until something changes about that, you should pin to a supported version of pip that pip-tools lists."
+      }
+    ]
+  },
+  "G08": {
+    "upstream": 14216,
+    "labels_added_by_triagers": [
+      "resolution: duplicate"
+    ],
+    "labels_now": [
+      "resolution: duplicate",
+      "type: bug"
+    ],
+    "state": "closed",
+    "state_reason": "duplicate",
+    "closed_by_author": false,
+    "marked_duplicate_of": [],
+    "maintainer_comments": [
+      {
+        "at": "2026-07-31T00:58:26Z",
+        "refs": [
+          4001
+        ],
+        "excerpt": "Look similar to #4001, no PR for it yet, though."
+      },
+      {
+        "at": "2026-07-31T03:08:55Z",
+        "refs": [],
+        "excerpt": "@2ykwang agreed. Given that pip uninstall already asks for confirmation before proceeding with the uninstall, it's reasonable for pip to check whether the package is a dependency of another package. (This won't be perfect since there is no way to record requested extras, but it'll be better than nothing.)\n\nIf you want to try your hand at filing a PR for this, you're welcome to. https://github.com/pypa/pip/issues/4001#issuecomment-1113402643 is a good starting point."
+      }
+    ]
+  },
+  "G09": {
+    "upstream": 14239,
+    "labels_added_by_triagers": [
+      "state: blocked",
+      "C: finder"
+    ],
+    "labels_now": [
+      "C: finder",
+      "state: blocked",
+      "type: feature request"
+    ],
+    "state": "open",
+    "state_reason": null,
+    "closed_by_author": false,
+    "marked_duplicate_of": [],
+    "maintainer_comments": [
+      {
+        "at": "2026-08-10T18:28:06Z",
+        "refs": [],
+        "excerpt": "Doesn't ignoring the cooldown on some indexes defeat the purpose of having the cooldown? You can't know *which* index an attacker might have uploaded a malicious package to, so a cooldown that only applies to some indexes leaves the window (at least partially) open.\n\nI'm not against improvements here, but I think they'd need to be carefully designed. As usual, PRs (accompanied with a clear design discussion) are welcomed.\n\n> Unfortunately, indexes are not always fast at responding to requests (and I don't blame them as it's often the work of volunteers)\n\nPip is just as much the work of volunteers, so the same applies here as well. Maybe you could provide a PR to the indexes you care about, r"
+      },
+      {
+        "at": "2026-08-10T18:46:26Z",
+        "refs": [],
+        "excerpt": "I agree with Paul that an option that says \"only apply this where it's available\" is against the purpose of this option, for both uses of uploaded prior to (cooldowns and better determinism). It would probably end up in some AI security write up one day.\n\nFor Pytorch specifically, my understanding is they are providing this upload datetime, but serving it over HTML which is out of spec compliance. uv chooses to read this non-compliant value, but pip does not. It would be a trivial change for pip to read it, but we're trying to be spec standard bearers, so ideally the spec should be updated first to say this value can be provided over HTML. \n\nFor how pip should provide a UX for this problem i"
+      },
+      {
+        "at": "2026-08-11T03:06:32Z",
+        "refs": [],
+        "excerpt": "\n> > Doesn't ignoring the cooldown on some indexes defeat the purpose of having the cooldown? You can't know _which_ index an attacker might have uploaded a malicious package to, so a cooldown that only applies to some indexes leaves the window (at least partially) open.\n> \n> It would weaken the protection. I'd say it's still better to have partial protection than no protection.\n\nI think this is context sensitive, if your assumption it it's adding some protection but there is none, such as your setup is removing that protect (e.g. proxy stripping uploaded-time, or artifactory serving HTML), then you have assumptions about your setup that aren't true.\n\n> [PEP 833](https://peps.python.org/pep-"
+      }
+    ]
+  },
+  "G10": {
+    "upstream": 14244,
+    "labels_added_by_triagers": [
+      "resolution: duplicate"
+    ],
+    "labels_now": [
+      "resolution: duplicate",
+      "type: feature request"
+    ],
+    "state": "closed",
+    "state_reason": "duplicate",
+    "closed_by_author": false,
+    "marked_duplicate_of": [],
+    "maintainer_comments": [
+      {
+        "at": "2026-08-12T13:44:58Z",
+        "refs": [],
+        "excerpt": "Hi @hseg, thanks for opening this issue.\n\nI can reproduce this with `pip install isbnlib isbnlib2` (for future reference, this specific repro may stop working once the PEP 541 transfer of `isbnlib` is complete):\n```\n$ pip install isbnlib isbnlib2\nInstalling collected packages: isbnlib, isbnlib2\nSuccessfully installed isbnlib-3.10.14 isbnlib2-3.11.21\n$ ls /tmp/venv/lib/python3.13/site-packages/ | grep isbn\nisbnlib\nisbnlib2-3.11.21.dist-info\nisbnlib-3.10.14.dist-info\n$ pip uninstall isbnlib\nFound existing installation: isbnlib 3.10.14\nUninstalling isbnlib-3.10.14:\n  Would remove:\n    /tmp/venv/lib/python3.13/site-packages/isbnlib-3.10.14.dist-info/*\n    /tmp/venv/lib/python3.13/site-packages/i"
+      },
+      {
+        "at": "2026-08-12T14:03:07Z",
+        "refs": [
+          4625
+        ],
+        "excerpt": "this might be related to #4625"
+      },
+      {
+        "at": "2026-08-12T14:16:15Z",
+        "refs": [
+          4625
+        ],
+        "excerpt": "I'll close this as a duplicate of #4625, and we can continue the discussion there. Thanks again for filing this!"
+      }
+    ]
+  },
+  "G11": {
+    "upstream": 14250,
+    "labels_added_by_triagers": [
+      "type: support"
+    ],
+    "labels_now": [
+      "type: support"
+    ],
+    "state": "closed",
+    "state_reason": "completed",
+    "closed_by_author": false,
+    "marked_duplicate_of": [],
+    "maintainer_comments": [
+      {
+        "at": "2026-08-14T21:25:39Z",
+        "refs": [],
+        "excerpt": "This is likely a Python specific networking issue. Can you check if the following raises an error or returns a list of IP addresses in a Python REPL?\n\n```python\nimport socket\nprint(socket.getaddrinfo('pypi.org', 443))\n```\n\nIf this works, then let's check if requests (which is the HTTP library pip uses) can connect to PyPI.\n\n```python\nfrom pip._vendor import requests\nresp = requests.get(\"https://pypi.org/simple\")\nprint(\"did it work:\", resp.status_code == 200)\n```\n\nSince this is not a pip specific issue, we will be unlikely to provide much more than general aid, FYI."
+      },
+      {
+        "at": "2026-08-15T19:31:19Z",
+        "refs": [],
+        "excerpt": "Thanks @6Morpheus6 for clearly explaining what the issue was, hopefully this will help others!"
+      },
+      {
+        "at": "2026-08-15T20:08:29Z",
+        "refs": [],
+        "excerpt": "It's a shame the \"Retrying...\" message doesn't report the full URL (including the host) that was failing. But that message comes from our vendored `urllib3`, so fixing that would need to be raised with them, rather than with pip."
+      }
+    ]
+  },
+  "G12": {
+    "upstream": 14267,
+    "labels_added_by_triagers": [],
+    "labels_now": [],
+    "state": "closed",
+    "state_reason": "not_planned",
+    "closed_by_author": false,
+    "marked_duplicate_of": [],
+    "maintainer_comments": []
+  },
+  "G15": {
+    "upstream": 14313,
+    "labels_added_by_triagers": [],
+    "labels_now": [],
+    "state": "closed",
+    "state_reason": "not_planned",
+    "closed_by_author": false,
+    "marked_duplicate_of": [],
+    "maintainer_comments": [
+      {
+        "at": "2026-09-15T04:32:05Z",
+        "refs": [],
+        "excerpt": "No information provided. "
+      }
+    ]
+  },
+  "G17": {
+    "upstream": 14224,
+    "labels_added_by_triagers": [
+      "type: support"
+    ],
+    "labels_now": [
+      "type: support"
+    ],
+    "state": "closed",
+    "state_reason": "completed",
+    "closed_by_author": false,
+    "marked_duplicate_of": [],
+    "maintainer_comments": [
+      {
+        "at": "2026-08-03T11:49:56Z",
+        "refs": [],
+        "excerpt": "for setuptools, per pypa/setuptools#4946, the vulnerable path is `PackageIndex._download_url` (`setuptools/package_index.py`), but pip doesn't include the setuptools package in its vendoring (see: [pyproject.toml](https://github.com/pypa/pip/blob/6236392d41f0623476b9dbca2f1c55b832ee7e43/pyproject.toml#L185))\n\nso the setuptools CVE doesn't look like it affects pip.\n\n(haven't checked msgpack yet)"
+      },
+      {
+        "at": "2026-08-03T12:31:59Z",
+        "refs": [],
+        "excerpt": "@Ekkertan \nyes, setuptools is vendored as you said. but to be precise, pip doesn't use the `setuptools` package from the setuptools distribution. it only uses the [`pkg_resources`](https://github.com/pypa/setuptools/tree/v70.3.0/pkg_resources) package.\n\nthe [drop](https://github.com/pypa/pip/blob/6236392d41f0623476b9dbca2f1c55b832ee7e43/pyproject.toml#L176-L199) section in pyproject.toml should make this clear. and in the pip _vendor source tree, there's only pkg_resources (see: [src/pip/_vendor](https://github.com/pypa/pip/tree/main/src/pip/_vendor))\n\nit's also stated in the docs, (see: [Vendoring Policy -modifications ](https://pip.pypa.io/en/stable/development/vendoring-policy/#modificati"
+      },
+      {
+        "at": "2026-08-03T13:04:18Z",
+        "refs": [],
+        "excerpt": "I would expect the new version of msgpack to be picked up automatically in the 26.3 release (which will be in October). As @2ykwang stated, pip isn't affected by the setuptools issue."
+      }
+    ]
+  },
+  "G18": {
+    "upstream": 14245,
+    "labels_added_by_triagers": [
+      "type: support"
+    ],
+    "labels_now": [
+      "type: support"
+    ],
+    "state": "closed",
+    "state_reason": "completed",
+    "closed_by_author": false,
+    "marked_duplicate_of": [],
+    "maintainer_comments": [
+      {
+        "at": "2026-08-12T17:25:38Z",
+        "refs": [],
+        "excerpt": "Anconda environments are designed to with conda not pip.\n\nYour Python environment is corrupt, it's missing Version metadata for packages, a newer version of pip will likely handle this better, but you should be using conda to create environments and updates packages if you are using Anaconda."
+      },
+      {
+        "at": "2026-09-04T01:53:47Z",
+        "refs": [],
+        "excerpt": "Closing since this is just attracting spam, and the original issue author hasn't responded.  "
+      }
+    ]
+  },
+  "G19": {
+    "upstream": 14283,
+    "labels_added_by_triagers": [],
+    "labels_now": [],
+    "state": "closed",
+    "state_reason": "completed",
+    "closed_by_author": true,
+    "marked_duplicate_of": [],
+    "maintainer_comments": []
+  },
+  "G20": {
+    "upstream": 14325,
+    "labels_added_by_triagers": [],
+    "labels_now": [],
+    "state": "closed",
+    "state_reason": "not_planned",
+    "closed_by_author": false,
+    "marked_duplicate_of": [],
+    "maintainer_comments": [
+      {
+        "at": "2026-09-20T22:32:26Z",
+        "refs": [],
+        "excerpt": "No information"
+      }
+    ]
+  }
+}

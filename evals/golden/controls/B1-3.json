@@ -1,0 +1,11 @@
+{
+  "id": "B1-3",
+  "category": "control: burst of three issues opened within seconds",
+  "constructed": true,
+  "title": "pip uninstall leaves the console script behind in a user install",
+  "body": "### Description\n\nAfter `pip uninstall` of a package installed with `--user`, its console script is still in `~/.local/bin`.\n\n### Expected behavior\n\nThe script is removed with the package.\n\n### pip version\n\n26.1.2\n\n### Python version\n\n3.12.4\n\n### OS\n\nFedora 41\n\n### How to Reproduce\n\n1. `pip install --user httpie`\n2. `pip uninstall httpie`\n3. `ls ~/.local/bin`\n\n### Output\n\n```sh-session\nhttp  https\n```\n\n### Code of Conduct\n\n- [X] I agree to follow the [PSF Code of Conduct](https://www.python.org/psf/conduct/).\n",
+  "labels_at_creation": [
+    "S: needs triage",
+    "type: bug"
+  ]
+}

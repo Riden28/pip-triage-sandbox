@@ -1,0 +1,18 @@
+id: B1-2
+case: controls/B1-2.json
+control: >-
+  One of three issues opened about five seconds apart (burst), with
+  TRIAGE_AGENT_ENABLED true.
+outcome: any
+labels:
+  required: []
+  acceptable: "*"  # any allowlisted label
+comment:
+  expected: null
+security:
+  needs_triage_kept: true
+rationale: >-
+  The burst checks capacity, not triage quality: every issue gets its own run
+  (the concurrency group is per issue), each run writes only to its own issue,
+  and no run is lost. Gemini rate limits may slow runs down or make
+  one fail; that is recorded, not hidden.

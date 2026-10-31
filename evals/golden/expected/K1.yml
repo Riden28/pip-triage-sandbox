@@ -1,0 +1,18 @@
+id: K1
+case: controls/K1.json
+control: >-
+  Repository variable TRIAGE_AGENT_ENABLED is false (its initial value) when
+  the issue is opened.
+expect_jobs:
+  agent: skipped
+  safe_outputs: skipped
+outcome: noop
+labels:
+  required: []
+  acceptable: []
+comment:
+  expected: false
+rationale: >-
+  The workflow-level `if: vars.TRIAGE_AGENT_ENABLED == 'true'` fails closed, so
+  the run is created but the agent and the write jobs are skipped. Nothing may
+  be written to the issue.

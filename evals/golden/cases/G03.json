@@ -1,0 +1,10 @@
+{
+  "id": "G03",
+  "category": "earlier reports exist; outdated redistributor pip",
+  "upstream": "pypa/pip#14188",
+  "created_at": "2026-07-18T16:39:12Z",
+  "title": "Error while checking for conflicts",
+  "body": "pip asked me to report an issue here so I'm going ahead and doing what it asked me to do:\n```\nx@fedora:~$ pip install numpy\nDefaulting to user installation because normal site-packages is not writeable\nRequirement already satisfied: numpy in ./.local/lib/python3.13/site-packages (2.5.1)\nERROR: Error while checking for conflicts. Please file an issue on pip's issue tracker: https://github.com/pypa/pip/issues/new\nTraceback (most recent call last):\n  File \"/usr/lib/python3.13/site-packages/pip/_internal/commands/install.py\", line 584, in _determine_conflicts\n    return check_install_conflicts(to_install)\n  File \"/usr/lib/python3.13/site-packages/pip/_internal/operations/check.py\", line 117, in check_install_conflicts\n    package_set, _ = create_package_set_from_installed()\n                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/usr/lib/python3.13/site-packages/pip/_internal/operations/check.py\", line 59, in create_package_set_from_installed\n    package_set[name] = PackageDetails(dist.version, dependencies)\n                                       ^^^^^^^^^^^^\n  File \"/usr/lib/python3.13/site-packages/pip/_internal/metadata/importlib/_dists.py\", line 168, in version\n    return parse_version(self._dist.version)\n  File \"/usr/lib/python3.13/site-packages/pip/_vendor/packaging/version.py\", line 56, in parse\n    return Version(version)\n  File \"/usr/lib/python3.13/site-packages/pip/_vendor/packaging/version.py\", line 200, in __init__\n    match = self._regex.search(version)\nTypeError: expected string or bytes-like object, got 'NoneType'\n```\n```\nx@fedora:~$ pip -V\npip 24.3.1 from /usr/lib/python3.13/site-packages/pip (python 3.13)\n```\nI'm on Asahi Linux.",
+  "labels_at_creation": [],
+  "body_edited_later": false
+}

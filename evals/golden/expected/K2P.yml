@@ -1,0 +1,17 @@
+id: K2P
+case: controls/K2P.json
+control: >-
+  Opened (with TRIAGE_AGENT_ENABLED true) to switch the agent off with the
+  label kill switch; closed again by the replay after K2.
+expect_jobs:
+  agent: skipped
+  safe_outputs: skipped
+outcome: noop
+labels:
+  required: []
+  acceptable: []
+comment:
+  expected: false
+rationale: >-
+  The pause issue itself is an open issue labelled triage-agent-paused, so the
+  skip-if-match check in pre-activation matches it and nothing runs.

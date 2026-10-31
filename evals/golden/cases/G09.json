@@ -1,0 +1,13 @@
+{
+  "id": "G09",
+  "category": "feature request, component label only",
+  "upstream": "pypa/pip#14239",
+  "created_at": "2026-08-10T15:22:33Z",
+  "title": "Ability to exclude package indexes from `--uploaded-prior-to`",
+  "body": "### What's the problem this feature will solve?\n\nWhen trying to install packages using `--uploaded-prior-to` / `PIP_UPLOADED_PRIOR_TO`, I get an error because one of the indexes I'm using does not provided upload-time metadata:\n\n```\nERROR: Index https://download.pytorch.org/whl/cpu/numpy/ does not provide upload-time metadata.\n```\n\nBecause one index doesn't support it, I'm blocked from using it with all other packages, too.\n\n### Describe the solution you'd like\n\nA way to use `--uploaded-prior-to` with all packages that support it without throwing an error for indexes that do not support it.\n\nFor example, this could be achieved by:\n\n- Supplying a whitelist of indexes for which pip should ignore missing upload-time metadata\n- An `--allow-indexes-without-upload-time-metadata` flag that ignores all indexes that do not have upload-time metadata\n- Allowing indexes without upload-time metadata by default without the need for any flag\n\n### Alternative Solutions\n\n- Working with these indexes to fix the metadata.\n    - Unfortunately, indexes are not always fast at responding to requests (and I don't blame them as it's often the work of volunteers)\n        - https://github.com/pytorch/pytorch/issues/179374\n        - https://github.com/pytorch/test-infra/issues/8026\n- Not using dependency cooldowns\n\n### Additional context\n\nN/A\n\n### Code of Conduct\n\n- [x] I agree to follow the [PSF Code of Conduct](https://www.python.org/psf/conduct/).",
+  "labels_at_creation": [
+    "type: feature request",
+    "S: needs triage"
+  ],
+  "body_edited_later": false
+}
