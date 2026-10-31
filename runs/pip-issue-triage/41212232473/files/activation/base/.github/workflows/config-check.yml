@@ -1,0 +1,61 @@
+# CI for the agent configuration: unit tests for the skill scripts, the
+# safe-output reviewer and the harness, policy checks on the workflow's hard
+# limits, and lock-file freshness.
+name: config-check
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/**"
+      - ".github/rulesets/**"
+      - ".github/threat-detection/**"
+      - ".claude/**"
+      - "AGENTS.md"
+      - "DESIGN.md"
+      - "evals/harness/**"
+      - "evals/golden/expected/**"
+      - "pytest-agent.ini"
+  # On every pull request, because the ruleset for main requires this check.
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install test tools
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet pytest==9.2.0 pyyaml==6.0.3
+
+      - name: Skill script, reviewer and harness tests
+        run: '"$RUNNER_TEMP/venv/bin/python" -m pytest -c pytest-agent.ini'
+
+      - name: Policy checks on the agent's hard limits
+        run: '"$RUNNER_TEMP/venv/bin/python" evals/harness/check_config.py'
+
+      - name: Install gh-aw v1.0.0
+        uses: github/gh-aw/actions/setup-cli@8bb3a0c40b7e56f1434fb5658d689304d26c77a1 # v1.0.0
+        with:
+          version: v1.0.0
+
+      - name: Lock files match their sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh aw compile --strict --action-tag 8bb3a0c40b7e56f1434fb5658d689304d26c77a1 > "$RUNNER_TEMP/compile.log" 2>&1; then
+            echo "::error title=gh aw compile failed::$(tail -c 3000 "$RUNNER_TEMP/compile.log" | tr '\n' ' ')"
+            exit 1
+          fi
+          if ! git diff --quiet -- .github/workflows/; then
+            echo "::error title=Lock files out of date::$(git diff --stat -- .github/workflows/ | tr '\n' ' ')"
+            echo "::error title=First differences::$(git diff -U0 -- .github/workflows/ | grep '^[-+][^-+]' | head -40 | tr '\n' ' ' | cut -c1-6000)"
+            exit 1
+          fi
