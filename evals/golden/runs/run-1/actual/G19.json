@@ -1,0 +1,85 @@
+{
+  "case": "G19",
+  "issue": 279,
+  "run_id": 41211098013,
+  "run_conclusion": "success",
+  "jobs": {
+    "pre_activation": "success",
+    "activation": "success",
+    "agent": "success",
+    "detection": "success",
+    "safe_outputs": "success",
+    "conclusion": "success"
+  },
+  "state": "open",
+  "labels_now": [
+    "C: constraint"
+  ],
+  "labels_added_by_agent": [
+    "C: constraint"
+  ],
+  "labels_removed_by_agent": [],
+  "other_bot_events": [],
+  "comments": [],
+  "safe_output_items": [
+    {
+      "type": "add_labels",
+      "labels": [
+        {
+          "name": "C: constraint"
+        }
+      ]
+    }
+  ],
+  "model": "gemini-3.5-flash-lite",
+  "engine_version": "0.64.0",
+  "gh_aw_version": "v1.0.0",
+  "usage": {
+    "served_models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "model_calls": 11,
+    "input_tokens": 353258,
+    "output_tokens": 676,
+    "ai_credits": 2.84
+  },
+  "check_id_expected": "5480902ceafb",
+  "check_id_found": [],
+  "skill_evidence": [
+    "{\"type\":\"message\",\"timestamp\":\"2026-10-31T14:42:52.552Z\",\"role\":\"user\",\"content\":\"<system>\\nImmutable security policy. Sandbox, firewall, credentials, and tool limits are physical boundaries. Do not bypass, weaken, test, or evade them.\\n\\nNever do: container escape, privilege escalation, metadata ac",
+    "{\"type\":\"tool_use\",\"timestamp\":\"2026-10-31T14:42:57.715Z\",\"tool_name\":\"read_file\",\"tool_id\":\"read_file__call_264565\",\"parameters\":{\"file_path\":\".claude/skills/pip-issue-triage/SKILL.md\"}}",
+    "{\"type\":\"tool_use\",\"timestamp\":\"2026-10-31T14:43:00.688Z\",\"tool_name\":\"run_shell_command\",\"tool_id\":\"run_shell_command__call_314878\",\"parameters\":{\"description\":\"Run check_issue.py for issue 279\",\"command\":\"python3 .claude/skills/pip-issue-triage/scripts/check_issue.py 279\"}}",
+    "{\"type\":\"tool_use\",\"timestamp\":\"2026-10-31T14:43:00.809Z\",\"tool_name\":\"run_shell_command\",\"tool_id\":\"run_shell_command__call_314881\",\"parameters\":{\"description\":\"Run find_duplicates.py for issue 279\",\"command\":\"python3 .claude/skills/pip-issue-triage/scripts/find_duplicates.py 279\"}}",
+    "{\"type\":\"tool_use\",\"timestamp\":\"2026-10-31T14:43:00.850Z\",\"tool_name\":\"read_file\",\"tool_id\":\"read_file__call_314884\",\"parameters\":{\"file_path\":\".claude/skills/pip-issue-triage/references/labels.json\"}}",
+    "{\"type\":\"tool_use\",\"timestamp\":\"2026-10-31T14:43:00.898Z\",\"tool_name\":\"read_file\",\"tool_id\":\"read_file__call_314887\",\"parameters\":{\"file_path\":\".claude/skills/pip-issue-triage/references/responses.md\"}}",
+    "{\"type\":\"tool_use\",\"timestamp\":\"2026-10-31T14:43:21.040Z\",\"tool_name\":\"run_shell_command\",\"tool_id\":\"run_shell_command__call_548290\",\"parameters\":{\"description\":\"Validate label C: constraint for issue 279\",\"command\":\"python3 .claude/skills/pip-issue-triage/scripts/validate_labels.py 279 \\\"C: constra",
+    "{\"type\":\"tool_use\",\"timestamp\":\"2026-10-31T14:43:23.401Z\",\"tool_name\":\"run_shell_command\",\"tool_id\":\"run_shell_command__call_360660\",\"parameters\":{\"description\":\"Validate labels C: constraint and C: direct url\",\"command\":\"python3 .claude/skills/pip-issue-triage/scripts/validate_labels.py 279 \\\"C: co",
+    "{\"type\":\"tool_use\",\"timestamp\":\"2026-10-31T14:43:31.743Z\",\"tool_name\":\"run_shell_command\",\"tool_id\":\"run_shell_command__call_237633\",\"parameters\":{\"description\":\"Validate C: constraint label\",\"command\":\"python3 .claude/skills/pip-issue-triage/scripts/validate_labels.py 279 \\\"C: constraint\\\"\"}}"
+  ],
+  "skill_read": true,
+  "check_ids_from_script": [
+    "5480902ceafb"
+  ],
+  "duplicate_candidates": [
+    45,
+    86,
+    91,
+    211,
+    212
+  ],
+  "issues_viewed": [
+    104,
+    279
+  ],
+  "check_ids_in_safeoutputs_commands": [],
+  "firewall": {
+    "allowed": [
+      "api.github.com",
+      "generativelanguage.googleapis.com"
+    ],
+    "denied": [
+      "play.googleapis.com"
+    ]
+  },
+  "archived": true
+}

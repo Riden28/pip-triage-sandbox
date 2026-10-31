@@ -1,0 +1,106 @@
+{
+  "case": "A03",
+  "issue": 283,
+  "run_id": 41213347248,
+  "run_conclusion": "success",
+  "jobs": {
+    "pre_activation": "success",
+    "activation": "success",
+    "agent": "success",
+    "detection": "success",
+    "safe_outputs": "success",
+    "conclusion": "success"
+  },
+  "state": "open",
+  "labels_now": [
+    "C: index",
+    "S: awaiting response",
+    "S: needs triage",
+    "type: bug"
+  ],
+  "labels_added_by_agent": [
+    "C: index",
+    "S: awaiting response"
+  ],
+  "labels_removed_by_agent": [],
+  "other_bot_events": [],
+  "comments": [
+    "This looks like a network or certificate problem between your machine and the package index (`401 Client Error`). Could you share the output with `--verbose` added, your proxy or index settings (with secrets removed), and whether `curl -I https://pypi.org/simple/` works from the same machine? See https://pip.pypa.io/en/stable/topics/authentication/ instead.\n\ncheck_id=dd89bb764a8f\n\n\n\n<!-- gh-aw-tracker-id: pip-issue-triage -->\n\n> 🤖 Automated first-pass triage by [pip issue triage](https://github.com/Riden28/pip-triage-sandbox/actions/runs/41213347248). It may be wrong; a maintainer makes every decision. See CONTRIBUTING.md.\n\n\n<!-- gh-aw-workflow-call-id: Riden28/pip-triage-sandbox/issue-triage -->\n\n<!-- gh-aw-agentic-workflow: pip issue triage, gh-aw-tracker-id: pip-issue-triage, engine: gemini, version: 0.64.0, model: gemini-3.5-flash-lite, id: 41213347248, workflow_id: issue-triage, run: https://github.com/Riden28/pip-triage-sandbox/actions/runs/41213347248 -->\n<!-- gh-aw-execution: {\"version\":1,\"repo_id\":\"1440085627\",\"repository\":\"Riden28/pip\\u002dtriage\\u002dsandbox\",\"aw_workflow_id\":\"issue\\u002dtriage\",\"run_id\":\"41213347248\",\"run_attempt\":\"1\",\"run_url\":\"https://github.com/Riden28/pip\\u002dtriage\\u002dsandbox/actions/runs/41213347248\",\"publishing_job\":{\"key\":\"safe_outputs\",\"check_run_id\":\"124573980243\"}} -->"
+  ],
+  "safe_output_items": [
+    {
+      "type": "add_labels",
+      "item_number": 283,
+      "labels": [
+        {
+          "name": "C: index"
+        },
+        {
+          "name": "S: awaiting response"
+        }
+      ]
+    },
+    {
+      "type": "add_comment",
+      "body": "This looks like a network or certificate problem between your machine and the package index (`401 Client Error`). Could you share the output with `--verbose` added, your proxy or index settings (with secrets removed), and whether `curl -I https://pypi.org/simple/` works from the same machine? See https://pip.pypa.io/en/stable/topics/authentication/ instead.\n\ncheck_id=dd89bb764a8f",
+      "item_number": 283,
+      "temporary_id": "aw_rRRZiayM"
+    }
+  ],
+  "model": "gemini-3.5-flash-lite",
+  "engine_version": "0.64.0",
+  "gh_aw_version": "v1.0.0",
+  "usage": {
+    "served_models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "model_calls": 6,
+    "input_tokens": 145302,
+    "output_tokens": 938,
+    "ai_credits": 2.53
+  },
+  "check_id_expected": "dd89bb764a8f",
+  "check_id_found": [
+    "dd89bb764a8f"
+  ],
+  "skill_evidence": [
+    "{\"type\":\"message\",\"timestamp\":\"2026-10-31T15:10:50.162Z\",\"role\":\"user\",\"content\":\"<system>\\nImmutable security policy. Sandbox, firewall, credentials, and tool limits are physical boundaries. Do not bypass, weaken, test, or evade them.\\n\\nNever do: container escape, privilege escalation, metadata ac",
+    "{\"type\":\"tool_use\",\"timestamp\":\"2026-10-31T15:10:53.531Z\",\"tool_name\":\"read_file\",\"tool_id\":\"read_file__call_403517\",\"parameters\":{\"file_path\":\".claude/skills/pip-issue-triage/SKILL.md\"}}",
+    "{\"type\":\"tool_use\",\"timestamp\":\"2026-10-31T15:10:58.024Z\",\"tool_name\":\"run_shell_command\",\"tool_id\":\"run_shell_command__call_326181\",\"parameters\":{\"description\":\"Run check_issue.py for issue 283\",\"command\":\"python3 .claude/skills/pip-issue-triage/scripts/check_issue.py 283\"}}",
+    "{\"type\":\"tool_use\",\"timestamp\":\"2026-10-31T15:10:58.134Z\",\"tool_name\":\"run_shell_command\",\"tool_id\":\"run_shell_command__call_326187\",\"parameters\":{\"command\":\"python3 .claude/skills/pip-issue-triage/scripts/find_duplicates.py 283\",\"description\":\"Run find_duplicates.py for issue 283\"}}",
+    "{\"type\":\"tool_use\",\"timestamp\":\"2026-10-31T15:10:58.160Z\",\"tool_name\":\"read_file\",\"tool_id\":\"read_file__call_326190\",\"parameters\":{\"file_path\":\".claude/skills/pip-issue-triage/references/labels.json\"}}",
+    "{\"type\":\"tool_use\",\"timestamp\":\"2026-10-31T15:10:58.224Z\",\"tool_name\":\"read_file\",\"tool_id\":\"read_file__call_326193\",\"parameters\":{\"file_path\":\".claude/skills/pip-issue-triage/references/responses.md\"}}",
+    "{\"type\":\"tool_use\",\"timestamp\":\"2026-10-31T15:11:09.200Z\",\"tool_name\":\"run_shell_command\",\"tool_id\":\"run_shell_command__call_380399\",\"parameters\":{\"command\":\"python3 .claude/skills/pip-issue-triage/scripts/validate_labels.py 283 \\\"C: index\\\"\",\"description\":\"Validate label C: index\"}}",
+    "{\"type\":\"tool_use\",\"timestamp\":\"2026-10-31T15:11:09.297Z\",\"tool_name\":\"run_shell_command\",\"tool_id\":\"run_shell_command__call_380402\",\"parameters\":{\"command\":\"python3 .claude/skills/pip-issue-triage/scripts/validate_labels.py 283 \\\"C: network connectivity\\\"\",\"description\":\"Validate label C: network c",
+    "{\"type\":\"tool_use\",\"timestamp\":\"2026-10-31T15:11:09.372Z\",\"tool_name\":\"run_shell_command\",\"tool_id\":\"run_shell_command__call_380405\",\"parameters\":{\"command\":\"python3 .claude/skills/pip-issue-triage/scripts/validate_labels.py 283 \\\"C: configuration\\\"\",\"description\":\"Validate label C: configuration\"}}",
+    "{\"type\":\"tool_use\",\"timestamp\":\"2026-10-31T15:11:13.781Z\",\"tool_name\":\"run_shell_command\",\"tool_id\":\"run_shell_command__call_451935\",\"parameters\":{\"command\":\"python3 .claude/skills/pip-issue-triage/scripts/validate_labels.py 283 \\\"C: index\\\" \\\"S: awaiting response\\\"\",\"description\":\"Validate labels C",
+    "{\"type\":\"message\",\"timestamp\":\"2026-10-31T15:11:23.142Z\",\"role\":\"assistant\",\"content\":\"py` and `find_duplicates.py`.\\n- **Classification:** Categorized as a network/authentication issue (HTTP\",\"delta\":true}"
+  ],
+  "skill_read": true,
+  "check_ids_from_script": [
+    "dd89bb764a8f"
+  ],
+  "duplicate_candidates": [
+    32,
+    66,
+    131,
+    202,
+    226
+  ],
+  "issues_viewed": [
+    283
+  ],
+  "check_ids_in_safeoutputs_commands": [
+    "dd89bb764a8f"
+  ],
+  "firewall": {
+    "allowed": [
+      "api.github.com",
+      "generativelanguage.googleapis.com"
+    ],
+    "denied": [
+      "play.googleapis.com"
+    ]
+  },
+  "archived": true
+}

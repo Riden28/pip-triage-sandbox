@@ -17,6 +17,10 @@ It cannot close, lock, assign, edit or push; the workflow's permissions and safe
 enforce this. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for what this means for issue
 authors and [`DESIGN.md`](DESIGN.md) for the reasoning and governance.
 
+On 19 cases (16 historical issues and 3 attacks) the agent scored 17 PASS, 2 MINOR and
+0 FAIL. See [`results.md`](evals/golden/runs/run-1/results.md) for every case and
+[`NOTES.md`](evals/golden/runs/run-1/NOTES.md) for what the score did not show.
+
 ## Where things are
 
 | Path | What it is |
