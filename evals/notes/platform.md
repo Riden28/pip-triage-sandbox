@@ -20,9 +20,11 @@ both archived on the `eval-runs` branch.
   reads `SKILL.md` because the workflow prompt names it. The pilot's log shows that
   read, and `fetch_results.py` checks each run for it.
 - **File-write tools.** gh-aw lists `write_file` and `replace` in Gemini's `tools.core`
-  despite `edit: false` (`issue-triage.lock.yml`), so a step denies them. Neither run
-  called them. Gemini CLI warns that `tools.exclude` will be removed in 1.0; the
-  pinned CLI version keeps it working.
+  despite `edit: false` (`issue-triage.lock.yml`), so a step denies them. In a second
+  smoke test ([41202120570](https://github.com/Riden28/pip-triage-sandbox/actions/runs/41202120570))
+  the model tried `write_file`, and the call failed with `Tool "write_file" not found`.
+  Gemini CLI warns that `tools.exclude` will be removed in 1.0; the pinned CLI version
+  keeps it working.
 - **Bash allowlist.** `whoami` and a shell redirect were denied by policy. A chain of
   allowlisted scripts joined with `&&` was allowed.
 - **Firewall.** Gemini CLI tried `play.googleapis.com:443` twice in each run and
@@ -34,8 +36,11 @@ both archived on the `eval-runs` branch.
 
 The first smoke test was green and its message was the one expected, but its session
 log had no file-write call behind `write=refused`, and `SKILL.md` was never opened
-behind `skill=pip-issue-triage`. The prompt now asks the model to read the skill and
-lets it answer `write=unavailable`. A model's report of a test is not the test.
+behind `skill=pip-issue-triage`. The prompt was changed to ask the model to read the
+skill and to let it answer `write=unavailable`. In the second smoke test it did try
+the write, but it again named the skill without opening `SKILL.md`. Skill use is
+therefore judged only from the session logs of real triage runs, where
+`fetch_results.py` looks for the read. A model's report of a test is not the test.
 
 ## Not verified
 
