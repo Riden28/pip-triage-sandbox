@@ -13,7 +13,7 @@ both archived on the `eval-runs` branch.
   (`model_check` in `record.json`).
 - **Cost.** 1 AI credit is US$0.01. The smoke test's 1.227 credits (108,003 input
   tokens, 77,466 of them cached, and 315 output) equal Google's listed price exactly.
-  gh-aw priced the model without a fallback (`unknown_model_ai_credits` was false).
+  gh-aw priced the model without a fallback (`ai_credits_pricing_source` was `models.dev`).
 - **Output review.** Its Gemini call is not counted in AI credits: `detection_usage.json`
   shows 0. It used about 400 tokens in each run.
 - **Skills.** gh-aw's skill inventory is empty (`skill_inventory.json`), so the agent
@@ -31,6 +31,11 @@ both archived on the `eval-runs` branch.
   was denied (`access.log`).
 - **Unknown tool.** The model called `update_topic`, which does not exist, in the pilot
   and in 7 of the 19 `run-1` runs. Each call failed and the run continued.
+
+- **Label sanitising.** Safe-output text is sanitised before the allowlist check: in `run-1` G03,
+  `project: <downstream>` arrived as `project: (downstream)` and was dropped with no warning.
+- **Link allowlist.** `allowed-domains` names 5 domains, but the compiled `GH_AW_ALLOWED_DOMAINS` has 43:
+  those 5, `github.com`, `localhost` and the 36 firewall domains (`issue-triage.lock.yml`).
 
 ## What the logs showed that the outcome did not
 
@@ -51,6 +56,8 @@ confirms them:
   `.github/threat-detection/review_outputs.py` exists.
 - gh-aw's `gh:*` and `safeoutputs:*` entries do not match under Gemini.
 - gh-aw strips HTML comments from safe outputs.
+- What gh-aw's automatic `min-integrity` does on a public repository. On this private one the agent log
+  says `min-integrity not configured - automatically setting to 'none' for private repository`.
 - Gemini CLI rewrites some model ids, and Google answers some ids with another model.
   `archive-runs` warns on a mismatch and `score.py` reports it.
 
