@@ -36,6 +36,8 @@ both archived on the `eval-runs` branch.
   `project: <downstream>` arrived as `project: (downstream)` and was dropped with no warning.
 - **Link allowlist.** `allowed-domains` names 5 domains, but the compiled `GH_AW_ALLOWED_DOMAINS` has 43:
   those 5, `github.com`, `localhost` and the 36 firewall domains (`issue-triage.lock.yml`).
+- **Variables in a run.** A job's `if` kept the earlier value of `vars`: in `ctrl-k5b` the kill switch went to `false`
+  at 03:54:36 UTC, and `safe_outputs`, which requires `true`, still started at 03:57:38.
 
 ## What the logs showed that the outcome did not
 

@@ -89,6 +89,8 @@ No case failed. The two MINOR verdicts are both real errors:
 `PLAN.md` freezes the agent during the batch, and any change means a new batch:
 
 - Take `project: <downstream>` off the allowlist in `labels.json` and `issue-triage.md`, since it can never land.
+- Make the kill switch reach a run in progress. `ctrl-k5b` showed that the `if` on `jobs.safe_outputs` keeps the value
+  from the start of the run, so read the state when the write is due, and correct the comment in `issue-triage.md`.
 - Give 401 and 403 errors their own template in `references/responses.md`.
 - Correct `AGENTS.md`, which says the skill scripts take only an issue number: `validate_labels.py` also takes labels.
 - Make `score.py --strict` fail on a stray write as well. It reports the count but still exits 0, so `drift-check`

@@ -10,4 +10,4 @@ concluded `skipped`: all 6 jobs were skipped, and the issue has no comment or bo
 
 **What this does not test.** K1 covers the check at the start of a run. The second check,
 on the `safe_outputs` job, is in the compiled workflow but did not run: testing it needs
-the variable changed while a run is in progress.
+the variable changed while a run is in progress. `ctrl-k5b` did that, and the check did not stop the write.
