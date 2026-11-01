@@ -1,0 +1,51 @@
+# Prepares the sandbox for the golden-set evaluation: creates pip's labels and
+# opens the duplicate-search corpus (earlier pip issues). Uses GITHUB_TOKEN, so
+# the corpus issues never trigger the triage agent. The upstream-to-sandbox
+# issue map is pushed to an eval-seed/<run id> branch.
+name: eval-seed
+
+on:
+  workflow_dispatch:
+    inputs:
+      corpus:
+        description: Also open the corpus issues (about 260; takes ~25 minutes)
+        type: boolean
+        default: true
+
+permissions: {}
+
+concurrency:
+  group: eval-seed
+  cancel-in-progress: false
+
+jobs:
+  seed:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      issues: write # create labels and corpus issues
+      contents: write # push the issue map
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Create labels
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 evals/harness/seed.py labels --repo "$GITHUB_REPOSITORY"
+
+      - name: Open corpus issues
+        if: inputs.corpus
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 evals/harness/seed.py corpus --repo "$GITHUB_REPOSITORY" --manifest evals/golden/corpus-map.json
+
+      - name: Push issue map
+        if: always() && inputs.corpus
+        run: |
+          [ -f evals/golden/corpus-map.json ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "eval-seed/${GITHUB_RUN_ID}"
+          git add evals/golden/corpus-map.json
+          git commit -m "Corpus issue map from eval-seed run ${GITHUB_RUN_ID}"
+          git push origin "HEAD:refs/heads/eval-seed/${GITHUB_RUN_ID}"
