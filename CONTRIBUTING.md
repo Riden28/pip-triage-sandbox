@@ -35,7 +35,9 @@ time:
 - open an issue labelled `triage-agent-paused`;
 - disable the workflow in the Actions tab.
 
-The `agent-status` workflow reports which of these is in effect.
+These stop new runs. A run already in progress keeps going, so cancel it in the
+Actions tab or GitHub Mobile. The `agent-status` workflow reports which of these
+is in effect.
 
 ## AI-assisted contributions (applies to everyone)
 
