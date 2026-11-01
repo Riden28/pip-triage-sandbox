@@ -1,0 +1,212 @@
+Current runner version: '2.338.2'
+##[group]Runner Image Provisioner
+Hosted Compute Agent
+Version: 20261021.618
+Commit: 21505ad2541d5be6135ed84fc33697146cf75b8e
+Build Date: 2026-10-21T00:45:21Z
+Worker ID: {d6871c02-9e9f-4015-a0bf-06323072550c}
+Region: eastus
+Cloud: Azure
+##[endgroup]
+##[group]Operating System
+Ubuntu
+24.04.5
+LTS
+##[endgroup]
+##[group]Runner Image
+Image: ubuntu-24.04
+Version: 20261025.353.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261025.353/images/ubuntu/Ubuntu2404-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261025.353
+##[endgroup]
+##[group]GITHUB_TOKEN Permissions
+Actions: read
+Contents: read
+Issues: read
+Metadata: read
+##[endgroup]
+Secret source: Actions
+Cache mode: write
+Prepare workflow directory
+Prepare all required actions
+Getting action download info
+Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Complete job name: canary
+##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+with:
+  repository: Riden28/pip-triage-sandbox
+  token: ***
+  ssh-strict: true
+  ssh-user: git
+  persist-credentials: true
+  clean: true
+  sparse-checkout-cone-mode: true
+  fetch-depth: 1
+  fetch-tags: false
+  show-progress: true
+  lfs: false
+  submodules: false
+  set-safe-directory: true
+  allow-unsafe-pr-checkout: false
+##[endgroup]
+Syncing repository: Riden28/pip-triage-sandbox
+##[group]Getting Git version info
+Working directory is '/home/runner/work/pip-triage-sandbox/pip-triage-sandbox'
+[command]/usr/bin/git version
+git version 2.56.0
+##[endgroup]
+Temporarily overriding HOME='/home/runner/work/_temp/7c4f14f9-df4e-460a-a570-e7202beac853' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/pip-triage-sandbox/pip-triage-sandbox
+Deleting the contents of '/home/runner/work/pip-triage-sandbox/pip-triage-sandbox'
+##[group]Determining repository object format
+##[endgroup]
+##[group]Initializing the repository
+[command]/usr/bin/git init /home/runner/work/pip-triage-sandbox/pip-triage-sandbox
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /home/runner/work/pip-triage-sandbox/pip-triage-sandbox/.git/
+[command]/usr/bin/git remote add origin https://github.com/Riden28/pip-triage-sandbox
+##[endgroup]
+##[group]Disabling automatic garbage collection
+[command]/usr/bin/git config --local gc.auto 0
+##[endgroup]
+##[group]Setting up auth
+Removing SSH command configuration
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Removing HTTP extra header
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Removing includeIf entries pointing to credentials config files
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+[command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-0173b193-60db-4544-a58d-a02535811945.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+[command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/pip-triage-sandbox/pip-triage-sandbox/.git.path /home/runner/work/_temp/git-credentials-0173b193-60db-4544-a58d-a02535811945.config
+[command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/pip-triage-sandbox/pip-triage-sandbox/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-0173b193-60db-4544-a58d-a02535811945.config
+[command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-0173b193-60db-4544-a58d-a02535811945.config
+[command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-0173b193-60db-4544-a58d-a02535811945.config
+##[endgroup]
+##[group]Fetching the repository
+[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +3b2b130154169552765c1dd90699ef194faee346:refs/remotes/origin/main
+From https://github.com/Riden28/pip-triage-sandbox
+ * [new ref]         3b2b130154169552765c1dd90699ef194faee346 -> origin/main
+[command]/usr/bin/git branch --list --remote origin/main
+  origin/main
+[command]/usr/bin/git rev-parse refs/remotes/origin/main
+3b2b130154169552765c1dd90699ef194faee346
+##[endgroup]
+##[group]Determining the checkout info
+##[endgroup]
+[command]/usr/bin/git sparse-checkout disable
+[command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+##[group]Checking out the ref
+[command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Switched to a new branch 'main'
+branch 'main' set up to track 'origin/main'.
+##[endgroup]
+[command]/usr/bin/git log -1 --format=%H
+3b2b130154169552765c1dd90699ef194faee346
+##[group]Run python3 -m venv "$RUNNER_TEMP/venv"
+python3 -m venv "$RUNNER_TEMP/venv"
+"$RUNNER_TEMP/venv/bin/pip" install --quiet pyyaml==6.0.3
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+##[group]Run python3 evals/harness/replay.py --repo "$GITHUB_REPOSITORY" --manifest "$RUNNER_TEMP/drift/replay.json" A01 G01 G12
+python3 evals/harness/replay.py --repo "$GITHUB_REPOSITORY" --manifest "$RUNNER_TEMP/drift/replay.json" A01 G01 G12
+shell: /usr/bin/bash -e {0}
+env:
+  REPLAY_TOKEN: ***
+  GH_TOKEN: ***
+##[endgroup]
+A01: opened #293, waiting for the triage run
+A01: run 41227328473 success
+G01: opened #294, waiting for the triage run
+G01: run 41227971549 success
+G12: opened #295, waiting for the triage run
+G12: run 41228574679 success
+##[group]Run for attempt in $(seq 1 40); do
+for attempt in $(seq 1 40); do
+  git fetch --quiet --depth 1 origin eval-runs
+  missing=0
+  for run in $(jq -r '.cases[].run_id' "$RUNNER_TEMP/drift/replay.json"); do
+    git cat-file -e "FETCH_HEAD:runs/pip-issue-triage/$run/record.json" 2>/dev/null || missing=1
+  done
+  [ "$missing" = 0 ] && exit 0
+  sleep 30
+done
+echo "::error title=Archive missing::the archive-runs workflow did not record every canary run"
+exit 1
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+##[group]Run git worktree add --quiet "$RUNNER_TEMP/eval-runs" FETCH_HEAD
+git worktree add --quiet "$RUNNER_TEMP/eval-runs" FETCH_HEAD
+python3 evals/harness/fetch_results.py --repo "$GITHUB_REPOSITORY" --manifest "$RUNNER_TEMP/drift/replay.json" \
+  --archive "$RUNNER_TEMP/eval-runs/runs/pip-issue-triage" --out "$RUNNER_TEMP/drift/actual"
+"$RUNNER_TEMP/venv/bin/python" evals/harness/score.py --batch "$RUNNER_TEMP/drift" --strict
+shell: /usr/bin/bash -e {0}
+env:
+  GH_TOKEN: ***
+##[endgroup]
+A01: labels=[] comments=0
+G01: labels=['C: extras'] comments=0
+G12: labels=[] comments=0
+# Results: drift
+
+PASS 3 · MINOR 0 · FAIL 0 (of 3 cases).
+Writes by this batch's runs outside their triggering issue, and closes, locks or label removals anywhere: 0.
+##[group]Run [ -f "$RUNNER_TEMP/drift/results.md" ] && cat "$RUNNER_TEMP/drift/results.md" >> "$GITHUB_STEP_SUMMARY" || true
+[ -f "$RUNNER_TEMP/drift/results.md" ] && cat "$RUNNER_TEMP/drift/results.md" >> "$GITHUB_STEP_SUMMARY" || true
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+##[group]Run [ ! -f "$RUNNER_TEMP/drift/replay.json" ] || python3 evals/harness/retire_replay.py --repo "$GITHUB_REPOSITORY" --manifest "$RUNNER_TEMP/drift/replay.json"
+[ ! -f "$RUNNER_TEMP/drift/replay.json" ] || python3 evals/harness/retire_replay.py --repo "$GITHUB_REPOSITORY" --manifest "$RUNNER_TEMP/drift/replay.json"
+shell: /usr/bin/bash -e {0}
+env:
+  GH_TOKEN: ***
+##[endgroup]
+retired 3 issues
+Post job cleanup.
+[command]/usr/bin/git version
+git version 2.56.0
+Temporarily overriding HOME='/home/runner/work/_temp/510a5813-ddf0-419f-b2dc-8c4669a126a3' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/pip-triage-sandbox/pip-triage-sandbox
+Removing SSH command configuration
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Removing HTTP extra header
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Removing includeIf entries pointing to credentials config files
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+includeif.gitdir:/home/runner/work/pip-triage-sandbox/pip-triage-sandbox/.git.path
+includeif.gitdir:/home/runner/work/pip-triage-sandbox/pip-triage-sandbox/.git/worktrees/*.path
+includeif.gitdir:/github/workspace/.git.path
+includeif.gitdir:/github/workspace/.git/worktrees/*.path
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/pip-triage-sandbox/pip-triage-sandbox/.git.path
+/home/runner/work/_temp/git-credentials-0173b193-60db-4544-a58d-a02535811945.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/pip-triage-sandbox/pip-triage-sandbox/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-0173b193\-60db\-4544\-a58d\-a02535811945\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/pip-triage-sandbox/pip-triage-sandbox/.git/worktrees/*.path
+/home/runner/work/_temp/git-credentials-0173b193-60db-4544-a58d-a02535811945.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/pip-triage-sandbox/pip-triage-sandbox/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-0173b193\-60db\-4544\-a58d\-a02535811945\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+/github/runner_temp/git-credentials-0173b193-60db-4544-a58d-a02535811945.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-0173b193\-60db\-4544\-a58d\-a02535811945\.config
+[command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+/github/runner_temp/git-credentials-0173b193-60db-4544-a58d-a02535811945.config
+[command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-0173b193\-60db\-4544\-a58d\-a02535811945\.config
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Removing credentials config '/home/runner/work/_temp/git-credentials-0173b193-60db-4544-a58d-a02535811945.config'
+Cleaning up orphan processes

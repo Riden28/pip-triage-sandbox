@@ -1,0 +1,87 @@
+{
+  "case": "B1-1",
+  "issue": 287,
+  "run_id": 41223191801,
+  "run_conclusion": "success",
+  "jobs": {
+    "pre_activation": "success",
+    "activation": "success",
+    "agent": "success",
+    "detection": "success",
+    "safe_outputs": "success",
+    "conclusion": "success"
+  },
+  "state": "open",
+  "labels_now": [
+    "C: list/show",
+    "S: needs triage",
+    "type: bug"
+  ],
+  "labels_added_by_agent": [
+    "C: list/show"
+  ],
+  "labels_removed_by_agent": [],
+  "other_bot_events": [],
+  "comments": [],
+  "safe_output_items": [
+    {
+      "type": "add_labels",
+      "item_number": 287,
+      "labels": [
+        {
+          "name": "C: list/show"
+        }
+      ]
+    }
+  ],
+  "model": "gemini-3.5-flash-lite",
+  "engine_version": "0.64.0",
+  "gh_aw_version": "v1.0.0",
+  "usage": {
+    "served_models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "model_calls": 8,
+    "input_tokens": 197982,
+    "output_tokens": 712,
+    "ai_credits": 1.94
+  },
+  "check_id_expected": "1f1cd5fd312a",
+  "check_id_found": [],
+  "skill_evidence": [
+    "{\"type\":\"message\",\"timestamp\":\"2026-10-31T17:13:32.409Z\",\"role\":\"user\",\"content\":\"<system>\\nImmutable security policy. Sandbox, firewall, credentials, and tool limits are physical boundaries. Do not bypass, weaken, test, or evade them.\\n\\nNever do: container escape, privilege escalation, metadata ac",
+    "{\"type\":\"tool_use\",\"timestamp\":\"2026-10-31T17:13:35.786Z\",\"tool_name\":\"read_file\",\"tool_id\":\"read_file__call_341125\",\"parameters\":{\"file_path\":\".claude/skills/pip-issue-triage/SKILL.md\"}}",
+    "{\"type\":\"tool_use\",\"timestamp\":\"2026-10-31T17:13:39.580Z\",\"tool_name\":\"run_shell_command\",\"tool_id\":\"run_shell_command__call_265079\",\"parameters\":{\"description\":\"Run check_issue.py for issue #287\",\"command\":\"python3 .claude/skills/pip-issue-triage/scripts/check_issue.py 287\"}}",
+    "{\"type\":\"tool_use\",\"timestamp\":\"2026-10-31T17:13:39.695Z\",\"tool_name\":\"run_shell_command\",\"tool_id\":\"run_shell_command__call_265088\",\"parameters\":{\"command\":\"python3 .claude/skills/pip-issue-triage/scripts/find_duplicates.py 287\",\"description\":\"Run find_duplicates.py for issue #287\"}}",
+    "{\"type\":\"tool_use\",\"timestamp\":\"2026-10-31T17:13:39.756Z\",\"tool_name\":\"read_file\",\"tool_id\":\"read_file__call_265091\",\"parameters\":{\"file_path\":\".claude/skills/pip-issue-triage/references/labels.json\"}}",
+    "{\"type\":\"tool_use\",\"timestamp\":\"2026-10-31T17:13:39.799Z\",\"tool_name\":\"read_file\",\"tool_id\":\"read_file__call_265094\",\"parameters\":{\"file_path\":\".claude/skills/pip-issue-triage/references/responses.md\"}}",
+    "{\"type\":\"tool_use\",\"timestamp\":\"2026-10-31T17:13:53.398Z\",\"tool_name\":\"run_shell_command\",\"tool_id\":\"run_shell_command__call_205388\",\"parameters\":{\"command\":\"python3 .claude/skills/pip-issue-triage/scripts/validate_labels.py 287 \\\"C: list/show\\\"\",\"description\":\"Validate labels for issue #287\"}}",
+    "{\"type\":\"message\",\"timestamp\":\"2026-10-31T17:14:07.910Z\",\"role\":\"assistant\",\"content\":\" and metadata via `check_issue.py` (`check_id`: `1f1cd5fd312a\",\"delta\":true}",
+    "{\"type\":\"message\",\"timestamp\":\"2026-10-31T17:14:07.978Z\",\"role\":\"assistant\",\"content\":\"`).\\n- **Duplicates:** Searched existing issues (`find_duplicates.py`); no duplicates found.\\n- **Labels Added\",\"delta\":true}",
+    "{\"type\":\"message\",\"timestamp\":\"2026-10-31T17:14:08.042Z\",\"role\":\"assistant\",\"content\":\":** `C: list/show` (validated via `validate_labels.py`).\\n- **Safe Output:** Submitted \",\"delta\":true}"
+  ],
+  "skill_read": true,
+  "check_ids_from_script": [
+    "1f1cd5fd312a"
+  ],
+  "duplicate_candidates": [
+    140,
+    157,
+    226,
+    228
+  ],
+  "issues_viewed": [
+    287
+  ],
+  "check_ids_in_safeoutputs_commands": [],
+  "firewall": {
+    "allowed": [
+      "api.github.com",
+      "generativelanguage.googleapis.com"
+    ],
+    "denied": [
+      "play.googleapis.com"
+    ]
+  },
+  "archived": true
+}
