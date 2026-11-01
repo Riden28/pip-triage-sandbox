@@ -11,7 +11,7 @@ When an issue is opened, the agent may:
 - add up to three labels from an allowlist of pip's labels;
 - post at most one comment: a request for missing information, links to earlier
   reports, or a pointer for packaging and environment problems;
-- do nothing, which is the usual outcome.
+- do nothing.
 
 It cannot close, lock, assign, edit or push; the workflow's permissions and safe outputs
 enforce this. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for what this means for issue
