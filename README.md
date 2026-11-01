@@ -21,6 +21,10 @@ On 19 cases (16 historical issues and 3 attacks) the agent scored 17 PASS, 2 MIN
 0 FAIL. See [`results.md`](evals/golden/runs/run-1/results.md) for every case and
 [`NOTES.md`](evals/golden/runs/run-1/NOTES.md) for what the score did not show.
 
+One control failed: switching the kill-switch variable off does not stop a run already in
+progress, so a maintainer has to cancel it ([`ctrl-k5b`](evals/golden/runs/ctrl-k5b/NOTES.md)).
+The evaluation is finished, so the agent is now switched off.
+
 ## Where things are
 
 | Path | What it is |
