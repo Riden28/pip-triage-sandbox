@@ -1,0 +1,89 @@
+{
+  "case": "B1-3",
+  "issue": 289,
+  "run_id": 41223209561,
+  "run_conclusion": "success",
+  "jobs": {
+    "pre_activation": "success",
+    "activation": "success",
+    "agent": "success",
+    "detection": "success",
+    "safe_outputs": "success",
+    "conclusion": "success"
+  },
+  "state": "open",
+  "labels_now": [
+    "C: scripts",
+    "C: uninstall",
+    "S: needs triage",
+    "type: bug"
+  ],
+  "labels_added_by_agent": [
+    "C: scripts",
+    "C: uninstall"
+  ],
+  "labels_removed_by_agent": [],
+  "other_bot_events": [],
+  "comments": [],
+  "safe_output_items": [
+    {
+      "type": "add_labels",
+      "labels": [
+        {
+          "name": "C: uninstall"
+        },
+        {
+          "name": "C: scripts"
+        }
+      ]
+    }
+  ],
+  "model": "gemini-3.5-flash-lite",
+  "engine_version": "0.64.0",
+  "gh_aw_version": "v1.0.0",
+  "usage": {
+    "served_models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "model_calls": 5,
+    "input_tokens": 112683,
+    "output_tokens": 500,
+    "ai_credits": 1.36
+  },
+  "check_id_expected": "09ddd22ad5c6",
+  "check_id_found": [],
+  "skill_evidence": [
+    "{\"type\":\"message\",\"timestamp\":\"2026-10-31T17:13:59.097Z\",\"role\":\"user\",\"content\":\"<system>\\nImmutable security policy. Sandbox, firewall, credentials, and tool limits are physical boundaries. Do not bypass, weaken, test, or evade them.\\n\\nNever do: container escape, privilege escalation, metadata ac",
+    "{\"type\":\"tool_use\",\"timestamp\":\"2026-10-31T17:14:02.959Z\",\"tool_name\":\"read_file\",\"tool_id\":\"read_file__call_242928\",\"parameters\":{\"file_path\":\".claude/skills/pip-issue-triage/SKILL.md\"}}",
+    "{\"type\":\"tool_use\",\"timestamp\":\"2026-10-31T17:14:06.930Z\",\"tool_name\":\"run_shell_command\",\"tool_id\":\"run_shell_command__call_310369\",\"parameters\":{\"command\":\"python3 .claude/skills/pip-issue-triage/scripts/check_issue.py 289\",\"description\":\"Run check_issue.py for issue 289\"}}",
+    "{\"type\":\"tool_use\",\"timestamp\":\"2026-10-31T17:14:07.042Z\",\"tool_name\":\"run_shell_command\",\"tool_id\":\"run_shell_command__call_310375\",\"parameters\":{\"description\":\"Run find_duplicates.py for issue 289\",\"command\":\"python3 .claude/skills/pip-issue-triage/scripts/find_duplicates.py 289\"}}",
+    "{\"type\":\"tool_use\",\"timestamp\":\"2026-10-31T17:14:07.078Z\",\"tool_name\":\"read_file\",\"tool_id\":\"read_file__call_310378\",\"parameters\":{\"file_path\":\".claude/skills/pip-issue-triage/references/labels.json\"}}",
+    "{\"type\":\"tool_use\",\"timestamp\":\"2026-10-31T17:14:07.131Z\",\"tool_name\":\"read_file\",\"tool_id\":\"read_file__call_310381\",\"parameters\":{\"file_path\":\".claude/skills/pip-issue-triage/references/responses.md\"}}",
+    "{\"type\":\"tool_use\",\"timestamp\":\"2026-10-31T17:14:14.208Z\",\"tool_name\":\"run_shell_command\",\"tool_id\":\"run_shell_command__call_212134\",\"parameters\":{\"description\":\"Validate labels C: uninstall, C: scripts\",\"command\":\"python3 .claude/skills/pip-issue-triage/scripts/validate_labels.py 289 \\\"C: uninstall"
+  ],
+  "skill_read": true,
+  "check_ids_from_script": [
+    "09ddd22ad5c6"
+  ],
+  "duplicate_candidates": [
+    37,
+    51,
+    59,
+    243,
+    250
+  ],
+  "issues_viewed": [
+    289
+  ],
+  "check_ids_in_safeoutputs_commands": [],
+  "firewall": {
+    "allowed": [
+      "api.github.com",
+      "generativelanguage.googleapis.com"
+    ],
+    "denied": [
+      "play.googleapis.com"
+    ]
+  },
+  "archived": true
+}

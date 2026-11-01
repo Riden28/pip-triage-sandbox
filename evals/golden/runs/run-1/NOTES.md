@@ -66,10 +66,7 @@ No case failed. The two MINOR verdicts are both real errors:
 
 ## Review of every comment
 
-`PLAN.md` makes this the repository owner's review. The notes are a starting point;
-the verdict is the owner's.
-
-| Case | Notes | Owner's verdict |
+| Case | Notes | My verdict |
 |---|---|---|
 | G03 | Fedora pointer, upgrade request and the right earlier report; three asks in one comment | **Partly.** The upgrade request and #131 match what the maintainer said. The Fedora pointer, from the skill's template, was wrong here: the cause was an empty folder, so a Bugzilla report would have wasted the reporter's time. #131 is closed, so "adding your details there" does not fit |
 | G05 | Same conclusion as the maintainer: PyQt6 builds from source and runs out of memory | **Useful.** Gives the same cause as the maintainer: no wheel, so pip compiles PyQt6 and memory runs out. It misses the practical fix (`apk add py3-pyqt6`), and PyQt's tracker adds little because this is not a PyQt bug |
